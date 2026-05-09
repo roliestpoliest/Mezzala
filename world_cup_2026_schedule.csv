@@ -1,0 +1,105 @@
+match_number,date,day_of_week,kickoff_local_time,host_city,nearest_major_city,host_state,host_country,stadium,team_1,team_2,stage,arrival_window_start,gates_open,est_end_time,est_egress_clear
+1,2026-06-11,Thursday,13:00 CST,Mexico City,Mexico City,Ciudad de México,Mexico,Estadio Azteca,Mexico,South Africa,Group A,10:00 CST,11:00 CST,15:00 CST,16:00 CST
+2,2026-06-11,Thursday,20:00 CST,Zapopan,Guadalajara,Jalisco,Mexico,Estadio Akron,South Korea,Czechia,Group A,17:00 CST,18:00 CST,22:00 CST,23:00 CST
+3,2026-06-12,Friday,15:00 ET,Toronto,Toronto,Ontario,Canada,BMO Field,Canada,Bosnia & Herzegovina,Group B,12:00 ET,13:00 ET,17:00 ET,18:00 ET
+4,2026-06-12,Friday,18:00 PT,Inglewood,Los Angeles,California,USA,SoFi Stadium,USA,Paraguay,Group D,15:00 PT,16:00 PT,20:00 PT,21:00 PT
+5,2026-06-13,Saturday,12:00 PT,Santa Clara,San Francisco,California,USA,Levi's Stadium,Qatar,Switzerland,Group B,09:00 PT,10:00 PT,14:00 PT,15:00 PT
+6,2026-06-13,Saturday,18:00 ET,East Rutherford,New York City/Jersey City,New Jersey,USA,MetLife Stadium,Brazil,Morocco,Group C,15:00 ET,16:00 ET,20:00 ET,21:00 ET
+7,2026-06-13,Saturday,21:00 ET,Foxborough,Boston,Massachusetts,USA,Gillette Stadium,Haiti,Scotland,Group C,18:00 ET,19:00 ET,23:00 ET,00:00 ET (2026-06-14)
+8,2026-06-14,Sunday,09:00 PT,Vancouver,Vancouver,British Columbia,Canada,BC Place,Australia,Türkiye,Group D,06:00 PT,07:00 PT,11:00 PT,12:00 PT
+9,2026-06-14,Sunday,12:00 CT,Houston,Houston,Texas,USA,NRG Stadium,Germany,Curaçao,Group E,09:00 CT,10:00 CT,14:00 CT,15:00 CT
+10,2026-06-14,Sunday,15:00 CT,Arlington,Dallas,Texas,USA,AT&T Stadium,Netherlands,Japan,Group F,12:00 CT,13:00 CT,17:00 CT,18:00 CT
+11,2026-06-14,Sunday,19:00 ET,Philadelphia,Philadelphia,Pennsylvania,USA,Lincoln Financial Field,Ivory Coast,Ecuador,Group E,16:00 ET,17:00 ET,21:00 ET,22:00 ET
+12,2026-06-14,Sunday,20:00 CST,Monterrey,Monterrey,Nuevo León,Mexico,Estadio BBVA,Sweden,Tunisia,Group F,17:00 CST,18:00 CST,22:00 CST,23:00 CST
+13,2026-06-15,Monday,12:00 ET,Atlanta,Atlanta,Georgia,USA,Mercedes-Benz Stadium,Spain,Cape Verde,Group H,09:00 ET,10:00 ET,14:00 ET,15:00 ET
+14,2026-06-15,Monday,12:00 PT,Seattle,Seattle,Washington,USA,Lumen Field,Belgium,Egypt,Group G,09:00 PT,10:00 PT,14:00 PT,15:00 PT
+15,2026-06-15,Monday,18:00 ET,Miami Gardens,Miami,Florida,USA,Hard Rock Stadium,Saudi Arabia,Uruguay,Group H,15:00 ET,16:00 ET,20:00 ET,21:00 ET
+16,2026-06-15,Monday,18:00 PT,Inglewood,Los Angeles,California,USA,SoFi Stadium,Iran,New Zealand,Group G,15:00 PT,16:00 PT,20:00 PT,21:00 PT
+17,2026-06-16,Tuesday,15:00 ET,East Rutherford,New York City/Jersey City,New Jersey,USA,MetLife Stadium,France,Senegal,Group I,12:00 ET,13:00 ET,17:00 ET,18:00 ET
+18,2026-06-16,Tuesday,18:00 ET,Foxborough,Boston,Massachusetts,USA,Gillette Stadium,Iraq,Norway,Group I,15:00 ET,16:00 ET,20:00 ET,21:00 ET
+19,2026-06-16,Tuesday,20:00 CT,Kansas City,Kansas City,Missouri,USA,Arrowhead Stadium,Argentina,Algeria,Group J,17:00 CT,18:00 CT,22:00 CT,23:00 CT
+20,2026-06-16,Tuesday,21:00 PT,Santa Clara,San Francisco,California,USA,Levi's Stadium,Austria,Jordan,Group J,18:00 PT,19:00 PT,23:00 PT,00:00 PT (2026-06-17)
+21,2026-06-17,Wednesday,12:00 CT,Houston,Houston,Texas,USA,NRG Stadium,Portugal,DR Congo,Group K,09:00 CT,10:00 CT,14:00 CT,15:00 CT
+22,2026-06-17,Wednesday,15:00 CT,Arlington,Dallas,Texas,USA,AT&T Stadium,England,Croatia,Group L,12:00 CT,13:00 CT,17:00 CT,18:00 CT
+23,2026-06-17,Wednesday,19:00 ET,Toronto,Toronto,Ontario,Canada,BMO Field,Ghana,Panama,Group L,16:00 ET,17:00 ET,21:00 ET,22:00 ET
+24,2026-06-17,Wednesday,20:00 CST,Mexico City,Mexico City,Ciudad de México,Mexico,Estadio Azteca,Uzbekistan,Colombia,Group K,17:00 CST,18:00 CST,22:00 CST,23:00 CST
+25,2026-06-18,Thursday,12:00 ET,Atlanta,Atlanta,Georgia,USA,Mercedes-Benz Stadium,Czechia,South Africa,Group A,09:00 ET,10:00 ET,14:00 ET,15:00 ET
+26,2026-06-18,Thursday,12:00 PT,Inglewood,Los Angeles,California,USA,SoFi Stadium,Switzerland,Bosnia & Herzegovina,Group B,09:00 PT,10:00 PT,14:00 PT,15:00 PT
+27,2026-06-18,Thursday,15:00 PT,Vancouver,Vancouver,British Columbia,Canada,BC Place,Canada,Qatar,Group B,12:00 PT,13:00 PT,17:00 PT,18:00 PT
+28,2026-06-18,Thursday,19:00 CST,Zapopan,Guadalajara,Jalisco,Mexico,Estadio Akron,Mexico,South Korea,Group A,16:00 CST,17:00 CST,21:00 CST,22:00 CST
+29,2026-06-19,Friday,12:00 PT,Seattle,Seattle,Washington,USA,Lumen Field,USA,Australia,Group D,09:00 PT,10:00 PT,14:00 PT,15:00 PT
+30,2026-06-19,Friday,18:00 ET,Foxborough,Boston,Massachusetts,USA,Gillette Stadium,Scotland,Morocco,Group C,15:00 ET,16:00 ET,20:00 ET,21:00 ET
+31,2026-06-19,Friday,20:30 ET,Philadelphia,Philadelphia,Pennsylvania,USA,Lincoln Financial Field,Brazil,Haiti,Group C,17:30 ET,18:30 ET,22:30 ET,23:30 ET
+32,2026-06-19,Friday,20:00 PT,Santa Clara,San Francisco,California,USA,Levi's Stadium,Türkiye,Paraguay,Group D,17:00 PT,18:00 PT,22:00 PT,23:00 PT
+33,2026-06-20,Saturday,12:00 CT,Houston,Houston,Texas,USA,NRG Stadium,Netherlands,Sweden,Group F,09:00 CT,10:00 CT,14:00 CT,15:00 CT
+34,2026-06-20,Saturday,16:00 ET,Toronto,Toronto,Ontario,Canada,BMO Field,Germany,Ivory Coast,Group E,13:00 ET,14:00 ET,18:00 ET,19:00 ET
+35,2026-06-20,Saturday,19:00 CT,Kansas City,Kansas City,Missouri,USA,Arrowhead Stadium,Ecuador,Curaçao,Group E,16:00 CT,17:00 CT,21:00 CT,22:00 CT
+36,2026-06-20,Saturday,22:00 CST,Monterrey,Monterrey,Nuevo León,Mexico,Estadio BBVA,Tunisia,Japan,Group F,19:00 CST,20:00 CST,00:00 CST (2026-06-21),01:00 CST (2026-06-21)
+37,2026-06-21,Sunday,12:00 ET,Atlanta,Atlanta,Georgia,USA,Mercedes-Benz Stadium,Spain,Saudi Arabia,Group H,09:00 ET,10:00 ET,14:00 ET,15:00 ET
+38,2026-06-21,Sunday,12:00 PT,Inglewood,Los Angeles,California,USA,SoFi Stadium,Belgium,Iran,Group G,09:00 PT,10:00 PT,14:00 PT,15:00 PT
+39,2026-06-21,Sunday,18:00 ET,Miami Gardens,Miami,Florida,USA,Hard Rock Stadium,Uruguay,Cape Verde,Group H,15:00 ET,16:00 ET,20:00 ET,21:00 ET
+40,2026-06-21,Sunday,18:00 PT,Vancouver,Vancouver,British Columbia,Canada,BC Place,New Zealand,Egypt,Group G,15:00 PT,16:00 PT,20:00 PT,21:00 PT
+41,2026-06-22,Monday,12:00 CT,Arlington,Dallas,Texas,USA,AT&T Stadium,Argentina,Austria,Group J,09:00 CT,10:00 CT,14:00 CT,15:00 CT
+42,2026-06-22,Monday,17:00 ET,Philadelphia,Philadelphia,Pennsylvania,USA,Lincoln Financial Field,France,Iraq,Group I,14:00 ET,15:00 ET,19:00 ET,20:00 ET
+43,2026-06-22,Monday,20:00 ET,East Rutherford,New York City/Jersey City,New Jersey,USA,MetLife Stadium,Norway,Senegal,Group I,17:00 ET,18:00 ET,22:00 ET,23:00 ET
+44,2026-06-22,Monday,20:00 PT,Santa Clara,San Francisco,California,USA,Levi's Stadium,Jordan,Algeria,Group J,17:00 PT,18:00 PT,22:00 PT,23:00 PT
+45,2026-06-23,Tuesday,12:00 CT,Houston,Houston,Texas,USA,NRG Stadium,Portugal,Uzbekistan,Group K,09:00 CT,10:00 CT,14:00 CT,15:00 CT
+46,2026-06-23,Tuesday,16:00 ET,Foxborough,Boston,Massachusetts,USA,Gillette Stadium,England,Ghana,Group L,13:00 ET,14:00 ET,18:00 ET,19:00 ET
+47,2026-06-23,Tuesday,19:00 ET,Toronto,Toronto,Ontario,Canada,BMO Field,Panama,Croatia,Group L,16:00 ET,17:00 ET,21:00 ET,22:00 ET
+48,2026-06-23,Tuesday,20:00 CST,Zapopan,Guadalajara,Jalisco,Mexico,Estadio Akron,Colombia,DR Congo,Group K,17:00 CST,18:00 CST,22:00 CST,23:00 CST
+49,2026-06-24,Wednesday,12:00 PT,Vancouver,Vancouver,British Columbia,Canada,BC Place,Switzerland,Canada,Group B,09:00 PT,10:00 PT,14:00 PT,15:00 PT
+50,2026-06-24,Wednesday,12:00 PT,Seattle,Seattle,Washington,USA,Lumen Field,Bosnia & Herzegovina,Qatar,Group B,09:00 PT,10:00 PT,14:00 PT,15:00 PT
+51,2026-06-24,Wednesday,18:00 ET,Miami Gardens,Miami,Florida,USA,Hard Rock Stadium,Scotland,Brazil,Group C,15:00 ET,16:00 ET,20:00 ET,21:00 ET
+52,2026-06-24,Wednesday,18:00 ET,Atlanta,Atlanta,Georgia,USA,Mercedes-Benz Stadium,Morocco,Haiti,Group C,15:00 ET,16:00 ET,20:00 ET,21:00 ET
+53,2026-06-24,Wednesday,19:00 CST,Mexico City,Mexico City,Ciudad de México,Mexico,Estadio Azteca,Czechia,Mexico,Group A,16:00 CST,17:00 CST,21:00 CST,22:00 CST
+54,2026-06-24,Wednesday,20:00 CST,Monterrey,Monterrey,Nuevo León,Mexico,Estadio BBVA,South Africa,South Korea,Group A,17:00 CST,18:00 CST,22:00 CST,23:00 CST
+55,2026-06-25,Thursday,16:00 ET,Philadelphia,Philadelphia,Pennsylvania,USA,Lincoln Financial Field,Curaçao,Ivory Coast,Group E,13:00 ET,14:00 ET,18:00 ET,19:00 ET
+56,2026-06-25,Thursday,16:00 ET,East Rutherford,New York City/Jersey City,New Jersey,USA,MetLife Stadium,Ecuador,Germany,Group E,13:00 ET,14:00 ET,18:00 ET,19:00 ET
+57,2026-06-25,Thursday,18:00 CT,Arlington,Dallas,Texas,USA,AT&T Stadium,Japan,Sweden,Group F,15:00 CT,16:00 CT,20:00 CT,21:00 CT
+58,2026-06-25,Thursday,18:00 CT,Kansas City,Kansas City,Missouri,USA,Arrowhead Stadium,Tunisia,Netherlands,Group F,15:00 CT,16:00 CT,20:00 CT,21:00 CT
+59,2026-06-25,Thursday,19:00 PT,Inglewood,Los Angeles,California,USA,SoFi Stadium,Türkiye,USA,Group D,16:00 PT,17:00 PT,21:00 PT,22:00 PT
+60,2026-06-25,Thursday,19:00 PT,Santa Clara,San Francisco,California,USA,Levi's Stadium,Paraguay,Australia,Group D,16:00 PT,17:00 PT,21:00 PT,22:00 PT
+61,2026-06-26,Friday,15:00 ET,Foxborough,Boston,Massachusetts,USA,Gillette Stadium,Norway,France,Group I,12:00 ET,13:00 ET,17:00 ET,18:00 ET
+62,2026-06-26,Friday,15:00 ET,Toronto,Toronto,Ontario,Canada,BMO Field,Senegal,Iraq,Group I,12:00 ET,13:00 ET,17:00 ET,18:00 ET
+63,2026-06-26,Friday,19:00 CT,Houston,Houston,Texas,USA,NRG Stadium,Cape Verde,Saudi Arabia,Group H,16:00 CT,17:00 CT,21:00 CT,22:00 CT
+64,2026-06-26,Friday,18:00 CST,Zapopan,Guadalajara,Jalisco,Mexico,Estadio Akron,Uruguay,Spain,Group H,15:00 CST,16:00 CST,20:00 CST,21:00 CST
+65,2026-06-26,Friday,20:00 PT,Seattle,Seattle,Washington,USA,Lumen Field,Egypt,Iran,Group G,17:00 PT,18:00 PT,22:00 PT,23:00 PT
+66,2026-06-26,Friday,20:00 PT,Vancouver,Vancouver,British Columbia,Canada,BC Place,New Zealand,Belgium,Group G,17:00 PT,18:00 PT,22:00 PT,23:00 PT
+67,2026-06-27,Saturday,17:00 ET,East Rutherford,New York City/Jersey City,New Jersey,USA,MetLife Stadium,Panama,England,Group L,14:00 ET,15:00 ET,19:00 ET,20:00 ET
+68,2026-06-27,Saturday,17:00 ET,Philadelphia,Philadelphia,Pennsylvania,USA,Lincoln Financial Field,Croatia,Ghana,Group L,14:00 ET,15:00 ET,19:00 ET,20:00 ET
+69,2026-06-27,Saturday,19:30 ET,Miami Gardens,Miami,Florida,USA,Hard Rock Stadium,Colombia,Portugal,Group K,16:30 ET,17:30 ET,21:30 ET,22:30 ET
+70,2026-06-27,Saturday,19:30 ET,Atlanta,Atlanta,Georgia,USA,Mercedes-Benz Stadium,DR Congo,Uzbekistan,Group K,16:30 ET,17:30 ET,21:30 ET,22:30 ET
+71,2026-06-27,Saturday,21:00 CT,Kansas City,Kansas City,Missouri,USA,Arrowhead Stadium,Algeria,Austria,Group J,18:00 CT,19:00 CT,23:00 CT,00:00 CT (2026-06-28)
+72,2026-06-27,Saturday,21:00 CT,Arlington,Dallas,Texas,USA,AT&T Stadium,Jordan,Argentina,Group J,18:00 CT,19:00 CT,23:00 CT,00:00 CT (2026-06-28)
+73,2026-06-28,Sunday,12:00 PT,Inglewood,Los Angeles,California,USA,SoFi Stadium,Runner-up Group A,Runner-up Group B,Round of 32,09:00 PT,10:00 PT,14:30 PT,15:30 PT
+74,2026-06-29,Monday,16:30 ET,Foxborough,Boston,Massachusetts,USA,Gillette Stadium,Winner Group E,3rd Best A/B/C/D/F,Round of 32,13:30 ET,14:30 ET,19:00 ET,20:00 ET
+75,2026-06-29,Monday,18:00 CT,Guadalupe,Monterrey,Nuevo León,Mexico,Estadio BBVA,Winner Group F,Runner-up Group C,Round of 32,15:00 CT,16:00 CT,20:30 CT,21:30 CT
+76,2026-06-29,Monday,12:00 ET,Houston,Houston,Texas,USA,NRG Stadium,Winner Group C,Runner-up Group F,Round of 32,09:00 ET,10:00 ET,14:30 ET,15:30 ET
+77,2026-06-30,Tuesday,17:00 ET,East Rutherford,New York City/Jersey City,New Jersey,USA,MetLife Stadium,Winner Group I,3rd Best C/D/F/G/H,Round of 32,14:00 ET,15:00 ET,19:30 ET,20:30 ET
+78,2026-06-30,Tuesday,12:00 ET,Arlington,Dallas,Texas,USA,AT&T Stadium,Runner-up Group E,Runner-up Group I,Round of 32,09:00 ET,10:00 ET,14:30 ET,15:30 ET
+79,2026-06-30,Tuesday,18:00 CST,Mexico City,Mexico City,Ciudad de México,Mexico,Estadio Azteca,Winner Group A,3rd Best C/E/F/H/I,Round of 32,15:00 CST,16:00 CST,20:30 CST,21:30 CST
+80,2026-07-01,Wednesday,12:00 ET,Atlanta,Atlanta,Georgia,USA,Mercedes-Benz Stadium,Winner Group L,3rd Best E/H/I/J/K,Round of 32,09:00 ET,10:00 ET,14:30 ET,15:30 ET
+81,2026-07-01,Wednesday,17:00 PT,Santa Clara,San Francisco,California,USA,Levi's Stadium,Winner Group D,3rd Best B/E/F/I/J,Round of 32,14:00 PT,15:00 PT,19:30 PT,20:30 PT
+82,2026-07-01,Wednesday,13:00 PT,Seattle,Seattle,Washington,USA,Lumen Field,Winner Group G,3rd Best A/E/H/I/J,Round of 32,10:00 PT,11:00 PT,15:30 PT,16:30 PT
+83,2026-07-02,Thursday,19:00 ET,Toronto,Toronto,Ontario,Canada,BMO Field,Runner-up Group K,Runner-up Group L,Round of 32,16:00 ET,17:00 ET,21:30 ET,22:30 ET
+84,2026-07-02,Thursday,12:00 PT,Inglewood,Los Angeles,California,USA,SoFi Stadium,Winner Group H,Runner-up Group J,Round of 32,09:00 PT,10:00 PT,14:30 PT,15:30 PT
+85,2026-07-02,Thursday,20:00 PT,Vancouver,Vancouver,British Columbia,Canada,BC Place,Winner Group B,3rd Best E/F/G/I/J,Round of 32,17:00 PT,18:00 PT,22:30 PT,23:30 PT
+86,2026-07-03,Friday,18:00 ET,Miami Gardens,Miami,Florida,USA,Hard Rock Stadium,Winner Group J,Runner-up Group H,Round of 32,15:00 ET,16:00 ET,20:30 ET,21:30 ET
+87,2026-07-03,Friday,19:30 CT,Kansas City,Kansas City,Missouri,USA,Arrowhead Stadium,Winner Group K,3rd Best D/E/I/J/L,Round of 32,16:30 CT,17:30 CT,22:00 CT,23:00 CT
+88,2026-07-03,Friday,12:00 CT,Arlington,Dallas,Texas,USA,AT&T Stadium,Runner-up Group D,Runner-up Group G,Round of 32,09:00 CT,10:00 CT,14:30 CT,15:30 CT
+89,2026-07-04,Saturday,17:00 ET,Philadelphia,Philadelphia,Pennsylvania,USA,Lincoln Financial Field,Winner Match 74,Winner Match 77,Round of 16,14:00 ET,15:00 ET,19:30 ET,20:30 ET
+90,2026-07-04,Saturday,12:00 ET,Houston,Houston,Texas,USA,NRG Stadium,Winner Match 73,Winner Match 75,Round of 16,09:00 ET,10:00 ET,14:30 ET,15:30 ET
+91,2026-07-05,Sunday,16:00 ET,East Rutherford,New York City/Jersey City,New Jersey,USA,MetLife Stadium,Winner Match 76,Winner Match 78,Round of 16,13:00 ET,14:00 ET,18:30 ET,19:30 ET
+92,2026-07-05,Sunday,17:00 CST,Mexico City,Mexico City,Ciudad de México,Mexico,Estadio Azteca,Winner Match 79,Winner Match 80,Round of 16,14:00 CST,15:00 CST,19:30 CST,20:30 CST
+93,2026-07-06,Monday,13:00 CT,Arlington,Dallas,Texas,USA,AT&T Stadium,Winner Match 83,Winner Match 84,Round of 16,10:00 CT,11:00 CT,15:30 CT,16:30 CT
+94,2026-07-06,Monday,17:00 PT,Seattle,Seattle,Washington,USA,Lumen Field,Winner Match 81,Winner Match 82,Round of 16,14:00 PT,15:00 PT,19:30 PT,20:30 PT
+95,2026-07-07,Tuesday,12:00 ET,Atlanta,Atlanta,Georgia,USA,Mercedes-Benz Stadium,Winner Match 86,Winner Match 88,Round of 16,09:00 ET,10:00 ET,14:30 ET,15:30 ET
+96,2026-07-07,Tuesday,13:00 PT,Vancouver,Vancouver,British Columbia,Canada,BC Place,Winner Match 85,Winner Match 87,Round of 16,10:00 PT,11:00 PT,15:30 PT,16:30 PT
+97,2026-07-09,Thursday,16:00 ET,Foxborough,Boston,Massachusetts,USA,Gillette Stadium,Winner Match 89,Winner Match 90,Quarter-final,13:00 ET,14:00 ET,18:30 ET,19:30 ET
+98,2026-07-10,Friday,12:00 PT,Inglewood,Los Angeles,California,USA,SoFi Stadium,Winner Match 93,Winner Match 94,Quarter-final,09:00 PT,10:00 PT,14:30 PT,15:30 PT
+99,2026-07-11,Saturday,17:00 ET,Miami Gardens,Miami,Florida,USA,Hard Rock Stadium,Winner Match 91,Winner Match 92,Quarter-final,14:00 ET,15:00 ET,19:30 ET,20:30 ET
+100,2026-07-11,Saturday,19:00 CT,Kansas City,Kansas City,Missouri,USA,Arrowhead Stadium,Winner Match 95,Winner Match 96,Quarter-final,16:00 CT,17:00 CT,21:30 CT,22:30 CT
+101,2026-07-14,Tuesday,14:00 CT,Arlington,Dallas,Texas,USA,AT&T Stadium,Winner Match 97,Winner Match 98,Semi-final,11:00 CT,12:00 CT,16:30 CT,17:30 CT
+102,2026-07-15,Wednesday,15:00 ET,Atlanta,Atlanta,Georgia,USA,Mercedes-Benz Stadium,Winner Match 99,Winner Match 100,Semi-final,12:00 ET,13:00 ET,17:30 ET,18:30 ET
+103,2026-07-18,Saturday,17:00 ET,Miami Gardens,Miami,Florida,USA,Hard Rock Stadium,Loser Match 101,Loser Match 102,Third-place,14:00 ET,15:00 ET,19:30 ET,20:30 ET
+104,2026-07-19,Sunday,15:00 ET,East Rutherford,New York City/Jersey City,New Jersey,USA,MetLife Stadium,Winner Match 101,Winner Match 102,Final,12:00 ET,13:00 ET,17:30 ET,18:30 ET
