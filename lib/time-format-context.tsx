@@ -13,7 +13,7 @@ interface TimeFormatContextType {
 const TimeFormatContext = createContext<TimeFormatContextType | undefined>(undefined);
 
 export function TimeFormatProvider({ children }: { children: ReactNode }) {
-  const [format, setFormat] = useState<TimeFormat>("24h");
+  const [format, setFormat] = useState<TimeFormat>("12h");
 
   const toggleFormat = () => {
     setFormat((prev) => (prev === "24h" ? "12h" : "24h"));
