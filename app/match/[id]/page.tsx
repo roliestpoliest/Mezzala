@@ -54,8 +54,9 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
           </div>
           <p className="mt-5 text-[15px] text-ink md:mt-6 md:text-base">{m.impactReason}</p>
           <p className="mt-5 border-t border-rule pt-5 text-[11px] text-muted md:mt-6 md:pt-6 md:text-xs">
-            Score combines stadium capacity, stage weight, weekday vs weekend, and rush-hour
-            overlap. See the “How impact is scored” section on the home page.
+            Score estimates peak egress vehicles per hour from capacity, transit access, highway
+            dispersal, rush-hour overlap, day, and stage. Buckets are quantiles across all 104
+            tournament matches. See docs/impact-model.md.
           </p>
         </div>
       </div>
