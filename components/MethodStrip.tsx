@@ -1,8 +1,8 @@
 const FACTORS = [
-  { weight: "+3", label: "70k+ stadium", note: "SoFi, MetLife, AT&T" },
-  { weight: "+3", label: "Final or knockout", note: "SF, QF, R16" },
-  { weight: "+1", label: "Weekday", note: "Mon – Fri" },
-  { weight: "+1", label: "Rush-hour overlap", note: "7–9, 16–19 local" },
+  { weight: "×", label: "Capacity × load factor", note: "expected attendees" },
+  { weight: "×", label: "Car mode share", note: "rail proximity adjusts" },
+  { weight: "÷", label: "Dispersal factor", note: "highways + corridors" },
+  { weight: "×", label: "Rush, day, stage", note: "Friday PM is worst" },
 ];
 
 export function MethodStrip() {
@@ -16,7 +16,7 @@ export function MethodStrip() {
           How impact is scored
         </p>
         <h2 className="mt-2 font-display text-2xl font-bold tracking-tight md:text-3xl">
-          Capacity, stage, weekday, kickoff hour. No magic.
+          Estimated peak vehicles per hour. Bucketed by tournament quantile.
         </h2>
       </div>
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:flex md:flex-wrap md:gap-16">
