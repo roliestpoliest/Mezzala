@@ -22,6 +22,7 @@ Public. Anyone living in or commuting through a host metro area. Deep-linkable p
 - **Tests:** Vitest + React Testing Library; Playwright optional for e2e
 
 Explicitly rejected:
+
 - TanStack DB — built for live-syncing collections; 104 immutable rows do not need it.
 - Database — data is static between deploys.
 - Mapbox/MapLibre — token management not justified for v1.
@@ -43,19 +44,19 @@ A one-shot `scripts/csv-to-json.ts` converts the existing CSV to `matches.json`.
 ```ts
 // data/matches.json entries
 type MatchInput = {
-  id: number;                  // match_number
-  date: string;                // ISO date, e.g. "2026-06-11"
-  kickoffLocal: string;        // "13:00"
-  tz: string;                  // IANA, e.g. "America/Mexico_City"
+  id: number; // match_number
+  date: string; // ISO date, e.g. "2026-06-11"
+  kickoffLocal: string; // "13:00"
+  tz: string; // IANA, e.g. "America/Mexico_City"
   hostCity: string;
-  nearestMajorCity: string;    // used for filter/slug
+  nearestMajorCity: string; // used for filter/slug
   state: string;
   country: "USA" | "Canada" | "Mexico";
-  stadium: string;             // joins to venues.json
+  stadium: string; // joins to venues.json
   teams: [string, string];
-  stage: string;               // "Group A", "Round of 32", "Final", ...
+  stage: string; // "Group A", "Round of 32", "Final", ...
   windows: {
-    arrival: string;           // "10:00"
+    arrival: string; // "10:00"
     gatesOpen: string;
     end: string;
     egressClear: string;
@@ -64,7 +65,7 @@ type MatchInput = {
 
 // data/venues.json entries
 type Venue = {
-  stadium: string;             // primary key
+  stadium: string; // primary key
   capacity: number;
   lat: number;
   lng: number;
@@ -75,8 +76,8 @@ type Match = MatchInput & {
   capacity: number;
   lat: number;
   lng: number;
-  impactScore: 1 | 2 | 3;      // low | med | high
-  impactReason: string;        // human-readable rationale
+  impactScore: 1 | 2 | 3; // low | med | high
+  impactReason: string; // human-readable rationale
 };
 ```
 
