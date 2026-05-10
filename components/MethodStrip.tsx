@@ -1,8 +1,18 @@
 const FACTORS = [
-  { weight: "×", label: "Capacity × load factor", note: "expected attendees" },
-  { weight: "×", label: "Car mode share", note: "rail proximity adjusts" },
-  { weight: "÷", label: "Dispersal factor", note: "highways + corridors" },
-  { weight: "×", label: "Rush, day, stage", note: "Friday PM is worst" },
+  {
+    weight: "×",
+    weightLabel: "times",
+    label: "Capacity × load factor",
+    note: "expected attendees",
+  },
+  { weight: "×", weightLabel: "times", label: "Car mode share", note: "rail proximity adjusts" },
+  {
+    weight: "÷",
+    weightLabel: "divided by",
+    label: "Dispersal factor",
+    note: "highways + corridors",
+  },
+  { weight: "×", weightLabel: "times", label: "Rush, day, stage", note: "Friday PM is worst" },
 ];
 
 export function MethodStrip() {
@@ -22,8 +32,11 @@ export function MethodStrip() {
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:flex md:flex-wrap md:gap-16">
         {FACTORS.map((f) => (
           <div key={f.label} className="flex flex-col gap-1">
-            <span className="font-display text-2xl font-bold tracking-tight md:text-3xl">
-              {f.weight}
+            <span
+              aria-label={f.weightLabel}
+              className="font-display text-2xl font-bold tracking-tight md:text-3xl"
+            >
+              <span aria-hidden="true">{f.weight}</span>
             </span>
             <span className="text-xs font-semibold md:text-sm">{f.label}</span>
             <span className="text-[11px] text-white/60 md:text-xs">{f.note}</span>
