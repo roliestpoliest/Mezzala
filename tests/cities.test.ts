@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { citiesFromMatches, cityBySlug, matchesForCity } from "@/lib/cities";
 import type { Match } from "@/lib/data";
+import { cityCodeFor } from "@/lib/city-abbreviations";
 
 const m = (id: number, city: string, country: Match["country"], date = "2026-06-12"): Match => ({
   id,
@@ -32,6 +33,7 @@ describe("citiesFromMatches", () => {
     ]);
     expect(cities.map((c) => c.name)).toEqual(["Atlanta", "Toronto"]);
     expect(cities.find((c) => c.name === "Toronto")?.matchCount).toBe(2);
+    expect(cities.find((c) => c.name === "Toronto")?.airportCode).toBe(cityCodeFor("Toronto"));
   });
 
   it("looks up city by slug", () => {

@@ -5,6 +5,7 @@ import { CityView } from "@/components/CityView";
 import { CityViewSkeleton } from "@/components/CityViewSkeleton";
 import { getMatches } from "@/lib/data";
 import { citiesFromMatches, cityBySlug, matchesForCity } from "@/lib/cities";
+import { cityLabel } from "@/lib/city-abbreviations";
 
 export function generateStaticParams() {
   return citiesFromMatches(getMatches()).map((c) => ({ slug: c.slug }));
@@ -26,10 +27,10 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           ← All cities
         </Link>
         <h1 className="mt-3 font-display text-[44px] font-bold leading-[1.04] tracking-tighter text-ink md:mt-4 md:text-7xl md:leading-[0.95]">
-          {city.name}
+          {cityLabel(city.name)}
         </h1>
         <p className="mt-4 max-w-xl text-[15px] leading-[1.5] text-muted md:mt-6 md:text-lg md:leading-7">
-          {matches.length} matches will impact traffic in {city.name}, {city.country} between
+          {matches.length} matches will impact traffic in {cityLabel(city.name)}, {city.country} between
           June&nbsp;11 and July&nbsp;19, 2026.
         </p>
       </section>

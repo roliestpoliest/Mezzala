@@ -1,8 +1,10 @@
 import type { Match } from "./data";
+import { cityCodeFor } from "./city-abbreviations";
 import { toSlug } from "./slug";
 
 export type CitySummary = {
   name: string;
+  airportCode: string;
   slug: string;
   country: string;
   matchCount: number;
@@ -25,6 +27,7 @@ export function citiesFromMatches(matches: Match[]): CitySummary[] {
     } else {
       map.set(key, {
         name: key,
+        airportCode: cityCodeFor(key),
         slug: toSlug(key),
         country: m.country,
         matchCount: 1,
@@ -51,6 +54,7 @@ export function cityDetailRowsFromMatches(matches: Match[]): CityDetailRow[] {
     } else {
       map.set(key, {
         name: key,
+        airportCode: cityCodeFor(key),
         slug: toSlug(key),
         country: m.country,
         matchCount: 1,
