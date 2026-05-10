@@ -21,7 +21,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
     <main>
       <section className="border-b border-rule px-5 py-10 md:px-16 md:py-24">
         <Link
-          href="/"
+          href="/city"
           className="text-[11px] font-semibold uppercase tracking-widest text-cobalt hover:underline md:text-xs"
         >
           ← All cities
