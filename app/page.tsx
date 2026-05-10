@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { Hero } from "@/components/Hero";
-import { MethodStrip } from "@/components/MethodStrip";
 import { CityView } from "@/components/CityView";
 import { CityViewSkeleton } from "@/components/CityViewSkeleton";
 import { getMatches } from "@/lib/data";
@@ -15,7 +14,6 @@ export default function Home() {
       <Suspense fallback={<CityViewSkeleton />}>
         <CityView matches={matches} />
       </Suspense>
-      <MethodStrip />
     </main>
   );
 }
