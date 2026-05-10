@@ -20,16 +20,15 @@ export function Header() {
         </span>
       </Link>
       <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
-        <Link href="/">Schedule</Link>
-        <Link href="/city">Cities</Link>
-        <Link href="/#method">Method</Link>
         <button
           type="button"
           onClick={toggleFormat}
-          className="ml-4 rounded border border-ink px-3 py-1.5 text-xs font-semibold uppercase tracking-widest transition-colors hover:bg-ink hover:text-white"
+          className="rounded border border-ink px-3 py-1.5 text-xs font-semibold uppercase tracking-widest transition-colors hover:bg-ink hover:text-white"
         >
           {format}
         </button>
+        <Link href="/">Schedule</Link>
+        <Link href="/city">Cities</Link>
       </nav>
       <div className="flex items-center gap-4 md:hidden">
         <button
@@ -60,9 +59,6 @@ export function Header() {
             </Link>
             <Link href="/city" onClick={() => setMenuOpen(false)} className="text-sm font-medium">
               Cities
-            </Link>
-            <Link href="/#method" onClick={() => setMenuOpen(false)} className="text-sm font-medium">
-              Method
             </Link>
           </nav>
         </div>
