@@ -13,6 +13,6 @@ const RAIL_BANDS: Array<{ maxM: number; base: number }> = [
 
 export function carModeShare(a: AccessInput): number {
   const band = RAIL_BANDS.find((b) => a.nearestRailM <= b.maxM)!;
-  const linesBonus = Math.min(a.railLinesWithin1km, 3) * 0.033;
-  return Math.max(0.55, Math.min(0.95, band.base - linesBonus));
+  const linesPenalty = Math.min(a.railLinesWithin1km, 3) * 0.033;
+  return Math.max(0.55, Math.min(0.95, band.base - linesPenalty));
 }
