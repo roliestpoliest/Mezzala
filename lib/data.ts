@@ -1,0 +1,77 @@
+import { z } from "zod";
+import matchesJson from "@/data/matches.json";
+import venuesJson from "@/data/venues.json";
+import { score, type ImpactBucket } from "./score";
+
+const MatchInputSchema = z.object({
+  id: z.number(),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  kickoffLocal: z.string(),
+  tz: z.string(),
+  hostCity: z.string(),
+  nearestMajorCity: z.string(),
+  state: z.string(),
+  country: z.enum(["USA", "Canada", "Mexico"]),
+  stadium: z.string(),
+  teams: z.tuple([z.string(), z.string()]),
+  stage: z.string(),
+  windows: z.object({
+    arrival: z.string(),
+    gatesOpen: z.string(),
+    end: z.string(),
+    egressClear: z.string(),
+  }),
+});
+
+const VenueSchema = z.object({
+  stadium: z.string(),
+  capacity: z.number().int().positive(),
+  lat: z.number(),
+  lng: z.number(),
+});
+
+export type MatchInput = z.infer<typeof MatchInputSchema>;
+export type Venue = z.infer<typeof VenueSchema>;
+
+export type Match = MatchInput & {
+  capacity: number;
+  lat: number;
+  lng: number;
+  impactScore: ImpactBucket;
+  impactReason: string;
+};
+
+let cache: Match[] | null = null;
+
+function load(): Match[] {
+  const matches = z.array(MatchInputSchema).parse(matchesJson);
+  const venues = z.array(VenueSchema).parse(venuesJson);
+  const venueByStadium = new Map(venues.map((v) => [v.stadium, v]));
+
+  return matches.map((m) => {
+    const venue = venueByStadium.get(m.stadium);
+    if (!venue) {
+      throw new Error(`Missing venue entry for stadium: ${m.stadium}`);
+    }
+    const s = score({
+      capacity: venue.capacity,
+      stage: m.stage,
+      date: m.date,
+      kickoffLocal: m.kickoffLocal,
+      egressLocal: m.windows.egressClear,
+    });
+    return {
+      ...m,
+      capacity: venue.capacity,
+      lat: venue.lat,
+      lng: venue.lng,
+      impactScore: s.score,
+      impactReason: s.reason,
+    };
+  });
+}
+
+export function getMatches(): Match[] {
+  if (!cache) cache = load();
+  return cache;
+}
