@@ -1,5 +1,8 @@
 import Link from "next/link";
+import React, { useState } from "react";
 import type { Match } from "@/lib/data";
+import { cityCodeFor } from "@/lib/city-abbreviations";
+import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
 const TONE = {
@@ -39,8 +42,15 @@ export function MatchCalendar({ matches }: { matches: Match[] }) {
     { y: 2026, m: 5, label: "June 2026" },
     { y: 2026, m: 6, label: "July 2026" },
   ];
+  // Track open popovers by ISO so clicking the whole cell can open the popover
+  const [openMap, setOpenMap] = useState<Record<string, boolean>>({});
+
+  function openPopoverFor(iso: string, value: boolean) {
+    setOpenMap((s) => ({ ...s, [iso]: value }));
+  }
+
   return (
-    <div className="grid gap-10 md:grid-cols-2 md:gap-12">
+    <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
       {months.map(({ y, m, label }) => {
         const cells = buildMonth(y, m, byDate);
         return (
@@ -59,8 +69,31 @@ export function MatchCalendar({ matches }: { matches: Match[] }) {
               {cells.map((c, i) => (
                 <div
                   key={i}
+                  onClick={(e) => {
+                    // don't open popover when user clicked a link inside the cell
+                    const target = e.target as HTMLElement;
+                    if (target && typeof target.closest === "function") {
+                      const a = target.closest("a");
+                      if (a) return;
+                    }
+                    if (!c.iso) return;
+                    openPopoverFor(c.iso, true);
+                  }}
+                  onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      const target = e.target as HTMLElement;
+                      if (target && typeof target.closest === "function") {
+                        const a = target.closest("a");
+                        if (a) return;
+                      }
+                      if (!c.iso) return;
+                      openPopoverFor(c.iso, true);
+                    }
+                  }}
+                  tabIndex={c.iso ? 0 : -1}
                   className={cn(
-                    "min-h-14 bg-white p-1.5 text-[11px] md:min-h-20 md:p-2 md:text-xs",
+                    "min-h-14 bg-white p-1.5 text-[11px] md:min-h-20 md:p-2 md:text-xs cursor-pointer hover:shadow-sm hover:brightness-95 focus:brightness-95 transition",
                     c.maxScore === 0 ? "" : TONE[c.maxScore],
                   )}
                 >
@@ -69,15 +102,39 @@ export function MatchCalendar({ matches }: { matches: Match[] }) {
                       <div className="font-semibold">{c.day}</div>
                       <ul className="mt-1 space-y-0.5">
                         {c.matches.slice(0, 2).map((m) => (
-                          <li key={m.id} className="truncate text-[9px] md:text-[10px]">
+                          <li
+                            key={m.id}
+                            className="truncate md:overflow-visible md:whitespace-normal md:break-words text-[9px] md:text-[10px]"
+                          >
                             <Link href={`/match/${m.id}`} className="hover:underline">
-                              {m.teams[0].slice(0, 3)}–{m.teams[1].slice(0, 3)}
+                              {cityCodeFor(m.nearestMajorCity)} · {m.teams[0].slice(0, 3)}–
+                              {m.teams[1].slice(0, 3)}
                             </Link>
                           </li>
                         ))}
                         {c.matches.length > 2 ? (
                           <li className="text-[9px] text-muted md:text-[10px]">
-                            +{c.matches.length - 2}
+                            <Popover open={!!openMap[c.iso]} onOpenChange={(o) => openPopoverFor(c.iso, o)}>
+                              <PopoverTrigger asChild>
+                                <button className="cursor-pointer rounded px-1 py-0.5 hover:underline">
+                                  +{c.matches.length - 2}
+                                </button>
+                              </PopoverTrigger>
+                              <PopoverContent
+                                align="center"
+                                className="!w-fit !max-w-[calc(100vw-1rem)]"
+                              >
+                                <ul className="space-y-1 text-sm max-w-[calc(100vw-2rem)]">
+                                  {c.matches.slice(2).map((m) => (
+                                    <li key={m.id}>
+                                      <Link href={`/match/${m.id}`} className="hover:underline block">
+                                        {cityCodeFor(m.nearestMajorCity)} · {m.teams[0]} – {m.teams[1]}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </PopoverContent>
+                            </Popover>
                           </li>
                         ) : null}
                       </ul>
