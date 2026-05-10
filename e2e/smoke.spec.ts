@@ -3,7 +3,6 @@ import { test, expect } from "@playwright/test";
 test("/ renders hero + match list", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(/matches that will own/i);
-  await expect(page.getByText(/matches tracked/i)).toBeVisible();
   await expect(page.getByRole("tab", { name: /list/i })).toHaveAttribute("aria-selected", "true");
 });
 

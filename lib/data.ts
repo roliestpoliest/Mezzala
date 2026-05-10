@@ -43,6 +43,7 @@ export type Match = MatchInput & {
   lng: number;
   impactScore: ImpactBucket;
   impactReason: string;
+  impactDetails: string;
 };
 
 let cache: Match[] | null = null;
@@ -80,6 +81,15 @@ function load(): Match[] {
     lng: venue.lng,
     impactScore: bucketFor(r.raw, thresholds.p33, thresholds.p66),
     impactReason: r.reason,
+    impactDetails: [
+      `Estimated peak: ${Math.round(r.raw).toLocaleString()} veh/hr`,
+      `Attendees: ${Math.round(r.components.attendees).toLocaleString()}`,
+      `Car mode share: ${Math.round(r.components.carModeShare * 100)}%`,
+      `Dispersal factor: ${r.components.dispersal.toFixed(2)}x`,
+      `Rush overlap: ${r.components.rushOverlapMin} min`,
+      `Day multiplier: ${r.components.dayMult.toFixed(2)}x`,
+      `Stage multiplier: ${r.components.stageMult.toFixed(2)}x`,
+    ].join("\n"),
   }));
 }
 
