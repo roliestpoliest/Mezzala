@@ -1,3 +1,12 @@
+import {
+  carModeShare,
+  dispersalFactor,
+  rushOverlapMinutes,
+  dayMultiplier,
+  stageMultiplier,
+  loadFactorFor,
+} from "./score-helpers";
+
 export type ImpactBucket = 1 | 2 | 3;
 
 export type ScoreInput = {
@@ -6,65 +15,88 @@ export type ScoreInput = {
   date: string;
   kickoffLocal: string;
   egressLocal: string;
+  nearestRailM: number;
+  railLinesWithin1km: number;
+  nearestHighwayM: number;
+  highwayCorridors: number;
 };
 
 export type ScoreResult = {
-  score: ImpactBucket;
-  raw: number;
+  raw: number; // estimated peak vehicles per hour (post-multipliers)
   reason: string;
+  components: {
+    attendees: number;
+    carModeShare: number;
+    dispersal: number;
+    rushOverlapMin: number;
+    dayMult: number;
+    stageMult: number;
+  };
 };
 
-const KNOCKOUT_HEAVY = ["Final", "Semi-final", "Quarter-final"];
-const KNOCKOUT_LIGHT = ["Round of 32", "Round of 16"];
+const AVG_OCCUPANCY = 2.5;
+const EGRESS_HOURS = 2.0;
 
-function capacityWeight(c: number): number {
-  if (c >= 70_000) return 3;
-  if (c >= 50_000) return 2;
-  if (c >= 30_000) return 1;
-  return 0;
+export function rawScore(input: ScoreInput): ScoreResult {
+  const lf = loadFactorFor(input.stage);
+  const attendees = input.capacity * lf;
+  const cms = carModeShare({
+    nearestRailM: input.nearestRailM,
+    railLinesWithin1km: input.railLinesWithin1km,
+  });
+  const disp = dispersalFactor({
+    nearestHighwayM: input.nearestHighwayM,
+    highwayCorridors: input.highwayCorridors,
+  });
+  const carTrips = (attendees * cms) / AVG_OCCUPANCY;
+  const peakVehPerHr = carTrips / EGRESS_HOURS / disp;
+
+  const overlapMin = rushOverlapMinutes(input.kickoffLocal, input.egressLocal);
+  const rushMult = 1 + (overlapMin / 60) * 0.25;
+  const dMult = dayMultiplier(input.date);
+  const sMult = stageMultiplier(input.stage);
+
+  const raw = peakVehPerHr * rushMult * dMult * sMult;
+
+  const reasons: string[] = [
+    `~${Math.round(peakVehPerHr / 100) * 100} veh/hr peak`,
+    `${Math.round(cms * 100)}% car mode`,
+  ];
+  if (input.nearestRailM <= 1000) reasons.push(`${input.nearestRailM}m to rail`);
+  if (overlapMin > 0) reasons.push(`${overlapMin}-min rush overlap`);
+  if (dMult >= 1.15) reasons.push(dMult === 1.2 ? "Friday" : "weekday");
+  if (sMult > 1.0) reasons.push(input.stage.toLowerCase());
+
+  return {
+    raw,
+    reason: reasons.join(", "),
+    components: {
+      attendees,
+      carModeShare: cms,
+      dispersal: disp,
+      rushOverlapMin: overlapMin,
+      dayMult: dMult,
+      stageMult: sMult,
+    },
+  };
 }
 
-function stageWeight(stage: string): number {
-  if (stage === "Final") return 3;
-  if (KNOCKOUT_HEAVY.includes(stage)) return 2;
-  if (KNOCKOUT_LIGHT.includes(stage)) return 1;
-  return 0;
+export function bucketsFromRaws(raws: number[]): { p33: number; p66: number } {
+  const sorted = [...raws].sort((a, b) => a - b);
+  const pick = (q: number) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
+  return { p33: pick(0.33), p66: pick(0.66) };
 }
 
-function dayWeight(date: string): number {
-  const day = new Date(date + "T12:00:00Z").getUTCDay();
-  return day === 0 || day === 6 ? 0 : 1;
-}
-
-function hourWeight(kickoff: string, egress: string): number {
-  const inRush = (h: number) => (h >= 7 && h < 9) || (h >= 16 && h < 19);
-  const k = parseInt(kickoff.split(":")[0], 10);
-  const e = parseInt(egress.split(":")[0], 10);
-  return inRush(k) || inRush(e) ? 1 : 0;
-}
-
-function bucket(raw: number): ImpactBucket {
-  if (raw >= 6) return 3;
-  if (raw >= 3) return 2;
+export function bucketFor(raw: number, p33: number, p66: number): ImpactBucket {
+  if (raw >= p66) return 3;
+  if (raw >= p33) return 2;
   return 1;
 }
 
-export function score(input: ScoreInput): ScoreResult {
-  const cw = capacityWeight(input.capacity);
-  const sw = stageWeight(input.stage);
-  const dw = dayWeight(input.date);
-  const hw = hourWeight(input.kickoffLocal, input.egressLocal);
-  const raw = cw + sw + dw + hw;
-
-  const reasons: string[] = [];
-  if (cw >= 2) reasons.push(`${Math.round(input.capacity / 1000)}k stadium`);
-  if (sw >= 1) reasons.push(input.stage.toLowerCase());
-  if (dw === 1) reasons.push("weekday");
-  if (hw === 1) reasons.push("rush-hour overlap");
-
-  return {
-    score: bucket(raw),
-    raw,
-    reason: reasons.length ? reasons.join(", ") : "low traffic profile",
-  };
+export function score(
+  input: ScoreInput,
+  thresholds: { p33: number; p66: number },
+): ScoreResult & { score: ImpactBucket } {
+  const r = rawScore(input);
+  return { ...r, score: bucketFor(r.raw, thresholds.p33, thresholds.p66) };
 }

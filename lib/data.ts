@@ -1,7 +1,7 @@
 import { z } from "zod";
 import matchesJson from "@/data/matches.json";
 import venuesJson from "@/data/venues.json";
-import { score, type ImpactBucket } from "./score";
+import { rawScore, bucketsFromRaws, bucketFor, type ImpactBucket } from "./score";
 
 const MatchInputSchema = z.object({
   id: z.number(),
@@ -52,27 +52,35 @@ function load(): Match[] {
   const venues = z.array(VenueSchema).parse(venuesJson);
   const venueByStadium = new Map(venues.map((v) => [v.stadium, v]));
 
-  return matches.map((m) => {
+  const enriched = matches.map((m) => {
     const venue = venueByStadium.get(m.stadium);
     if (!venue) {
       throw new Error(`Missing venue entry for stadium: ${m.stadium}`);
     }
-    const s = score({
+    const r = rawScore({
       capacity: venue.capacity,
       stage: m.stage,
       date: m.date,
       kickoffLocal: m.kickoffLocal,
       egressLocal: m.windows.egressClear,
+      nearestRailM: venue.nearestRailM,
+      railLinesWithin1km: venue.railLinesWithin1km,
+      nearestHighwayM: venue.nearestHighwayM,
+      highwayCorridors: venue.highwayCorridors,
     });
-    return {
-      ...m,
-      capacity: venue.capacity,
-      lat: venue.lat,
-      lng: venue.lng,
-      impactScore: s.score,
-      impactReason: s.reason,
-    };
+    return { m, venue, r };
   });
+
+  const thresholds = bucketsFromRaws(enriched.map((e) => e.r.raw));
+
+  return enriched.map(({ m, venue, r }) => ({
+    ...m,
+    capacity: venue.capacity,
+    lat: venue.lat,
+    lng: venue.lng,
+    impactScore: bucketFor(r.raw, thresholds.p33, thresholds.p66),
+    impactReason: r.reason,
+  }));
 }
 
 export function getMatches(): Match[] {
