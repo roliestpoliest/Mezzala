@@ -28,6 +28,10 @@ const VenueSchema = z.object({
   capacity: z.number().int().positive(),
   lat: z.number(),
   lng: z.number(),
+  nearestRailM: z.number().nonnegative(),
+  railLinesWithin1km: z.number().int().nonnegative(),
+  nearestHighwayM: z.number().nonnegative(),
+  highwayCorridors: z.number().int().nonnegative(),
 });
 
 export type MatchInput = z.infer<typeof MatchInputSchema>;
