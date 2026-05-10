@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MatchList } from "@/components/MatchList";
 import { TimeFormatProvider } from "@/lib/time-format-context";
 import type { Match } from "@/lib/data";
+import { cityCodeFor } from "@/lib/city-abbreviations";
 
 function makeMatches(n: number): Match[] {
   return Array.from({ length: n }, (_, i) => ({
@@ -66,6 +67,7 @@ describe("MatchList", () => {
     );
     expect(screen.getAllByText(/Team A/).length).toBe(20);
     expect(screen.queryByText(/Show all/)).not.toBeInTheDocument();
+    expect(screen.getAllByText(new RegExp(cityCodeFor("Los Angeles"))).length).toBeGreaterThan(0);
   });
 
   it("shows no toggle when matches under threshold", () => {

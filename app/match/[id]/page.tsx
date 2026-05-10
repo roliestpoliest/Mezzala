@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ImpactBadge } from "@/components/ImpactBadge";
 import { MatchDetailsClient } from "@/components/MatchDetailsClient";
 import { getMatches } from "@/lib/data";
+import { matchLocationLabel } from "@/lib/city-abbreviations";
 import { formatLongDate, tzLabel } from "@/lib/time";
 
 export function generateStaticParams() {
@@ -26,7 +27,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
         {m.teams[0]} vs {m.teams[1]}
       </h1>
       <p className="mt-3 text-sm text-muted md:text-lg">
-        {m.stage} · {m.stadium} · {m.hostCity}, {m.state}
+        {m.stage} · {m.stadium} · {matchLocationLabel(m)}
       </p>
       <div className="mt-8 grid gap-8 border-t-2 border-ink pt-6 md:mt-12 md:grid-cols-2 md:gap-12 md:pt-8">
         <dl className="space-y-5 md:space-y-6">

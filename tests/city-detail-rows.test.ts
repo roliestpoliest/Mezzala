@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cityDetailRowsFromMatches } from "@/lib/cities";
 import type { Match } from "@/lib/data";
+import { cityCodeFor } from "@/lib/city-abbreviations";
 
 const createMatch = (overrides: Partial<Match> = {}): Match => ({
   id: 1,
@@ -30,6 +31,7 @@ describe("cityDetailRowsFromMatches", () => {
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({
       name: "Los Angeles",
+      airportCode: cityCodeFor("Los Angeles"),
       matchCount: 1,
       firstDate: "2026-06-12",
       lastDate: "2026-06-12",
@@ -122,6 +124,7 @@ describe("cityDetailRowsFromMatches", () => {
     expect(rows).toHaveLength(2);
     expect(rows[0]).toMatchObject({
       name: "Los Angeles",
+      airportCode: cityCodeFor("Los Angeles"),
       region: "Los Angeles, CA",
       stadiums: ["SoFi"],
     });
