@@ -83,4 +83,13 @@ describe("loadFactorFor", () => {
   it("Group host = 0.95", () => {
     expect(loadFactorFor("Group A")).toBe(0.95);
   });
+  it("Third-place is lowest knockout draw", () => {
+    expect(loadFactorFor("Third-place")).toBeLessThan(loadFactorFor("Round of 32"));
+  });
+});
+
+describe("stageMultiplier Third-place", () => {
+  it("Third-place tracks light knockout", () => {
+    expect(stageMultiplier("Third-place")).toBe(1.02);
+  });
 });

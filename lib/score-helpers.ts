@@ -73,7 +73,7 @@ export function dayMultiplier(isoDate: string): number {
 }
 
 const KNOCKOUT_HEAVY = new Set(["Semi-final", "Quarter-final"]);
-const KNOCKOUT_LIGHT = new Set(["Round of 16", "Round of 32"]);
+const KNOCKOUT_LIGHT = new Set(["Round of 16", "Round of 32", "Third-place"]);
 
 export function stageMultiplier(stage: string): number {
   if (stage === "Final") return 1.1;
@@ -85,6 +85,7 @@ export function stageMultiplier(stage: string): number {
 export function loadFactorFor(stage: string): number {
   if (stage === "Final") return 1.0;
   if (KNOCKOUT_HEAVY.has(stage)) return 0.98;
+  if (stage === "Third-place") return 0.88;
   if (KNOCKOUT_LIGHT.has(stage)) return 0.94;
   return 0.95; // group default
 }
