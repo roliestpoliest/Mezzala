@@ -57,7 +57,7 @@ export function MatchList({
                 </div>
               </div>
               <div className="lg:hidden">
-                <ImpactBadge score={m.impactScore} reason={m.impactReason} />
+                <ImpactBadge score={m.impactScore} reason={m.impactReason} details={m.impactDetails} />
               </div>
               <div className="hidden min-w-0 text-sm lg:block">{dayOfWeek(m.date)}</div>
               <div className="hidden min-w-0 truncate text-sm lg:block">{m.hostCity}, {m.state}</div>
@@ -92,7 +92,7 @@ export function MatchList({
             </div>
             <div className="hidden min-w-0 truncate text-sm lg:block">{m.stage}</div>
             <div className="hidden min-w-0 justify-end lg:flex">
-              <ImpactBadge score={m.impactScore} reason={m.impactReason} />
+              <ImpactBadge score={m.impactScore} reason={m.impactReason} details={m.impactDetails} />
             </div>
           </Link>
         );

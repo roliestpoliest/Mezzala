@@ -20,6 +20,7 @@ const m = (id: number, city: string, country: Match["country"], date = "2026-06-
   lng: 0,
   impactScore: 1,
   impactReason: "low",
+  impactDetails: "Low impact",
 });
 
 describe("citiesFromMatches", () => {
