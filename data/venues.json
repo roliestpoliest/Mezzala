@@ -1,0 +1,18 @@
+[
+  { "stadium": "SoFi Stadium", "capacity": 70240, "lat": 33.9534, "lng": -118.3387 },
+  { "stadium": "MetLife Stadium", "capacity": 82500, "lat": 40.8135, "lng": -74.0745 },
+  { "stadium": "AT&T Stadium", "capacity": 80000, "lat": 32.7473, "lng": -97.0945 },
+  { "stadium": "Mercedes-Benz Stadium", "capacity": 71000, "lat": 33.7553, "lng": -84.4006 },
+  { "stadium": "Hard Rock Stadium", "capacity": 64767, "lat": 25.958, "lng": -80.2389 },
+  { "stadium": "NRG Stadium", "capacity": 72220, "lat": 29.6847, "lng": -95.4107 },
+  { "stadium": "Arrowhead Stadium", "capacity": 76416, "lat": 39.0489, "lng": -94.4839 },
+  { "stadium": "Lincoln Financial Field", "capacity": 67594, "lat": 39.9008, "lng": -75.1675 },
+  { "stadium": "Levi's Stadium", "capacity": 68500, "lat": 37.4031, "lng": -121.9697 },
+  { "stadium": "Lumen Field", "capacity": 68740, "lat": 47.5952, "lng": -122.3316 },
+  { "stadium": "Gillette Stadium", "capacity": 65878, "lat": 42.0909, "lng": -71.2643 },
+  { "stadium": "BMO Field", "capacity": 28026, "lat": 43.6332, "lng": -79.4185 },
+  { "stadium": "BC Place", "capacity": 54500, "lat": 49.2768, "lng": -123.1119 },
+  { "stadium": "Estadio Azteca", "capacity": 87523, "lat": 19.3029, "lng": -99.1505 },
+  { "stadium": "Estadio Akron", "capacity": 49850, "lat": 20.6817, "lng": -103.4625 },
+  { "stadium": "Estadio BBVA", "capacity": 53500, "lat": 25.6692, "lng": -100.2447 }
+]
