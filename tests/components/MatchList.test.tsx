@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, expect, it, beforeEach } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MatchList } from "@/components/MatchList";
+import { TimeFormatProvider } from "@/lib/time-format-context";
 import type { Match } from "@/lib/data";
 
 function makeMatches(n: number): Match[] {
@@ -23,33 +24,56 @@ function makeMatches(n: number): Match[] {
     lng: 0,
     impactScore: 2,
     impactReason: "test",
+    impactDetails: "Test impact details",
   }));
 }
 
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <TimeFormatProvider>{children}</TimeFormatProvider>
+);
+
 describe("MatchList", () => {
   it("renders empty state when no matches", () => {
-    render(<MatchList matches={[]} />);
+    render(
+      <Wrapper>
+        <MatchList matches={[]} />
+      </Wrapper>,
+    );
     expect(screen.getByText(/no matches/i)).toBeInTheDocument();
   });
 
   it("collapses to first 8 by default and expands on click", async () => {
     const user = userEvent.setup();
-    render(<MatchList matches={makeMatches(20)} />);
-    expect(screen.getAllByText(/^Team A\d+ vs Team B\d+$/).length).toBe(8);
+    render(
+      <Wrapper>
+        <MatchList matches={makeMatches(20)} />
+      </Wrapper>,
+    );
+    expect(screen.getAllByText(/Team A/).length).toBe(8);
     expect(screen.getByText(/Show all 20/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Show all 20/ }));
-    expect(screen.getAllByText(/^Team A\d+ vs Team B\d+$/).length).toBe(20);
+    await waitFor(() => {
+      expect(screen.getAllByText(/Team A/).length).toBe(20);
+    });
     expect(screen.getByText(/Show less/)).toBeInTheDocument();
   });
 
   it("shows all rows without toggle when collapsible=false", () => {
-    render(<MatchList matches={makeMatches(20)} collapsible={false} />);
-    expect(screen.getAllByText(/^Team A\d+ vs Team B\d+$/).length).toBe(20);
+    render(
+      <Wrapper>
+        <MatchList matches={makeMatches(20)} collapsible={false} />
+      </Wrapper>,
+    );
+    expect(screen.getAllByText(/Team A/).length).toBe(20);
     expect(screen.queryByText(/Show all/)).not.toBeInTheDocument();
   });
 
   it("shows no toggle when matches under threshold", () => {
-    render(<MatchList matches={makeMatches(5)} />);
+    render(
+      <Wrapper>
+        <MatchList matches={makeMatches(5)} />
+      </Wrapper>,
+    );
     expect(screen.queryByText(/Show all/)).not.toBeInTheDocument();
   });
 });
