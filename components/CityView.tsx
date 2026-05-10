@@ -1,0 +1,60 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import { CityFilter } from "@/components/CityFilter";
+import { ViewTabs, type ViewKey } from "@/components/ViewTabs";
+import { MatchList } from "@/components/MatchList";
+import { MatchCalendar } from "@/components/MatchCalendar";
+import { MatchMapClient } from "@/components/MatchMapClient";
+import { citiesFromMatches, matchesForCity } from "@/lib/cities";
+import type { Match } from "@/lib/data";
+
+type Props = {
+  matches: Match[];
+  initialCity?: string | null;
+  showCityFilter?: boolean;
+};
+
+export function CityView({ matches, initialCity = null, showCityFilter = true }: Props) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const view = (params.get("view") as ViewKey | null) ?? "list";
+  const [city, setCity] = useState<string | null>(initialCity);
+
+  const cities = useMemo(() => citiesFromMatches(matches), [matches]);
+  const filtered = city ? matchesForCity(matches, city) : matches;
+
+  const setView = (v: ViewKey) => {
+    const sp = new URLSearchParams(params);
+    sp.set("view", v);
+    router.replace(`${pathname}?${sp.toString()}`, { scroll: false });
+  };
+
+  return (
+    <div>
+      <div className="flex flex-col gap-4 border-y border-rule px-5 py-5 md:flex-row md:flex-wrap md:items-center md:gap-6 md:px-16 md:py-6">
+        {showCityFilter ? (
+          <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-muted md:text-xs">
+              Your city
+            </span>
+            <CityFilter cities={cities} value={city} onChange={setCity} />
+          </div>
+        ) : null}
+        <div className="flex flex-col gap-3 md:ml-auto md:flex-row md:items-center md:gap-6">
+          <ViewTabs value={view} onChange={setView} />
+          <span className="text-xs text-muted md:text-sm">
+            Showing <span className="font-semibold text-ink">{filtered.length} matches</span>
+          </span>
+        </div>
+      </div>
+      <section className="px-5 py-8 md:px-16 md:py-12">
+        {view === "list" ? <MatchList matches={filtered} collapsible={!city} /> : null}
+        {view === "calendar" ? <MatchCalendar matches={filtered} /> : null}
+        {view === "map" ? <MatchMapClient matches={filtered} /> : null}
+      </section>
+    </div>
+  );
+}
