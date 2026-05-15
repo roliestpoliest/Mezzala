@@ -1,0 +1,18 @@
+{
+  "Atlanta":                    { "code": "ATL",  "timezone": "America/New_York" },
+  "Boston":                     { "code": "BOS",  "timezone": "America/New_York" },
+  "Dallas":                     { "code": "DFW",  "timezone": "America/Chicago" },
+  "Guadalajara":                { "code": "GDL",  "timezone": "America/Mexico_City" },
+  "Houston":                    { "code": "HOU",  "timezone": "America/Chicago" },
+  "Kansas City":                { "code": "KC",   "timezone": "America/Chicago" },
+  "Los Angeles":                { "code": "LA",   "timezone": "America/Los_Angeles" },
+  "Mexico City":                { "code": "CDMX", "timezone": "America/Mexico_City" },
+  "Miami":                      { "code": "MIA",  "timezone": "America/New_York" },
+  "Monterrey":                  { "code": "MTY",  "timezone": "America/Monterrey" },
+  "New York City/Jersey City":  { "code": "NYC",  "timezone": "America/New_York" },
+  "Philadelphia":               { "code": "PHL",  "timezone": "America/New_York" },
+  "San Francisco":              { "code": "SF",   "timezone": "America/Los_Angeles" },
+  "Seattle":                    { "code": "SEA",  "timezone": "America/Los_Angeles" },
+  "Toronto":                    { "code": "TO",   "timezone": "America/Toronto" },
+  "Vancouver":                  { "code": "VAN",  "timezone": "America/Vancouver" }
+}
