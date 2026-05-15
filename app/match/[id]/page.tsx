@@ -13,7 +13,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
   const { id } = await params;
   const m = getMatches().find((x) => x.id === Number(id));
   if (!m) notFound();
-  const tz = tzLabel(m.tz);
+  const tz = tzLabel(m.stadium.metro.timezone);
   return (
     <main className="px-5 py-10 md:px-8 lg:px-16 md:py-12 lg:py-24">
       <Link
@@ -26,7 +26,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
         {m.teams[0]} vs {m.teams[1]}
       </h1>
       <p className="mt-3 text-sm text-muted md:text-lg">
-        {m.stage} · {m.stadium} · {m.hostCity}, {m.state}
+        {m.stage.name} · {m.stadium.name} · {m.stadium.city}, {m.stadium.metro.state}
       </p>
       <div className="mt-8 grid gap-8 border-t-2 border-ink pt-6 md:mt-12 md:grid-cols-2 md:gap-12 md:pt-8">
         <dl className="space-y-5 md:space-y-6">
@@ -39,7 +39,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
             estimatedEnd={m.windows.end}
             tz={tz}
           />
-          <Row label="Stadium capacity">{m.capacity.toLocaleString()}</Row>
+          <Row label="Stadium capacity">{m.stadium.capacity.toLocaleString()}</Row>
         </dl>
         <div className="border border-rule p-5 md:p-8">
           <p className="text-[11px] font-semibold uppercase tracking-widest text-muted md:text-xs">

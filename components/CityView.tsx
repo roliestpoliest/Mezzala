@@ -7,7 +7,7 @@ import { ViewTabs, type ViewKey } from "@/components/ViewTabs";
 import { MatchList } from "@/components/MatchList";
 import { MatchCalendar } from "@/components/MatchCalendar";
 import { MatchMapClient } from "@/components/MatchMapClient";
-import { citiesFromMatches, matchesForCity } from "@/lib/cities";
+import { metrosFromMatches, matchesForMetro } from "@/lib/metros";
 import type { Match } from "@/lib/data";
 
 type Props = {
@@ -23,8 +23,8 @@ export function CityView({ matches, initialCity = null, showCityFilter = true }:
   const view = (params.get("view") as ViewKey | null) ?? "list";
   const [city, setCity] = useState<string | null>(initialCity);
 
-  const cities = useMemo(() => citiesFromMatches(matches), [matches]);
-  const filtered = city ? matchesForCity(matches, city) : matches;
+  const cities = useMemo(() => metrosFromMatches(matches), [matches]);
+  const filtered = city ? matchesForMetro(matches, city) : matches;
   const showTopCityFilter = showCityFilter && view !== "map";
   const showMapCityFilter = showCityFilter && view === "map";
 

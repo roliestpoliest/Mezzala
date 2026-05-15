@@ -35,7 +35,7 @@ export function MatchList({
         columns={[
           { id: "date", label: "Date" },
           { id: "day", label: "Day" },
-          { id: "hostCity", label: "Host City" },
+          { id: "city", label: "Host City" },
           {
             id: "impactWindow",
             label: "Impact window",
@@ -47,12 +47,12 @@ export function MatchList({
         ]}
         rows={visible.map((m) => {
           const d = formatShortDate(m.date);
-          const tz = tzLabel(m.tz);
+          const tz = tzLabel(m.stadium.metro.timezone);
           const impactWindow = `${convertTime(m.windows.arrival, format)} → ${convertTime(m.windows.egressClear, format)} ${tz}`;
           const egress = convertTime(m.windows.egressClear, format);
           const kickoff = convertTime(m.kickoffLocal, format);
           const matchLabel = `${m.teams[0]} vs ${m.teams[1]}`;
-          const locationLabel = `${m.hostCity}, ${m.state}`;
+          const locationLabel = `${m.stadium.city}, ${m.stadium.metro.state}`;
 
           return {
             key: m.id,
@@ -75,7 +75,7 @@ export function MatchList({
                 {d.month} {d.day}
               </div>,
               <div key="day" className="min-w-0 text-sm md:text-xs">{dayOfWeek(m.date)}</div>,
-              <div key="hostCity" className="min-w-0 truncate text-sm md:text-xs">{locationLabel}</div>,
+              <div key="city" className="min-w-0 truncate text-sm md:text-xs">{locationLabel}</div>,
               <div key="impactWindow" className="min-w-0">
                 <div className="truncate text-[13px] font-semibold md:text-xs">{impactWindow}</div>
                 <div className="mt-0.5 truncate text-[11px] text-muted md:text-[10px]">Kickoff {kickoff} · Egress clear {egress}</div>
@@ -86,10 +86,10 @@ export function MatchList({
                   {locationLabel}
                 </div>
                 <div className="mt-0.5 text-xs text-muted md:hidden">
-                  {m.stadium} · {m.capacity.toLocaleString()} cap
+                  {m.stadium.name} · {m.stadium.capacity.toLocaleString()} cap
                 </div>
               </div>,
-              <div key="stage" className="min-w-0 truncate text-sm md:text-xs">{m.stage}</div>,
+              <div key="stage" className="min-w-0 truncate text-sm md:text-xs">{m.stage.name}</div>,
               <ImpactBadge key="impact" score={m.impactScore} reason={m.impactReason} details={m.impactDetails} />,
             ],
           };

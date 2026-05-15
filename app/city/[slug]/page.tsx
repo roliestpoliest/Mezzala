@@ -4,18 +4,18 @@ import Link from "next/link";
 import { CityView } from "@/components/CityView";
 import { CityViewSkeleton } from "@/components/CityViewSkeleton";
 import { getMatches } from "@/lib/data";
-import { citiesFromMatches, cityBySlug, matchesForCity } from "@/lib/cities";
+import { metrosFromMatches, metroBySlug, matchesForMetro } from "@/lib/metros";
 
 export function generateStaticParams() {
-  return citiesFromMatches(getMatches()).map((c) => ({ slug: c.slug }));
+  return metrosFromMatches(getMatches()).map((c) => ({ slug: c.slug }));
 }
 
 export default async function CityPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const all = getMatches();
-  const city = cityBySlug(all, slug);
+  const city = metroBySlug(all, slug);
   if (!city) notFound();
-  const matches = matchesForCity(all, city.name);
+  const matches = matchesForMetro(all, city.name);
   return (
     <main>
       <section className="border-b border-rule px-5 py-10 md:px-8 lg:px-16 md:py-12 lg:py-24">

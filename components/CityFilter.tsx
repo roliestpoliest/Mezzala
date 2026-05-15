@@ -11,10 +11,10 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import type { CitySummary } from "@/lib/cities";
+import type { MetroSummary } from "@/lib/metros";
 
 type Props = {
-  cities: CitySummary[];
+  cities: MetroSummary[];
   value: string | null;
   onChange: (city: string | null) => void;
 };

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import React, { useState } from "react";
 import type { Match } from "@/lib/data";
-import { cityCodeFor } from "@/lib/city-abbreviations";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { isWeekend } from "@/lib/time";
@@ -110,7 +109,7 @@ export function MatchCalendar({ matches }: { matches: Match[] }) {
                             className="truncate md:overflow-visible md:whitespace-normal md:break-words text-[9px] md:text-[10px]"
                           >
                             <Link href={`/match/${m.id}`} className="hover:underline">
-                              {cityCodeFor(m.nearestMajorCity)} · {m.teams[0].slice(0, 3)}–
+                              {m.stadium.metro.code} · {m.teams[0].slice(0, 3)}–
                               {m.teams[1].slice(0, 3)}
                             </Link>
                           </li>
@@ -131,7 +130,7 @@ export function MatchCalendar({ matches }: { matches: Match[] }) {
                                   {c.matches.slice(2).map((m) => (
                                     <li key={m.id}>
                                       <Link href={`/match/${m.id}`} className="hover:underline block">
-                                        {cityCodeFor(m.nearestMajorCity)} · {m.teams[0]} – {m.teams[1]}
+                                        {m.stadium.metro.code} · {m.teams[0]} – {m.teams[1]}
                                       </Link>
                                     </li>
                                   ))}
