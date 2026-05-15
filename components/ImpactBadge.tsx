@@ -21,8 +21,11 @@ export function ImpactBadge({
   const tooltip = [reason, details].filter(Boolean).join("\n\n");
   const badgeRef = useRef<HTMLSpanElement>(null);
   const tooltipRef = useRef<HTMLSpanElement>(null);
+  const boundaryRef = useRef<HTMLElement | null>(null);
   const [placement, setPlacement] = useState<TooltipPlacement>('bottom');
   const [horizontalShift, setHorizontalShift] = useState(0);
+  const [maxTooltipWidth, setMaxTooltipWidth] = useState(280);
+  const [maxTooltipHeight, setMaxTooltipHeight] = useState<number | undefined>(undefined);
   const [isTooltipVisible, setIsTooltipVisible] = useState(false);
   const hideTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
@@ -64,6 +67,7 @@ export function ImpactBadge({
 
   useEffect(() => {
     if (!badgeRef.current || !tooltipRef.current) return;
+    boundaryRef.current = badgeRef.current.closest('[data-tooltip-boundary]') as HTMLElement | null;
 
     const calculatePlacement = () => {
       // Guard against null refs in test environments
@@ -71,30 +75,50 @@ export function ImpactBadge({
       
       const badgeRect = badgeRef.current.getBoundingClientRect();
       const tooltipRect = tooltipRef.current.getBoundingClientRect();
+      const boundaryRect = boundaryRef.current?.getBoundingClientRect();
 
       const padding = 8;
+      const boundaryPadding = 12;
       const space = {
-        top: badgeRect.top,
-        bottom: window.innerHeight - badgeRect.bottom,
+        top: boundaryRect ? badgeRect.top - boundaryRect.top - boundaryPadding : badgeRect.top - 16,
+        bottom: boundaryRect
+          ? boundaryRect.bottom - badgeRect.bottom - boundaryPadding
+          : window.innerHeight - badgeRect.bottom - 16,
       };
 
       // Only use vertical placement to avoid horizontal scroll
-      const newPlacement = space.bottom > tooltipRect.height + padding ? 'bottom' : 'top';
+      const newPlacement = space.bottom >= tooltipRect.height + padding || space.bottom >= space.top ? 'bottom' : 'top';
       setPlacement(newPlacement);
 
-      // Calculate horizontal shift to keep tooltip within viewport
+      // Clamp the tooltip frame inside the table boundary.
       const badgeCenter = badgeRect.left + badgeRect.width / 2;
-      const tooltipLeft = badgeCenter - tooltipRect.width / 2;
-      const tooltipRight = tooltipLeft + tooltipRect.width;
-      const viewportPadding = 8;
+      const boundaryLeft = boundaryRect?.left ?? 0;
+      const boundaryRight = boundaryRect?.right ?? window.innerWidth;
+      const boundaryWidth = Math.max(0, boundaryRight - boundaryLeft);
+      const nextMaxWidth = Math.max(0, Math.min(280, boundaryWidth - boundaryPadding * 2));
+      setMaxTooltipWidth(nextMaxWidth || 280);
+
+      const tooltipWidth = Math.min(tooltipRect.width, nextMaxWidth || tooltipRect.width);
+      const tooltipLeft = badgeCenter - tooltipWidth / 2;
+      const tooltipRight = tooltipLeft + tooltipWidth;
 
       let shift = 0;
-      if (tooltipLeft < viewportPadding) {
-        shift = viewportPadding - tooltipLeft;
-      } else if (tooltipRight > window.innerWidth - viewportPadding) {
-        shift = window.innerWidth - viewportPadding - tooltipRight;
+      if (tooltipLeft < boundaryLeft + boundaryPadding) {
+        shift = boundaryLeft + boundaryPadding - tooltipLeft;
+      } else if (tooltipRight > boundaryRight - boundaryPadding) {
+        shift = boundaryRight - boundaryPadding - tooltipRight;
       }
       setHorizontalShift(shift);
+
+      const nextMaxHeight = Math.max(
+        0,
+        Math.min(
+          window.innerHeight - 32,
+          boundaryRect ? boundaryRect.height - boundaryPadding * 2 : window.innerHeight - 32,
+          newPlacement === 'bottom' ? space.bottom : space.top,
+        ),
+      );
+      setMaxTooltipHeight(nextMaxHeight || undefined);
     };
 
     // Calculate placement on mount and when window resizes/scrolls
@@ -126,10 +150,14 @@ export function ImpactBadge({
         <span
           ref={tooltipRef}
           role="tooltip"
-          className={`pointer-events-none absolute z-20 w-max max-w-[280px] rounded border border-ink bg-white px-3 py-2 text-left text-[11px] font-medium normal-case tracking-normal text-ink shadow-lg transition-opacity ${placementClasses[placement]} ${
+          className={`pointer-events-none absolute z-40 w-max rounded border border-ink bg-white px-3 py-2 text-left text-[11px] font-medium normal-case tracking-normal text-ink shadow-lg transition-opacity overflow-y-auto ${placementClasses[placement]} ${
             isTooltipVisible ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
           }`}
-          style={{ transform: `translateX(calc(-50% + ${horizontalShift}px))` }}
+          style={{
+            transform: `translateX(calc(-50% + ${horizontalShift}px))`,
+            maxWidth: `${maxTooltipWidth}px`,
+            maxHeight: maxTooltipHeight ? `${maxTooltipHeight}px` : undefined,
+          }}
         >
           <span className="block whitespace-pre-line">{tooltip}</span>
         </span>
