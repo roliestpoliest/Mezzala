@@ -3,2288 +3,1768 @@
     "id": 1,
     "date": "2026-06-11",
     "kickoffLocal": "13:00",
-    "tz": "America/Mexico_City",
-    "state": "Ciudad de México",
-    "country": "Mexico",
-    "stadium": "Estadio Azteca",
+    "stadiumId": 1,
+    "stageId": 1,
     "teams": [
       "Mexico",
       "South Africa"
     ],
-    "stage": "Group A",
     "windows": {
       "arrival": "10:00",
       "gatesOpen": "11:00",
       "end": "15:00",
       "egressClear": "16:00"
-    },
-    "city": "Mexico City",
-    "stadiumCity": "Mexico City"
+    }
   },
   {
     "id": 2,
     "date": "2026-06-11",
     "kickoffLocal": "20:00",
-    "tz": "America/Mexico_City",
-    "state": "Jalisco",
-    "country": "Mexico",
-    "stadium": "Estadio Akron",
+    "stadiumId": 2,
+    "stageId": 1,
     "teams": [
       "South Korea",
       "Czechia"
     ],
-    "stage": "Group A",
     "windows": {
       "arrival": "17:00",
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    },
-    "city": "Guadalajara",
-    "stadiumCity": "Zapopan"
+    }
   },
   {
     "id": 3,
     "date": "2026-06-12",
     "kickoffLocal": "15:00",
-    "tz": "America/New_York",
-    "state": "Ontario",
-    "country": "Canada",
-    "stadium": "BMO Field",
+    "stadiumId": 3,
+    "stageId": 2,
     "teams": [
       "Canada",
       "Bosnia & Herzegovina"
     ],
-    "stage": "Group B",
     "windows": {
       "arrival": "12:00",
       "gatesOpen": "13:00",
       "end": "17:00",
       "egressClear": "18:00"
-    },
-    "city": "Toronto",
-    "stadiumCity": "Toronto"
+    }
   },
   {
     "id": 4,
     "date": "2026-06-12",
     "kickoffLocal": "18:00",
-    "tz": "America/Los_Angeles",
-    "state": "California",
-    "country": "USA",
-    "stadium": "SoFi Stadium",
+    "stadiumId": 4,
+    "stageId": 4,
     "teams": [
       "USA",
       "Paraguay"
     ],
-    "stage": "Group D",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    },
-    "city": "Los Angeles",
-    "stadiumCity": "Inglewood"
+    }
   },
   {
     "id": 5,
     "date": "2026-06-13",
     "kickoffLocal": "12:00",
-    "tz": "America/Los_Angeles",
-    "state": "California",
-    "country": "USA",
-    "stadium": "Levi's Stadium",
+    "stadiumId": 5,
+    "stageId": 2,
     "teams": [
       "Qatar",
       "Switzerland"
     ],
-    "stage": "Group B",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "San Francisco",
-    "stadiumCity": "Santa Clara"
+    }
   },
   {
     "id": 6,
     "date": "2026-06-13",
     "kickoffLocal": "18:00",
-    "tz": "America/New_York",
-    "state": "New Jersey",
-    "country": "USA",
-    "stadium": "MetLife Stadium",
+    "stadiumId": 6,
+    "stageId": 3,
     "teams": [
       "Brazil",
       "Morocco"
     ],
-    "stage": "Group C",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    },
-    "city": "New York City/Jersey City",
-    "stadiumCity": "East Rutherford"
+    }
   },
   {
     "id": 7,
     "date": "2026-06-13",
     "kickoffLocal": "21:00",
-    "tz": "America/New_York",
-    "state": "Massachusetts",
-    "country": "USA",
-    "stadium": "Gillette Stadium",
+    "stadiumId": 7,
+    "stageId": 3,
     "teams": [
       "Haiti",
       "Scotland"
     ],
-    "stage": "Group C",
     "windows": {
       "arrival": "18:00",
       "gatesOpen": "19:00",
       "end": "23:00",
       "egressClear": "00:00"
-    },
-    "city": "Boston",
-    "stadiumCity": "Foxborough"
+    }
   },
   {
     "id": 8,
     "date": "2026-06-14",
     "kickoffLocal": "09:00",
-    "tz": "America/Los_Angeles",
-    "state": "British Columbia",
-    "country": "Canada",
-    "stadium": "BC Place",
+    "stadiumId": 8,
+    "stageId": 4,
     "teams": [
       "Australia",
       "Türkiye"
     ],
-    "stage": "Group D",
     "windows": {
       "arrival": "06:00",
       "gatesOpen": "07:00",
       "end": "11:00",
       "egressClear": "12:00"
-    },
-    "city": "Vancouver",
-    "stadiumCity": "Vancouver"
+    }
   },
   {
     "id": 9,
     "date": "2026-06-14",
     "kickoffLocal": "12:00",
-    "tz": "America/Chicago",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "NRG Stadium",
+    "stadiumId": 9,
+    "stageId": 5,
     "teams": [
       "Germany",
       "Curaçao"
     ],
-    "stage": "Group E",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "Houston",
-    "stadiumCity": "Houston"
+    }
   },
   {
     "id": 10,
     "date": "2026-06-14",
     "kickoffLocal": "15:00",
-    "tz": "America/Chicago",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "AT&T Stadium",
+    "stadiumId": 10,
+    "stageId": 6,
     "teams": [
       "Netherlands",
       "Japan"
     ],
-    "stage": "Group F",
     "windows": {
       "arrival": "12:00",
       "gatesOpen": "13:00",
       "end": "17:00",
       "egressClear": "18:00"
-    },
-    "city": "Dallas",
-    "stadiumCity": "Arlington"
+    }
   },
   {
     "id": 11,
     "date": "2026-06-14",
     "kickoffLocal": "19:00",
-    "tz": "America/New_York",
-    "state": "Pennsylvania",
-    "country": "USA",
-    "stadium": "Lincoln Financial Field",
+    "stadiumId": 11,
+    "stageId": 5,
     "teams": [
       "Ivory Coast",
       "Ecuador"
     ],
-    "stage": "Group E",
     "windows": {
       "arrival": "16:00",
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    },
-    "city": "Philadelphia",
-    "stadiumCity": "Philadelphia"
+    }
   },
   {
     "id": 12,
     "date": "2026-06-14",
     "kickoffLocal": "20:00",
-    "tz": "America/Mexico_City",
-    "state": "Nuevo León",
-    "country": "Mexico",
-    "stadium": "Estadio BBVA",
+    "stadiumId": 12,
+    "stageId": 6,
     "teams": [
       "Sweden",
       "Tunisia"
     ],
-    "stage": "Group F",
     "windows": {
       "arrival": "17:00",
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    },
-    "city": "Monterrey",
-    "stadiumCity": "Monterrey"
+    }
   },
   {
     "id": 13,
     "date": "2026-06-15",
     "kickoffLocal": "12:00",
-    "tz": "America/New_York",
-    "state": "Georgia",
-    "country": "USA",
-    "stadium": "Mercedes-Benz Stadium",
+    "stadiumId": 13,
+    "stageId": 8,
     "teams": [
       "Spain",
       "Cape Verde"
     ],
-    "stage": "Group H",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "Atlanta",
-    "stadiumCity": "Atlanta"
+    }
   },
   {
     "id": 14,
     "date": "2026-06-15",
     "kickoffLocal": "12:00",
-    "tz": "America/Los_Angeles",
-    "state": "Washington",
-    "country": "USA",
-    "stadium": "Lumen Field",
+    "stadiumId": 14,
+    "stageId": 7,
     "teams": [
       "Belgium",
       "Egypt"
     ],
-    "stage": "Group G",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "Seattle",
-    "stadiumCity": "Seattle"
+    }
   },
   {
     "id": 15,
     "date": "2026-06-15",
     "kickoffLocal": "18:00",
-    "tz": "America/New_York",
-    "state": "Florida",
-    "country": "USA",
-    "stadium": "Hard Rock Stadium",
+    "stadiumId": 15,
+    "stageId": 8,
     "teams": [
       "Saudi Arabia",
       "Uruguay"
     ],
-    "stage": "Group H",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    },
-    "city": "Miami",
-    "stadiumCity": "Miami Gardens"
+    }
   },
   {
     "id": 16,
     "date": "2026-06-15",
     "kickoffLocal": "18:00",
-    "tz": "America/Los_Angeles",
-    "state": "California",
-    "country": "USA",
-    "stadium": "SoFi Stadium",
+    "stadiumId": 4,
+    "stageId": 7,
     "teams": [
       "Iran",
       "New Zealand"
     ],
-    "stage": "Group G",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    },
-    "city": "Los Angeles",
-    "stadiumCity": "Inglewood"
+    }
   },
   {
     "id": 17,
     "date": "2026-06-16",
     "kickoffLocal": "15:00",
-    "tz": "America/New_York",
-    "state": "New Jersey",
-    "country": "USA",
-    "stadium": "MetLife Stadium",
+    "stadiumId": 6,
+    "stageId": 9,
     "teams": [
       "France",
       "Senegal"
     ],
-    "stage": "Group I",
     "windows": {
       "arrival": "12:00",
       "gatesOpen": "13:00",
       "end": "17:00",
       "egressClear": "18:00"
-    },
-    "city": "New York City/Jersey City",
-    "stadiumCity": "East Rutherford"
+    }
   },
   {
     "id": 18,
     "date": "2026-06-16",
     "kickoffLocal": "18:00",
-    "tz": "America/New_York",
-    "state": "Massachusetts",
-    "country": "USA",
-    "stadium": "Gillette Stadium",
+    "stadiumId": 7,
+    "stageId": 9,
     "teams": [
       "Iraq",
       "Norway"
     ],
-    "stage": "Group I",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    },
-    "city": "Boston",
-    "stadiumCity": "Foxborough"
+    }
   },
   {
     "id": 19,
     "date": "2026-06-16",
     "kickoffLocal": "20:00",
-    "tz": "America/Chicago",
-    "state": "Missouri",
-    "country": "USA",
-    "stadium": "Arrowhead Stadium",
+    "stadiumId": 16,
+    "stageId": 10,
     "teams": [
       "Argentina",
       "Algeria"
     ],
-    "stage": "Group J",
     "windows": {
       "arrival": "17:00",
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    },
-    "city": "Kansas City",
-    "stadiumCity": "Kansas City"
+    }
   },
   {
     "id": 20,
     "date": "2026-06-16",
     "kickoffLocal": "21:00",
-    "tz": "America/Los_Angeles",
-    "state": "California",
-    "country": "USA",
-    "stadium": "Levi's Stadium",
+    "stadiumId": 5,
+    "stageId": 10,
     "teams": [
       "Austria",
       "Jordan"
     ],
-    "stage": "Group J",
     "windows": {
       "arrival": "18:00",
       "gatesOpen": "19:00",
       "end": "23:00",
       "egressClear": "00:00"
-    },
-    "city": "San Francisco",
-    "stadiumCity": "Santa Clara"
+    }
   },
   {
     "id": 21,
     "date": "2026-06-17",
     "kickoffLocal": "12:00",
-    "tz": "America/Chicago",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "NRG Stadium",
+    "stadiumId": 9,
+    "stageId": 11,
     "teams": [
       "Portugal",
       "DR Congo"
     ],
-    "stage": "Group K",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "Houston",
-    "stadiumCity": "Houston"
+    }
   },
   {
     "id": 22,
     "date": "2026-06-17",
     "kickoffLocal": "15:00",
-    "tz": "America/Chicago",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "AT&T Stadium",
+    "stadiumId": 10,
+    "stageId": 12,
     "teams": [
       "England",
       "Croatia"
     ],
-    "stage": "Group L",
     "windows": {
       "arrival": "12:00",
       "gatesOpen": "13:00",
       "end": "17:00",
       "egressClear": "18:00"
-    },
-    "city": "Dallas",
-    "stadiumCity": "Arlington"
+    }
   },
   {
     "id": 23,
     "date": "2026-06-17",
     "kickoffLocal": "19:00",
-    "tz": "America/New_York",
-    "state": "Ontario",
-    "country": "Canada",
-    "stadium": "BMO Field",
+    "stadiumId": 3,
+    "stageId": 12,
     "teams": [
       "Ghana",
       "Panama"
     ],
-    "stage": "Group L",
     "windows": {
       "arrival": "16:00",
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    },
-    "city": "Toronto",
-    "stadiumCity": "Toronto"
+    }
   },
   {
     "id": 24,
     "date": "2026-06-17",
     "kickoffLocal": "20:00",
-    "tz": "America/Mexico_City",
-    "state": "Ciudad de México",
-    "country": "Mexico",
-    "stadium": "Estadio Azteca",
+    "stadiumId": 1,
+    "stageId": 11,
     "teams": [
       "Uzbekistan",
       "Colombia"
     ],
-    "stage": "Group K",
     "windows": {
       "arrival": "17:00",
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    },
-    "city": "Mexico City",
-    "stadiumCity": "Mexico City"
+    }
   },
   {
     "id": 25,
     "date": "2026-06-18",
     "kickoffLocal": "12:00",
-    "tz": "America/New_York",
-    "state": "Georgia",
-    "country": "USA",
-    "stadium": "Mercedes-Benz Stadium",
+    "stadiumId": 13,
+    "stageId": 1,
     "teams": [
       "Czechia",
       "South Africa"
     ],
-    "stage": "Group A",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "Atlanta",
-    "stadiumCity": "Atlanta"
+    }
   },
   {
     "id": 26,
     "date": "2026-06-18",
     "kickoffLocal": "12:00",
-    "tz": "America/Los_Angeles",
-    "state": "California",
-    "country": "USA",
-    "stadium": "SoFi Stadium",
+    "stadiumId": 4,
+    "stageId": 2,
     "teams": [
       "Switzerland",
       "Bosnia & Herzegovina"
     ],
-    "stage": "Group B",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "Los Angeles",
-    "stadiumCity": "Inglewood"
+    }
   },
   {
     "id": 27,
     "date": "2026-06-18",
     "kickoffLocal": "15:00",
-    "tz": "America/Los_Angeles",
-    "state": "British Columbia",
-    "country": "Canada",
-    "stadium": "BC Place",
+    "stadiumId": 8,
+    "stageId": 2,
     "teams": [
       "Canada",
       "Qatar"
     ],
-    "stage": "Group B",
     "windows": {
       "arrival": "12:00",
       "gatesOpen": "13:00",
       "end": "17:00",
       "egressClear": "18:00"
-    },
-    "city": "Vancouver",
-    "stadiumCity": "Vancouver"
+    }
   },
   {
     "id": 28,
     "date": "2026-06-18",
     "kickoffLocal": "19:00",
-    "tz": "America/Mexico_City",
-    "state": "Jalisco",
-    "country": "Mexico",
-    "stadium": "Estadio Akron",
+    "stadiumId": 2,
+    "stageId": 1,
     "teams": [
       "Mexico",
       "South Korea"
     ],
-    "stage": "Group A",
     "windows": {
       "arrival": "16:00",
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    },
-    "city": "Guadalajara",
-    "stadiumCity": "Zapopan"
+    }
   },
   {
     "id": 29,
     "date": "2026-06-19",
     "kickoffLocal": "12:00",
-    "tz": "America/Los_Angeles",
-    "state": "Washington",
-    "country": "USA",
-    "stadium": "Lumen Field",
+    "stadiumId": 14,
+    "stageId": 4,
     "teams": [
       "USA",
       "Australia"
     ],
-    "stage": "Group D",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "Seattle",
-    "stadiumCity": "Seattle"
+    }
   },
   {
     "id": 30,
     "date": "2026-06-19",
     "kickoffLocal": "18:00",
-    "tz": "America/New_York",
-    "state": "Massachusetts",
-    "country": "USA",
-    "stadium": "Gillette Stadium",
+    "stadiumId": 7,
+    "stageId": 3,
     "teams": [
       "Scotland",
       "Morocco"
     ],
-    "stage": "Group C",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    },
-    "city": "Boston",
-    "stadiumCity": "Foxborough"
+    }
   },
   {
     "id": 31,
     "date": "2026-06-19",
     "kickoffLocal": "20:30",
-    "tz": "America/New_York",
-    "state": "Pennsylvania",
-    "country": "USA",
-    "stadium": "Lincoln Financial Field",
+    "stadiumId": 11,
+    "stageId": 3,
     "teams": [
       "Brazil",
       "Haiti"
     ],
-    "stage": "Group C",
     "windows": {
       "arrival": "17:30",
       "gatesOpen": "18:30",
       "end": "22:30",
       "egressClear": "23:30"
-    },
-    "city": "Philadelphia",
-    "stadiumCity": "Philadelphia"
+    }
   },
   {
     "id": 32,
     "date": "2026-06-19",
     "kickoffLocal": "20:00",
-    "tz": "America/Los_Angeles",
-    "state": "California",
-    "country": "USA",
-    "stadium": "Levi's Stadium",
+    "stadiumId": 5,
+    "stageId": 4,
     "teams": [
       "Türkiye",
       "Paraguay"
     ],
-    "stage": "Group D",
     "windows": {
       "arrival": "17:00",
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    },
-    "city": "San Francisco",
-    "stadiumCity": "Santa Clara"
+    }
   },
   {
     "id": 33,
     "date": "2026-06-20",
     "kickoffLocal": "12:00",
-    "tz": "America/Chicago",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "NRG Stadium",
+    "stadiumId": 9,
+    "stageId": 6,
     "teams": [
       "Netherlands",
       "Sweden"
     ],
-    "stage": "Group F",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "Houston",
-    "stadiumCity": "Houston"
+    }
   },
   {
     "id": 34,
     "date": "2026-06-20",
     "kickoffLocal": "16:00",
-    "tz": "America/New_York",
-    "state": "Ontario",
-    "country": "Canada",
-    "stadium": "BMO Field",
+    "stadiumId": 3,
+    "stageId": 5,
     "teams": [
       "Germany",
       "Ivory Coast"
     ],
-    "stage": "Group E",
     "windows": {
       "arrival": "13:00",
       "gatesOpen": "14:00",
       "end": "18:00",
       "egressClear": "19:00"
-    },
-    "city": "Toronto",
-    "stadiumCity": "Toronto"
+    }
   },
   {
     "id": 35,
     "date": "2026-06-20",
     "kickoffLocal": "19:00",
-    "tz": "America/Chicago",
-    "state": "Missouri",
-    "country": "USA",
-    "stadium": "Arrowhead Stadium",
+    "stadiumId": 16,
+    "stageId": 5,
     "teams": [
       "Ecuador",
       "Curaçao"
     ],
-    "stage": "Group E",
     "windows": {
       "arrival": "16:00",
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    },
-    "city": "Kansas City",
-    "stadiumCity": "Kansas City"
+    }
   },
   {
     "id": 36,
     "date": "2026-06-20",
     "kickoffLocal": "22:00",
-    "tz": "America/Mexico_City",
-    "state": "Nuevo León",
-    "country": "Mexico",
-    "stadium": "Estadio BBVA",
+    "stadiumId": 12,
+    "stageId": 6,
     "teams": [
       "Tunisia",
       "Japan"
     ],
-    "stage": "Group F",
     "windows": {
       "arrival": "19:00",
       "gatesOpen": "20:00",
       "end": "00:00",
       "egressClear": "01:00"
-    },
-    "city": "Monterrey",
-    "stadiumCity": "Monterrey"
+    }
   },
   {
     "id": 37,
     "date": "2026-06-21",
     "kickoffLocal": "12:00",
-    "tz": "America/New_York",
-    "state": "Georgia",
-    "country": "USA",
-    "stadium": "Mercedes-Benz Stadium",
+    "stadiumId": 13,
+    "stageId": 8,
     "teams": [
       "Spain",
       "Saudi Arabia"
     ],
-    "stage": "Group H",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "Atlanta",
-    "stadiumCity": "Atlanta"
+    }
   },
   {
     "id": 38,
     "date": "2026-06-21",
     "kickoffLocal": "12:00",
-    "tz": "America/Los_Angeles",
-    "state": "California",
-    "country": "USA",
-    "stadium": "SoFi Stadium",
+    "stadiumId": 4,
+    "stageId": 7,
     "teams": [
       "Belgium",
       "Iran"
     ],
-    "stage": "Group G",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "Los Angeles",
-    "stadiumCity": "Inglewood"
+    }
   },
   {
     "id": 39,
     "date": "2026-06-21",
     "kickoffLocal": "18:00",
-    "tz": "America/New_York",
-    "state": "Florida",
-    "country": "USA",
-    "stadium": "Hard Rock Stadium",
+    "stadiumId": 15,
+    "stageId": 8,
     "teams": [
       "Uruguay",
       "Cape Verde"
     ],
-    "stage": "Group H",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    },
-    "city": "Miami",
-    "stadiumCity": "Miami Gardens"
+    }
   },
   {
     "id": 40,
     "date": "2026-06-21",
     "kickoffLocal": "18:00",
-    "tz": "America/Los_Angeles",
-    "state": "British Columbia",
-    "country": "Canada",
-    "stadium": "BC Place",
+    "stadiumId": 8,
+    "stageId": 7,
     "teams": [
       "New Zealand",
       "Egypt"
     ],
-    "stage": "Group G",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    },
-    "city": "Vancouver",
-    "stadiumCity": "Vancouver"
+    }
   },
   {
     "id": 41,
     "date": "2026-06-22",
     "kickoffLocal": "12:00",
-    "tz": "America/Chicago",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "AT&T Stadium",
+    "stadiumId": 10,
+    "stageId": 10,
     "teams": [
       "Argentina",
       "Austria"
     ],
-    "stage": "Group J",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "Dallas",
-    "stadiumCity": "Arlington"
+    }
   },
   {
     "id": 42,
     "date": "2026-06-22",
     "kickoffLocal": "17:00",
-    "tz": "America/New_York",
-    "state": "Pennsylvania",
-    "country": "USA",
-    "stadium": "Lincoln Financial Field",
+    "stadiumId": 11,
+    "stageId": 9,
     "teams": [
       "France",
       "Iraq"
     ],
-    "stage": "Group I",
     "windows": {
       "arrival": "14:00",
       "gatesOpen": "15:00",
       "end": "19:00",
       "egressClear": "20:00"
-    },
-    "city": "Philadelphia",
-    "stadiumCity": "Philadelphia"
+    }
   },
   {
     "id": 43,
     "date": "2026-06-22",
     "kickoffLocal": "20:00",
-    "tz": "America/New_York",
-    "state": "New Jersey",
-    "country": "USA",
-    "stadium": "MetLife Stadium",
+    "stadiumId": 6,
+    "stageId": 9,
     "teams": [
       "Norway",
       "Senegal"
     ],
-    "stage": "Group I",
     "windows": {
       "arrival": "17:00",
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    },
-    "city": "New York City/Jersey City",
-    "stadiumCity": "East Rutherford"
+    }
   },
   {
     "id": 44,
     "date": "2026-06-22",
     "kickoffLocal": "20:00",
-    "tz": "America/Los_Angeles",
-    "state": "California",
-    "country": "USA",
-    "stadium": "Levi's Stadium",
+    "stadiumId": 5,
+    "stageId": 10,
     "teams": [
       "Jordan",
       "Algeria"
     ],
-    "stage": "Group J",
     "windows": {
       "arrival": "17:00",
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    },
-    "city": "San Francisco",
-    "stadiumCity": "Santa Clara"
+    }
   },
   {
     "id": 45,
     "date": "2026-06-23",
     "kickoffLocal": "12:00",
-    "tz": "America/Chicago",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "NRG Stadium",
+    "stadiumId": 9,
+    "stageId": 11,
     "teams": [
       "Portugal",
       "Uzbekistan"
     ],
-    "stage": "Group K",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "Houston",
-    "stadiumCity": "Houston"
+    }
   },
   {
     "id": 46,
     "date": "2026-06-23",
     "kickoffLocal": "16:00",
-    "tz": "America/New_York",
-    "state": "Massachusetts",
-    "country": "USA",
-    "stadium": "Gillette Stadium",
+    "stadiumId": 7,
+    "stageId": 12,
     "teams": [
       "England",
       "Ghana"
     ],
-    "stage": "Group L",
     "windows": {
       "arrival": "13:00",
       "gatesOpen": "14:00",
       "end": "18:00",
       "egressClear": "19:00"
-    },
-    "city": "Boston",
-    "stadiumCity": "Foxborough"
+    }
   },
   {
     "id": 47,
     "date": "2026-06-23",
     "kickoffLocal": "19:00",
-    "tz": "America/New_York",
-    "state": "Ontario",
-    "country": "Canada",
-    "stadium": "BMO Field",
+    "stadiumId": 3,
+    "stageId": 12,
     "teams": [
       "Panama",
       "Croatia"
     ],
-    "stage": "Group L",
     "windows": {
       "arrival": "16:00",
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    },
-    "city": "Toronto",
-    "stadiumCity": "Toronto"
+    }
   },
   {
     "id": 48,
     "date": "2026-06-23",
     "kickoffLocal": "20:00",
-    "tz": "America/Mexico_City",
-    "state": "Jalisco",
-    "country": "Mexico",
-    "stadium": "Estadio Akron",
+    "stadiumId": 2,
+    "stageId": 11,
     "teams": [
       "Colombia",
       "DR Congo"
     ],
-    "stage": "Group K",
     "windows": {
       "arrival": "17:00",
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    },
-    "city": "Guadalajara",
-    "stadiumCity": "Zapopan"
+    }
   },
   {
     "id": 49,
     "date": "2026-06-24",
     "kickoffLocal": "12:00",
-    "tz": "America/Los_Angeles",
-    "state": "British Columbia",
-    "country": "Canada",
-    "stadium": "BC Place",
+    "stadiumId": 8,
+    "stageId": 2,
     "teams": [
       "Switzerland",
       "Canada"
     ],
-    "stage": "Group B",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "Vancouver",
-    "stadiumCity": "Vancouver"
+    }
   },
   {
     "id": 50,
     "date": "2026-06-24",
     "kickoffLocal": "12:00",
-    "tz": "America/Los_Angeles",
-    "state": "Washington",
-    "country": "USA",
-    "stadium": "Lumen Field",
+    "stadiumId": 14,
+    "stageId": 2,
     "teams": [
       "Bosnia & Herzegovina",
       "Qatar"
     ],
-    "stage": "Group B",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    },
-    "city": "Seattle",
-    "stadiumCity": "Seattle"
+    }
   },
   {
     "id": 51,
     "date": "2026-06-24",
     "kickoffLocal": "18:00",
-    "tz": "America/New_York",
-    "state": "Florida",
-    "country": "USA",
-    "stadium": "Hard Rock Stadium",
+    "stadiumId": 15,
+    "stageId": 3,
     "teams": [
       "Scotland",
       "Brazil"
     ],
-    "stage": "Group C",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    },
-    "city": "Miami",
-    "stadiumCity": "Miami Gardens"
+    }
   },
   {
     "id": 52,
     "date": "2026-06-24",
     "kickoffLocal": "18:00",
-    "tz": "America/New_York",
-    "state": "Georgia",
-    "country": "USA",
-    "stadium": "Mercedes-Benz Stadium",
+    "stadiumId": 13,
+    "stageId": 3,
     "teams": [
       "Morocco",
       "Haiti"
     ],
-    "stage": "Group C",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    },
-    "city": "Atlanta",
-    "stadiumCity": "Atlanta"
+    }
   },
   {
     "id": 53,
     "date": "2026-06-24",
     "kickoffLocal": "19:00",
-    "tz": "America/Mexico_City",
-    "state": "Ciudad de México",
-    "country": "Mexico",
-    "stadium": "Estadio Azteca",
+    "stadiumId": 1,
+    "stageId": 1,
     "teams": [
       "Czechia",
       "Mexico"
     ],
-    "stage": "Group A",
     "windows": {
       "arrival": "16:00",
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    },
-    "city": "Mexico City",
-    "stadiumCity": "Mexico City"
+    }
   },
   {
     "id": 54,
     "date": "2026-06-24",
     "kickoffLocal": "20:00",
-    "tz": "America/Mexico_City",
-    "state": "Nuevo León",
-    "country": "Mexico",
-    "stadium": "Estadio BBVA",
+    "stadiumId": 12,
+    "stageId": 1,
     "teams": [
       "South Africa",
       "South Korea"
     ],
-    "stage": "Group A",
     "windows": {
       "arrival": "17:00",
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    },
-    "city": "Monterrey",
-    "stadiumCity": "Monterrey"
+    }
   },
   {
     "id": 55,
     "date": "2026-06-25",
     "kickoffLocal": "16:00",
-    "tz": "America/New_York",
-    "state": "Pennsylvania",
-    "country": "USA",
-    "stadium": "Lincoln Financial Field",
+    "stadiumId": 11,
+    "stageId": 5,
     "teams": [
       "Curaçao",
       "Ivory Coast"
     ],
-    "stage": "Group E",
     "windows": {
       "arrival": "13:00",
       "gatesOpen": "14:00",
       "end": "18:00",
       "egressClear": "19:00"
-    },
-    "city": "Philadelphia",
-    "stadiumCity": "Philadelphia"
+    }
   },
   {
     "id": 56,
     "date": "2026-06-25",
     "kickoffLocal": "16:00",
-    "tz": "America/New_York",
-    "state": "New Jersey",
-    "country": "USA",
-    "stadium": "MetLife Stadium",
+    "stadiumId": 6,
+    "stageId": 5,
     "teams": [
       "Ecuador",
       "Germany"
     ],
-    "stage": "Group E",
     "windows": {
       "arrival": "13:00",
       "gatesOpen": "14:00",
       "end": "18:00",
       "egressClear": "19:00"
-    },
-    "city": "New York City/Jersey City",
-    "stadiumCity": "East Rutherford"
+    }
   },
   {
     "id": 57,
     "date": "2026-06-25",
     "kickoffLocal": "18:00",
-    "tz": "America/Chicago",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "AT&T Stadium",
+    "stadiumId": 10,
+    "stageId": 6,
     "teams": [
       "Japan",
       "Sweden"
     ],
-    "stage": "Group F",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    },
-    "city": "Dallas",
-    "stadiumCity": "Arlington"
+    }
   },
   {
     "id": 58,
     "date": "2026-06-25",
     "kickoffLocal": "18:00",
-    "tz": "America/Chicago",
-    "state": "Missouri",
-    "country": "USA",
-    "stadium": "Arrowhead Stadium",
+    "stadiumId": 16,
+    "stageId": 6,
     "teams": [
       "Tunisia",
       "Netherlands"
     ],
-    "stage": "Group F",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    },
-    "city": "Kansas City",
-    "stadiumCity": "Kansas City"
+    }
   },
   {
     "id": 59,
     "date": "2026-06-25",
     "kickoffLocal": "19:00",
-    "tz": "America/Los_Angeles",
-    "state": "California",
-    "country": "USA",
-    "stadium": "SoFi Stadium",
+    "stadiumId": 4,
+    "stageId": 4,
     "teams": [
       "Türkiye",
       "USA"
     ],
-    "stage": "Group D",
     "windows": {
       "arrival": "16:00",
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    },
-    "city": "Los Angeles",
-    "stadiumCity": "Inglewood"
+    }
   },
   {
     "id": 60,
     "date": "2026-06-25",
     "kickoffLocal": "19:00",
-    "tz": "America/Los_Angeles",
-    "state": "California",
-    "country": "USA",
-    "stadium": "Levi's Stadium",
+    "stadiumId": 5,
+    "stageId": 4,
     "teams": [
       "Paraguay",
       "Australia"
     ],
-    "stage": "Group D",
     "windows": {
       "arrival": "16:00",
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    },
-    "city": "San Francisco",
-    "stadiumCity": "Santa Clara"
+    }
   },
   {
     "id": 61,
     "date": "2026-06-26",
     "kickoffLocal": "15:00",
-    "tz": "America/New_York",
-    "state": "Massachusetts",
-    "country": "USA",
-    "stadium": "Gillette Stadium",
+    "stadiumId": 7,
+    "stageId": 9,
     "teams": [
       "Norway",
       "France"
     ],
-    "stage": "Group I",
     "windows": {
       "arrival": "12:00",
       "gatesOpen": "13:00",
       "end": "17:00",
       "egressClear": "18:00"
-    },
-    "city": "Boston",
-    "stadiumCity": "Foxborough"
+    }
   },
   {
     "id": 62,
     "date": "2026-06-26",
     "kickoffLocal": "15:00",
-    "tz": "America/New_York",
-    "state": "Ontario",
-    "country": "Canada",
-    "stadium": "BMO Field",
+    "stadiumId": 3,
+    "stageId": 9,
     "teams": [
       "Senegal",
       "Iraq"
     ],
-    "stage": "Group I",
     "windows": {
       "arrival": "12:00",
       "gatesOpen": "13:00",
       "end": "17:00",
       "egressClear": "18:00"
-    },
-    "city": "Toronto",
-    "stadiumCity": "Toronto"
+    }
   },
   {
     "id": 63,
     "date": "2026-06-26",
     "kickoffLocal": "19:00",
-    "tz": "America/Chicago",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "NRG Stadium",
+    "stadiumId": 9,
+    "stageId": 8,
     "teams": [
       "Cape Verde",
       "Saudi Arabia"
     ],
-    "stage": "Group H",
     "windows": {
       "arrival": "16:00",
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    },
-    "city": "Houston",
-    "stadiumCity": "Houston"
+    }
   },
   {
     "id": 64,
     "date": "2026-06-26",
     "kickoffLocal": "18:00",
-    "tz": "America/Mexico_City",
-    "state": "Jalisco",
-    "country": "Mexico",
-    "stadium": "Estadio Akron",
+    "stadiumId": 2,
+    "stageId": 8,
     "teams": [
       "Uruguay",
       "Spain"
     ],
-    "stage": "Group H",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    },
-    "city": "Guadalajara",
-    "stadiumCity": "Zapopan"
+    }
   },
   {
     "id": 65,
     "date": "2026-06-26",
     "kickoffLocal": "20:00",
-    "tz": "America/Los_Angeles",
-    "state": "Washington",
-    "country": "USA",
-    "stadium": "Lumen Field",
+    "stadiumId": 14,
+    "stageId": 7,
     "teams": [
       "Egypt",
       "Iran"
     ],
-    "stage": "Group G",
     "windows": {
       "arrival": "17:00",
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    },
-    "city": "Seattle",
-    "stadiumCity": "Seattle"
+    }
   },
   {
     "id": 66,
     "date": "2026-06-26",
     "kickoffLocal": "20:00",
-    "tz": "America/Los_Angeles",
-    "state": "British Columbia",
-    "country": "Canada",
-    "stadium": "BC Place",
+    "stadiumId": 8,
+    "stageId": 7,
     "teams": [
       "New Zealand",
       "Belgium"
     ],
-    "stage": "Group G",
     "windows": {
       "arrival": "17:00",
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    },
-    "city": "Vancouver",
-    "stadiumCity": "Vancouver"
+    }
   },
   {
     "id": 67,
     "date": "2026-06-27",
     "kickoffLocal": "17:00",
-    "tz": "America/New_York",
-    "state": "New Jersey",
-    "country": "USA",
-    "stadium": "MetLife Stadium",
+    "stadiumId": 6,
+    "stageId": 12,
     "teams": [
       "Panama",
       "England"
     ],
-    "stage": "Group L",
     "windows": {
       "arrival": "14:00",
       "gatesOpen": "15:00",
       "end": "19:00",
       "egressClear": "20:00"
-    },
-    "city": "New York City/Jersey City",
-    "stadiumCity": "East Rutherford"
+    }
   },
   {
     "id": 68,
     "date": "2026-06-27",
     "kickoffLocal": "17:00",
-    "tz": "America/New_York",
-    "state": "Pennsylvania",
-    "country": "USA",
-    "stadium": "Lincoln Financial Field",
+    "stadiumId": 11,
+    "stageId": 12,
     "teams": [
       "Croatia",
       "Ghana"
     ],
-    "stage": "Group L",
     "windows": {
       "arrival": "14:00",
       "gatesOpen": "15:00",
       "end": "19:00",
       "egressClear": "20:00"
-    },
-    "city": "Philadelphia",
-    "stadiumCity": "Philadelphia"
+    }
   },
   {
     "id": 69,
     "date": "2026-06-27",
     "kickoffLocal": "19:30",
-    "tz": "America/New_York",
-    "state": "Florida",
-    "country": "USA",
-    "stadium": "Hard Rock Stadium",
+    "stadiumId": 15,
+    "stageId": 11,
     "teams": [
       "Colombia",
       "Portugal"
     ],
-    "stage": "Group K",
     "windows": {
       "arrival": "16:30",
       "gatesOpen": "17:30",
       "end": "21:30",
       "egressClear": "22:30"
-    },
-    "city": "Miami",
-    "stadiumCity": "Miami Gardens"
+    }
   },
   {
     "id": 70,
     "date": "2026-06-27",
     "kickoffLocal": "19:30",
-    "tz": "America/New_York",
-    "state": "Georgia",
-    "country": "USA",
-    "stadium": "Mercedes-Benz Stadium",
+    "stadiumId": 13,
+    "stageId": 11,
     "teams": [
       "DR Congo",
       "Uzbekistan"
     ],
-    "stage": "Group K",
     "windows": {
       "arrival": "16:30",
       "gatesOpen": "17:30",
       "end": "21:30",
       "egressClear": "22:30"
-    },
-    "city": "Atlanta",
-    "stadiumCity": "Atlanta"
+    }
   },
   {
     "id": 71,
     "date": "2026-06-27",
     "kickoffLocal": "21:00",
-    "tz": "America/Chicago",
-    "state": "Missouri",
-    "country": "USA",
-    "stadium": "Arrowhead Stadium",
+    "stadiumId": 16,
+    "stageId": 10,
     "teams": [
       "Algeria",
       "Austria"
     ],
-    "stage": "Group J",
     "windows": {
       "arrival": "18:00",
       "gatesOpen": "19:00",
       "end": "23:00",
       "egressClear": "00:00"
-    },
-    "city": "Kansas City",
-    "stadiumCity": "Kansas City"
+    }
   },
   {
     "id": 72,
     "date": "2026-06-27",
     "kickoffLocal": "21:00",
-    "tz": "America/Chicago",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "AT&T Stadium",
+    "stadiumId": 10,
+    "stageId": 10,
     "teams": [
       "Jordan",
       "Argentina"
     ],
-    "stage": "Group J",
     "windows": {
       "arrival": "18:00",
       "gatesOpen": "19:00",
       "end": "23:00",
       "egressClear": "00:00"
-    },
-    "city": "Dallas",
-    "stadiumCity": "Arlington"
+    }
   },
   {
     "id": 73,
     "date": "2026-06-28",
     "kickoffLocal": "12:00",
-    "tz": "America/Los_Angeles",
-    "state": "California",
-    "country": "USA",
-    "stadium": "SoFi Stadium",
+    "stadiumId": 4,
+    "stageId": 13,
     "teams": [
       "Runner-up Group A",
       "Runner-up Group B"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    },
-    "city": "Los Angeles",
-    "stadiumCity": "Inglewood"
+    }
   },
   {
     "id": 74,
     "date": "2026-06-29",
     "kickoffLocal": "16:30",
-    "tz": "America/New_York",
-    "state": "Massachusetts",
-    "country": "USA",
-    "stadium": "Gillette Stadium",
+    "stadiumId": 7,
+    "stageId": 13,
     "teams": [
       "Winner Group E",
       "3rd Best A/B/C/D/F"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "13:30",
       "gatesOpen": "14:30",
       "end": "19:00",
       "egressClear": "20:00"
-    },
-    "city": "Boston",
-    "stadiumCity": "Foxborough"
+    }
   },
   {
     "id": 75,
     "date": "2026-06-29",
     "kickoffLocal": "18:00",
-    "tz": "America/Chicago",
-    "state": "Nuevo León",
-    "country": "Mexico",
-    "stadium": "Estadio BBVA",
+    "stadiumId": 12,
+    "stageId": 13,
     "teams": [
       "Winner Group F",
       "Runner-up Group C"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:30",
       "egressClear": "21:30"
-    },
-    "city": "Monterrey",
-    "stadiumCity": "Guadalupe"
+    }
   },
   {
     "id": 76,
     "date": "2026-06-29",
     "kickoffLocal": "12:00",
-    "tz": "America/New_York",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "NRG Stadium",
+    "stadiumId": 9,
+    "stageId": 13,
     "teams": [
       "Winner Group C",
       "Runner-up Group F"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    },
-    "city": "Houston",
-    "stadiumCity": "Houston"
+    }
   },
   {
     "id": 77,
     "date": "2026-06-30",
     "kickoffLocal": "17:00",
-    "tz": "America/New_York",
-    "state": "New Jersey",
-    "country": "USA",
-    "stadium": "MetLife Stadium",
+    "stadiumId": 6,
+    "stageId": 13,
     "teams": [
       "Winner Group I",
       "3rd Best C/D/F/G/H"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "14:00",
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    },
-    "city": "New York City/Jersey City",
-    "stadiumCity": "East Rutherford"
+    }
   },
   {
     "id": 78,
     "date": "2026-06-30",
     "kickoffLocal": "12:00",
-    "tz": "America/New_York",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "AT&T Stadium",
+    "stadiumId": 10,
+    "stageId": 13,
     "teams": [
       "Runner-up Group E",
       "Runner-up Group I"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    },
-    "city": "Dallas",
-    "stadiumCity": "Arlington"
+    }
   },
   {
     "id": 79,
     "date": "2026-06-30",
     "kickoffLocal": "18:00",
-    "tz": "America/Mexico_City",
-    "state": "Ciudad de México",
-    "country": "Mexico",
-    "stadium": "Estadio Azteca",
+    "stadiumId": 1,
+    "stageId": 13,
     "teams": [
       "Winner Group A",
       "3rd Best C/E/F/H/I"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:30",
       "egressClear": "21:30"
-    },
-    "city": "Mexico City",
-    "stadiumCity": "Mexico City"
+    }
   },
   {
     "id": 80,
     "date": "2026-07-01",
     "kickoffLocal": "12:00",
-    "tz": "America/New_York",
-    "state": "Georgia",
-    "country": "USA",
-    "stadium": "Mercedes-Benz Stadium",
+    "stadiumId": 13,
+    "stageId": 13,
     "teams": [
       "Winner Group L",
       "3rd Best E/H/I/J/K"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    },
-    "city": "Atlanta",
-    "stadiumCity": "Atlanta"
+    }
   },
   {
     "id": 81,
     "date": "2026-07-01",
     "kickoffLocal": "17:00",
-    "tz": "America/Los_Angeles",
-    "state": "California",
-    "country": "USA",
-    "stadium": "Levi's Stadium",
+    "stadiumId": 5,
+    "stageId": 13,
     "teams": [
       "Winner Group D",
       "3rd Best B/E/F/I/J"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "14:00",
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    },
-    "city": "San Francisco",
-    "stadiumCity": "Santa Clara"
+    }
   },
   {
     "id": 82,
     "date": "2026-07-01",
     "kickoffLocal": "13:00",
-    "tz": "America/Los_Angeles",
-    "state": "Washington",
-    "country": "USA",
-    "stadium": "Lumen Field",
+    "stadiumId": 14,
+    "stageId": 13,
     "teams": [
       "Winner Group G",
       "3rd Best A/E/H/I/J"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "10:00",
       "gatesOpen": "11:00",
       "end": "15:30",
       "egressClear": "16:30"
-    },
-    "city": "Seattle",
-    "stadiumCity": "Seattle"
+    }
   },
   {
     "id": 83,
     "date": "2026-07-02",
     "kickoffLocal": "19:00",
-    "tz": "America/New_York",
-    "state": "Ontario",
-    "country": "Canada",
-    "stadium": "BMO Field",
+    "stadiumId": 3,
+    "stageId": 13,
     "teams": [
       "Runner-up Group K",
       "Runner-up Group L"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "16:00",
       "gatesOpen": "17:00",
       "end": "21:30",
       "egressClear": "22:30"
-    },
-    "city": "Toronto",
-    "stadiumCity": "Toronto"
+    }
   },
   {
     "id": 84,
     "date": "2026-07-02",
     "kickoffLocal": "12:00",
-    "tz": "America/Los_Angeles",
-    "state": "California",
-    "country": "USA",
-    "stadium": "SoFi Stadium",
+    "stadiumId": 4,
+    "stageId": 13,
     "teams": [
       "Winner Group H",
       "Runner-up Group J"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    },
-    "city": "Los Angeles",
-    "stadiumCity": "Inglewood"
+    }
   },
   {
     "id": 85,
     "date": "2026-07-02",
     "kickoffLocal": "20:00",
-    "tz": "America/Los_Angeles",
-    "state": "British Columbia",
-    "country": "Canada",
-    "stadium": "BC Place",
+    "stadiumId": 8,
+    "stageId": 13,
     "teams": [
       "Winner Group B",
       "3rd Best E/F/G/I/J"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "17:00",
       "gatesOpen": "18:00",
       "end": "22:30",
       "egressClear": "23:30"
-    },
-    "city": "Vancouver",
-    "stadiumCity": "Vancouver"
+    }
   },
   {
     "id": 86,
     "date": "2026-07-03",
     "kickoffLocal": "18:00",
-    "tz": "America/New_York",
-    "state": "Florida",
-    "country": "USA",
-    "stadium": "Hard Rock Stadium",
+    "stadiumId": 15,
+    "stageId": 13,
     "teams": [
       "Winner Group J",
       "Runner-up Group H"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "15:00",
       "gatesOpen": "16:00",
       "end": "20:30",
       "egressClear": "21:30"
-    },
-    "city": "Miami",
-    "stadiumCity": "Miami Gardens"
+    }
   },
   {
     "id": 87,
     "date": "2026-07-03",
     "kickoffLocal": "19:30",
-    "tz": "America/Chicago",
-    "state": "Missouri",
-    "country": "USA",
-    "stadium": "Arrowhead Stadium",
+    "stadiumId": 16,
+    "stageId": 13,
     "teams": [
       "Winner Group K",
       "3rd Best D/E/I/J/L"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "16:30",
       "gatesOpen": "17:30",
       "end": "22:00",
       "egressClear": "23:00"
-    },
-    "city": "Kansas City",
-    "stadiumCity": "Kansas City"
+    }
   },
   {
     "id": 88,
     "date": "2026-07-03",
     "kickoffLocal": "12:00",
-    "tz": "America/Chicago",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "AT&T Stadium",
+    "stadiumId": 10,
+    "stageId": 13,
     "teams": [
       "Runner-up Group D",
       "Runner-up Group G"
     ],
-    "stage": "Round of 32",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    },
-    "city": "Dallas",
-    "stadiumCity": "Arlington"
+    }
   },
   {
     "id": 89,
     "date": "2026-07-04",
     "kickoffLocal": "17:00",
-    "tz": "America/New_York",
-    "state": "Pennsylvania",
-    "country": "USA",
-    "stadium": "Lincoln Financial Field",
+    "stadiumId": 11,
+    "stageId": 14,
     "teams": [
       "Winner Match 74",
       "Winner Match 77"
     ],
-    "stage": "Round of 16",
     "windows": {
       "arrival": "14:00",
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    },
-    "city": "Philadelphia",
-    "stadiumCity": "Philadelphia"
+    }
   },
   {
     "id": 90,
     "date": "2026-07-04",
     "kickoffLocal": "12:00",
-    "tz": "America/New_York",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "NRG Stadium",
+    "stadiumId": 9,
+    "stageId": 14,
     "teams": [
       "Winner Match 73",
       "Winner Match 75"
     ],
-    "stage": "Round of 16",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    },
-    "city": "Houston",
-    "stadiumCity": "Houston"
+    }
   },
   {
     "id": 91,
     "date": "2026-07-05",
     "kickoffLocal": "16:00",
-    "tz": "America/New_York",
-    "state": "New Jersey",
-    "country": "USA",
-    "stadium": "MetLife Stadium",
+    "stadiumId": 6,
+    "stageId": 14,
     "teams": [
       "Winner Match 76",
       "Winner Match 78"
     ],
-    "stage": "Round of 16",
     "windows": {
       "arrival": "13:00",
       "gatesOpen": "14:00",
       "end": "18:30",
       "egressClear": "19:30"
-    },
-    "city": "New York City/Jersey City",
-    "stadiumCity": "East Rutherford"
+    }
   },
   {
     "id": 92,
     "date": "2026-07-05",
     "kickoffLocal": "17:00",
-    "tz": "America/Mexico_City",
-    "state": "Ciudad de México",
-    "country": "Mexico",
-    "stadium": "Estadio Azteca",
+    "stadiumId": 1,
+    "stageId": 14,
     "teams": [
       "Winner Match 79",
       "Winner Match 80"
     ],
-    "stage": "Round of 16",
     "windows": {
       "arrival": "14:00",
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    },
-    "city": "Mexico City",
-    "stadiumCity": "Mexico City"
+    }
   },
   {
     "id": 93,
     "date": "2026-07-06",
     "kickoffLocal": "13:00",
-    "tz": "America/Chicago",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "AT&T Stadium",
+    "stadiumId": 10,
+    "stageId": 14,
     "teams": [
       "Winner Match 83",
       "Winner Match 84"
     ],
-    "stage": "Round of 16",
     "windows": {
       "arrival": "10:00",
       "gatesOpen": "11:00",
       "end": "15:30",
       "egressClear": "16:30"
-    },
-    "city": "Dallas",
-    "stadiumCity": "Arlington"
+    }
   },
   {
     "id": 94,
     "date": "2026-07-06",
     "kickoffLocal": "17:00",
-    "tz": "America/Los_Angeles",
-    "state": "Washington",
-    "country": "USA",
-    "stadium": "Lumen Field",
+    "stadiumId": 14,
+    "stageId": 14,
     "teams": [
       "Winner Match 81",
       "Winner Match 82"
     ],
-    "stage": "Round of 16",
     "windows": {
       "arrival": "14:00",
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    },
-    "city": "Seattle",
-    "stadiumCity": "Seattle"
+    }
   },
   {
     "id": 95,
     "date": "2026-07-07",
     "kickoffLocal": "12:00",
-    "tz": "America/New_York",
-    "state": "Georgia",
-    "country": "USA",
-    "stadium": "Mercedes-Benz Stadium",
+    "stadiumId": 13,
+    "stageId": 14,
     "teams": [
       "Winner Match 86",
       "Winner Match 88"
     ],
-    "stage": "Round of 16",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    },
-    "city": "Atlanta",
-    "stadiumCity": "Atlanta"
+    }
   },
   {
     "id": 96,
     "date": "2026-07-07",
     "kickoffLocal": "13:00",
-    "tz": "America/Los_Angeles",
-    "state": "British Columbia",
-    "country": "Canada",
-    "stadium": "BC Place",
+    "stadiumId": 8,
+    "stageId": 14,
     "teams": [
       "Winner Match 85",
       "Winner Match 87"
     ],
-    "stage": "Round of 16",
     "windows": {
       "arrival": "10:00",
       "gatesOpen": "11:00",
       "end": "15:30",
       "egressClear": "16:30"
-    },
-    "city": "Vancouver",
-    "stadiumCity": "Vancouver"
+    }
   },
   {
     "id": 97,
     "date": "2026-07-09",
     "kickoffLocal": "16:00",
-    "tz": "America/New_York",
-    "state": "Massachusetts",
-    "country": "USA",
-    "stadium": "Gillette Stadium",
+    "stadiumId": 7,
+    "stageId": 15,
     "teams": [
       "Winner Match 89",
       "Winner Match 90"
     ],
-    "stage": "Quarter-final",
     "windows": {
       "arrival": "13:00",
       "gatesOpen": "14:00",
       "end": "18:30",
       "egressClear": "19:30"
-    },
-    "city": "Boston",
-    "stadiumCity": "Foxborough"
+    }
   },
   {
     "id": 98,
     "date": "2026-07-10",
     "kickoffLocal": "12:00",
-    "tz": "America/Los_Angeles",
-    "state": "California",
-    "country": "USA",
-    "stadium": "SoFi Stadium",
+    "stadiumId": 4,
+    "stageId": 15,
     "teams": [
       "Winner Match 93",
       "Winner Match 94"
     ],
-    "stage": "Quarter-final",
     "windows": {
       "arrival": "09:00",
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    },
-    "city": "Los Angeles",
-    "stadiumCity": "Inglewood"
+    }
   },
   {
     "id": 99,
     "date": "2026-07-11",
     "kickoffLocal": "17:00",
-    "tz": "America/New_York",
-    "state": "Florida",
-    "country": "USA",
-    "stadium": "Hard Rock Stadium",
+    "stadiumId": 15,
+    "stageId": 15,
     "teams": [
       "Winner Match 91",
       "Winner Match 92"
     ],
-    "stage": "Quarter-final",
     "windows": {
       "arrival": "14:00",
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    },
-    "city": "Miami",
-    "stadiumCity": "Miami Gardens"
+    }
   },
   {
     "id": 100,
     "date": "2026-07-11",
     "kickoffLocal": "19:00",
-    "tz": "America/Chicago",
-    "state": "Missouri",
-    "country": "USA",
-    "stadium": "Arrowhead Stadium",
+    "stadiumId": 16,
+    "stageId": 15,
     "teams": [
       "Winner Match 95",
       "Winner Match 96"
     ],
-    "stage": "Quarter-final",
     "windows": {
       "arrival": "16:00",
       "gatesOpen": "17:00",
       "end": "21:30",
       "egressClear": "22:30"
-    },
-    "city": "Kansas City",
-    "stadiumCity": "Kansas City"
+    }
   },
   {
     "id": 101,
     "date": "2026-07-14",
     "kickoffLocal": "14:00",
-    "tz": "America/Chicago",
-    "state": "Texas",
-    "country": "USA",
-    "stadium": "AT&T Stadium",
+    "stadiumId": 10,
+    "stageId": 16,
     "teams": [
       "Winner Match 97",
       "Winner Match 98"
     ],
-    "stage": "Semi-final",
     "windows": {
       "arrival": "11:00",
       "gatesOpen": "12:00",
       "end": "16:30",
       "egressClear": "17:30"
-    },
-    "city": "Dallas",
-    "stadiumCity": "Arlington"
+    }
   },
   {
     "id": 102,
     "date": "2026-07-15",
     "kickoffLocal": "15:00",
-    "tz": "America/New_York",
-    "state": "Georgia",
-    "country": "USA",
-    "stadium": "Mercedes-Benz Stadium",
+    "stadiumId": 13,
+    "stageId": 16,
     "teams": [
       "Winner Match 99",
       "Winner Match 100"
     ],
-    "stage": "Semi-final",
     "windows": {
       "arrival": "12:00",
       "gatesOpen": "13:00",
       "end": "17:30",
       "egressClear": "18:30"
-    },
-    "city": "Atlanta",
-    "stadiumCity": "Atlanta"
+    }
   },
   {
     "id": 103,
     "date": "2026-07-18",
     "kickoffLocal": "17:00",
-    "tz": "America/New_York",
-    "state": "Florida",
-    "country": "USA",
-    "stadium": "Hard Rock Stadium",
+    "stadiumId": 15,
+    "stageId": 17,
     "teams": [
       "Loser Match 101",
       "Loser Match 102"
     ],
-    "stage": "Third-place",
     "windows": {
       "arrival": "14:00",
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    },
-    "city": "Miami",
-    "stadiumCity": "Miami Gardens"
+    }
   },
   {
     "id": 104,
     "date": "2026-07-19",
     "kickoffLocal": "15:00",
-    "tz": "America/New_York",
-    "state": "New Jersey",
-    "country": "USA",
-    "stadium": "MetLife Stadium",
+    "stadiumId": 6,
+    "stageId": 18,
     "teams": [
       "Winner Match 101",
       "Winner Match 102"
     ],
-    "stage": "Final",
     "windows": {
       "arrival": "12:00",
       "gatesOpen": "13:00",
       "end": "17:30",
       "egressClear": "18:30"
-    },
-    "city": "New York City/Jersey City",
-    "stadiumCity": "East Rutherford"
+    }
   }
 ]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "name": "Mexico City",
+    "slug": "mexico-city",
+    "code": "CDMX",
+    "country": "Mexico",
+    "state": "Ciudad de México",
+    "timezone": "America/Mexico_City"
+  },
+  {
+    "id": 2,
+    "name": "Guadalajara",
+    "slug": "guadalajara",
+    "code": "GDL",
+    "country": "Mexico",
+    "state": "Jalisco",
+    "timezone": "America/Mexico_City"
+  },
+  {
+    "id": 3,
+    "name": "Toronto",
+    "slug": "toronto",
+    "code": "TO",
+    "country": "Canada",
+    "state": "Ontario",
+    "timezone": "America/Toronto"
+  },
+  {
+    "id": 4,
+    "name": "Los Angeles",
+    "slug": "los-angeles",
+    "code": "LA",
+    "country": "USA",
+    "state": "California",
+    "timezone": "America/Los_Angeles"
+  },
+  {
+    "id": 5,
+    "name": "San Francisco",
+    "slug": "san-francisco",
+    "code": "SF",
+    "country": "USA",
+    "state": "California",
+    "timezone": "America/Los_Angeles"
+  },
+  {
+    "id": 6,
+    "name": "New York City/Jersey City",
+    "slug": "new-york-city-jersey-city",
+    "code": "NYC",
+    "country": "USA",
+    "state": "New Jersey",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": 7,
+    "name": "Boston",
+    "slug": "boston",
+    "code": "BOS",
+    "country": "USA",
+    "state": "Massachusetts",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": 8,
+    "name": "Vancouver",
+    "slug": "vancouver",
+    "code": "VAN",
+    "country": "Canada",
+    "state": "British Columbia",
+    "timezone": "America/Vancouver"
+  },
+  {
+    "id": 9,
+    "name": "Houston",
+    "slug": "houston",
+    "code": "HOU",
+    "country": "USA",
+    "state": "Texas",
+    "timezone": "America/Chicago"
+  },
+  {
+    "id": 10,
+    "name": "Dallas",
+    "slug": "dallas",
+    "code": "DFW",
+    "country": "USA",
+    "state": "Texas",
+    "timezone": "America/Chicago"
+  },
+  {
+    "id": 11,
+    "name": "Philadelphia",
+    "slug": "philadelphia",
+    "code": "PHL",
+    "country": "USA",
+    "state": "Pennsylvania",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": 12,
+    "name": "Monterrey",
+    "slug": "monterrey",
+    "code": "MTY",
+    "country": "Mexico",
+    "state": "Nuevo León",
+    "timezone": "America/Monterrey"
+  },
+  {
+    "id": 13,
+    "name": "Atlanta",
+    "slug": "atlanta",
+    "code": "ATL",
+    "country": "USA",
+    "state": "Georgia",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": 14,
+    "name": "Seattle",
+    "slug": "seattle",
+    "code": "SEA",
+    "country": "USA",
+    "state": "Washington",
+    "timezone": "America/Los_Angeles"
+  },
+  {
+    "id": 15,
+    "name": "Miami",
+    "slug": "miami",
+    "code": "MIA",
+    "country": "USA",
+    "state": "Florida",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": 16,
+    "name": "Kansas City",
+    "slug": "kansas-city",
+    "code": "KC",
+    "country": "USA",
+    "state": "Missouri",
+    "timezone": "America/Chicago"
+  }
+]
