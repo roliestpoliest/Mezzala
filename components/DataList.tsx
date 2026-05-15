@@ -21,6 +21,7 @@ type Props = {
   columns: DataColumn[];
   rows: DataRow[];
   gridClassName: string;
+  desktopAt?: "md" | "lg" | "xl";
   wrapperClassName?: string;
   headerClassName?: string;
   rowClassName?: string;
@@ -30,21 +31,38 @@ export function DataList({
   columns,
   rows,
   gridClassName,
+  desktopAt = "lg",
   wrapperClassName,
   headerClassName,
   rowClassName,
 }: Props) {
+  const desktopGridClassName =
+    desktopAt === "xl"
+      ? "xl:grid xl:items-center xl:gap-4"
+      : desktopAt === "md"
+        ? "md:grid md:items-center md:gap-4"
+        : "lg:grid lg:items-center lg:gap-4";
+  const headerGridClassName =
+    desktopAt === "xl" ? "xl:grid" : desktopAt === "md" ? "md:grid" : "lg:grid";
+  const mobileContentClassName =
+    desktopAt === "xl" ? "xl:hidden" : desktopAt === "md" ? "md:hidden" : "lg:hidden";
+  const desktopCellClassName =
+    desktopAt === "xl" ? "hidden xl:block" : desktopAt === "md" ? "hidden md:block" : "hidden lg:block";
+
   const baseRowClassName = cn(
-    "block border-b border-rule py-5 text-ink lg:grid lg:items-center lg:gap-4",
+    "block border-b border-rule py-5 text-ink",
+    desktopGridClassName,
     gridClassName,
     rowClassName,
   );
 
   return (
-    <div className={cn("overflow-hidden border-t-2 border-ink", wrapperClassName)}>
+    <div className={cn("border-t-2 border-ink", wrapperClassName)} data-tooltip-boundary>
       <div
         className={cn(
-          "hidden items-center border-b border-rule py-4 text-[11px] font-semibold uppercase tracking-widest text-muted lg:grid",
+          "hidden items-center border-b border-rule py-4 text-[11px] font-semibold uppercase tracking-widest text-muted",
+          headerGridClassName,
+          desktopGridClassName,
           gridClassName,
           headerClassName,
         )}
@@ -59,9 +77,9 @@ export function DataList({
       {rows.map((row) => {
         const content = (
           <>
-            <div className="lg:hidden">{row.mobile}</div>
+            <div className={mobileContentClassName}>{row.mobile}</div>
             {columns.map((column, index) => (
-              <div key={column.id} className={cn("hidden lg:block", column.cellClassName)}>
+              <div key={column.id} className={cn(desktopCellClassName, column.cellClassName)}>
                 {row.cells[index]}
               </div>
             ))}
