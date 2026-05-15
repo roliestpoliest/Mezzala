@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { CitySummary } from "@/lib/cities";
-import { cityLabel } from "@/lib/city-abbreviations";
 
 type Props = {
   cities: CitySummary[];
@@ -23,7 +22,7 @@ type Props = {
 export function CityFilter({ cities, value, onChange }: Props) {
   const [open, setOpen] = useState(false);
   const selectedCity = value ? cities.find((city) => city.name === value) : undefined;
-  const label = selectedCity ? cityLabel(selectedCity.name) : "All cities";
+  const label = selectedCity ? selectedCity.name : "All cities";
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -60,7 +59,7 @@ export function CityFilter({ cities, value, onChange }: Props) {
                   }}
                 >
                   <span>
-                    {cityLabel(c.name)}
+                    {c.name}
                     <span className="ml-2 text-xs text-muted">{c.matchCount}</span>
                   </span>
                   {value === c.name ? <Check className="size-4" strokeWidth={1.5} /> : null}

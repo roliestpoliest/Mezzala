@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import "leaflet/dist/leaflet.css";
 import type { Match } from "@/lib/data";
-import { cityLabel } from "@/lib/city-abbreviations";
 
 const COLORS = { 1: "#2F7D3A", 2: "#C77D11", 3: "#B71C1C" } as const;
 
@@ -56,7 +55,7 @@ export function MatchMap({ matches }: { matches: Match[] }) {
           weight: 1.5,
         })
           .bindPopup(
-            `<strong>${v.match.stadium}</strong><br/>${cityLabel(v.match.nearestMajorCity)}<br/>${v.count} match${v.count > 1 ? "es" : ""}`,
+            `<strong>${v.match.stadium}</strong><br/>${v.match.nearestMajorCity}<br/>${v.count} match${v.count > 1 ? "es" : ""}`,
           )
           .addTo(layer);
         bounds.extend([v.match.lat, v.match.lng]);

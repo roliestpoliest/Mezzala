@@ -61,7 +61,9 @@ export function MatchList({
                 <ImpactBadge score={m.impactScore} reason={m.impactReason} details={m.impactDetails} />
               </div>
               <div className="hidden min-w-0 text-sm lg:block">{dayOfWeek(m.date)}</div>
-              <div className="hidden min-w-0 truncate text-sm lg:block">{matchLocationLabel(m)}</div>
+              <div className="hidden min-w-0 truncate text-sm lg:block">
+                {m.hostCity}, {m.state}
+              </div>
               <div className="hidden min-w-0 lg:block">
                 <div className="truncate text-sm font-semibold">
                   {convertTime(m.windows.arrival, format)} → {convertTime(m.windows.egressClear, format)} {tz}
@@ -76,7 +78,7 @@ export function MatchList({
                 {m.teams[0]} vs {m.teams[1]}
               </div>
               <div className="mt-0.5 text-xs text-muted">
-                {matchLocationLabel(m)}
+                {m.hostCity}, {m.state}
               </div>
               <div className="mt-0.5 text-xs text-muted">
                 <span className="lg:hidden">{m.stage} · </span>

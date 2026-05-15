@@ -7,7 +7,6 @@ import { MatchMapClient } from "@/components/MatchMapClient";
 import { ViewTabs, type ViewKey } from "@/components/ViewTabs";
 import type { Match } from "@/lib/data";
 import { cityDetailRowsFromMatches } from "@/lib/cities";
-import { cityLabel } from "@/lib/city-abbreviations";
 
 type Props = {
   matches: Match[];
@@ -65,7 +64,7 @@ export function CityDirectory({ matches }: Props) {
                 className="block border-b border-rule py-5 text-ink hover:bg-rule/40 lg:grid lg:grid-cols-[minmax(180px,1.2fr)_minmax(96px,120px)_minmax(140px,180px)_minmax(88px,110px)_minmax(0,1.3fr)] lg:items-center lg:gap-4"
               >
                 <div className="font-display text-[28px] font-bold leading-none tracking-tight lg:text-2xl">
-                  {cityLabel(city.name)}
+                  {city.name}
                 </div>
                 <div className="mt-2 text-xs text-muted lg:mt-0 lg:text-sm">{city.region}</div>
                 <div className="mt-2 text-xs text-muted lg:mt-0 lg:text-sm">
