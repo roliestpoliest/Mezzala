@@ -9,7 +9,7 @@ export default function Home() {
   const matches = getMatches();
   const cities = citiesFromMatches(matches);
   return (
-    <main>
+    <main className="w-full overflow-x-hidden">
       <Hero matchCount={matches.length} cityCount={cities.length} />
       <Suspense fallback={<CityViewSkeleton />}>
         <CityView matches={matches} />
