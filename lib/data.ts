@@ -1,20 +1,49 @@
 import { z } from "zod";
+import metrosJson from "@/data/metros.json";
+import stadiumsJson from "@/data/stadiums.json";
+import stagesJson from "@/data/stages.json";
 import matchesJson from "@/data/matches.json";
-import venuesJson from "@/data/venues.json";
 import { rawScore, bucketsFromRaws, bucketFor, type ImpactBucket } from "./score";
 
+const MetroSchema = z.object({
+  id: z.number().int().positive(),
+  name: z.string(),
+  slug: z.string(),
+  code: z.string(),
+  country: z.enum(["USA", "Canada", "Mexico"]),
+  state: z.string(),
+  timezone: z.string(),
+});
+
+const StadiumSchema = z.object({
+  id: z.number().int().positive(),
+  name: z.string(),
+  slug: z.string(),
+  metroId: z.number().int().positive(),
+  city: z.string(),
+  capacity: z.number().int().positive(),
+  coordinates: z.object({ lat: z.number(), lng: z.number() }),
+  accessibility: z.object({
+    nearestRailM: z.number().nonnegative(),
+    railLinesWithin1km: z.number().int().nonnegative(),
+    nearestHighwayM: z.number().nonnegative(),
+    highwayCorridors: z.number().int().nonnegative(),
+  }),
+});
+
+const StageSchema = z.object({
+  id: z.number().int().positive(),
+  name: z.string(),
+  slug: z.string(),
+});
+
 const MatchInputSchema = z.object({
-  id: z.number(),
+  id: z.number().int().positive(),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   kickoffLocal: z.string(),
-  tz: z.string(),
-  hostCity: z.string(),
-  nearestMajorCity: z.string(),
-  state: z.string(),
-  country: z.enum(["USA", "Canada", "Mexico"]),
-  stadium: z.string(),
+  stadiumId: z.number().int().positive(),
+  stageId: z.number().int().positive(),
   teams: z.tuple([z.string(), z.string()]),
-  stage: z.string(),
   windows: z.object({
     arrival: z.string(),
     gatesOpen: z.string(),
@@ -23,62 +52,85 @@ const MatchInputSchema = z.object({
   }),
 });
 
-const VenueSchema = z.object({
-  stadium: z.string(),
-  capacity: z.number().int().positive(),
-  lat: z.number(),
-  lng: z.number(),
-  nearestRailM: z.number().nonnegative(),
-  railLinesWithin1km: z.number().int().nonnegative(),
-  nearestHighwayM: z.number().nonnegative(),
-  highwayCorridors: z.number().int().nonnegative(),
-});
+export type Metro = z.infer<typeof MetroSchema>;
+type StadiumRaw = z.infer<typeof StadiumSchema>;
+export type Stadium = StadiumRaw & { metro: Metro };
+type StageRaw = z.infer<typeof StageSchema>;
+export type Stage = StageRaw & {
+  code: string;
+  type: "Group" | "Knockout";
+};
 
-export type MatchInput = z.infer<typeof MatchInputSchema>;
-export type Venue = z.infer<typeof VenueSchema>;
+type MatchInput = z.infer<typeof MatchInputSchema>;
 
 export type Match = MatchInput & {
-  capacity: number;
-  lat: number;
-  lng: number;
+  stadium: Stadium;
+  stage: Stage;
   impactScore: ImpactBucket;
   impactReason: string;
   impactDetails: string;
 };
 
+function deriveStage(s: StageRaw): Stage {
+  if (s.name.startsWith("Group ")) {
+    const letter = s.name.slice(6);
+    return { ...s, code: `G${letter}`, type: "Group" };
+  }
+  const codes: Record<string, string> = {
+    "Round of 32": "R32",
+    "Round of 16": "R16",
+    "Quarter-final": "QF",
+    "Semi-final": "SF",
+    "Third-place": "3RD",
+    Final: "FINAL",
+  };
+  const code = codes[s.name];
+  if (!code) throw new Error(`Cannot derive code for stage "${s.name}"`);
+  return { ...s, code, type: "Knockout" };
+}
+
 let cache: Match[] | null = null;
 
 function load(): Match[] {
+  const metros = z.array(MetroSchema).parse(metrosJson);
+  const stadiumsRaw = z.array(StadiumSchema).parse(stadiumsJson);
+  const stagesRaw = z.array(StageSchema).parse(stagesJson);
   const matches = z.array(MatchInputSchema).parse(matchesJson);
-  const venues = z.array(VenueSchema).parse(venuesJson);
-  const venueByStadium = new Map(venues.map((v) => [v.stadium, v]));
+
+  const metroById = new Map(metros.map((m) => [m.id, m]));
+  const stadiumById = new Map<number, Stadium>();
+  for (const s of stadiumsRaw) {
+    const metro = metroById.get(s.metroId);
+    if (!metro) throw new Error(`Stadium ${s.id} references unknown metroId ${s.metroId}`);
+    stadiumById.set(s.id, { ...s, metro });
+  }
+  const stageById = new Map(stagesRaw.map((s) => [s.id, deriveStage(s)]));
 
   const enriched = matches.map((m) => {
-    const venue = venueByStadium.get(m.stadium);
-    if (!venue) {
-      throw new Error(`Missing venue entry for stadium: ${m.stadium}`);
-    }
+    const stadium = stadiumById.get(m.stadiumId);
+    if (!stadium) throw new Error(`Match ${m.id} references unknown stadiumId ${m.stadiumId}`);
+    const stage = stageById.get(m.stageId);
+    if (!stage) throw new Error(`Match ${m.id} references unknown stageId ${m.stageId}`);
     const r = rawScore({
-      capacity: venue.capacity,
-      stage: m.stage,
+      capacity: stadium.capacity,
+      stage: stage.name,
       date: m.date,
       kickoffLocal: m.kickoffLocal,
       egressLocal: m.windows.egressClear,
-      nearestRailM: venue.nearestRailM,
-      railLinesWithin1km: venue.railLinesWithin1km,
-      nearestHighwayM: venue.nearestHighwayM,
-      highwayCorridors: venue.highwayCorridors,
+      nearestRailM: stadium.accessibility.nearestRailM,
+      railLinesWithin1km: stadium.accessibility.railLinesWithin1km,
+      nearestHighwayM: stadium.accessibility.nearestHighwayM,
+      highwayCorridors: stadium.accessibility.highwayCorridors,
     });
-    return { m, venue, r };
+    return { m, stadium, stage, r };
   });
 
   const thresholds = bucketsFromRaws(enriched.map((e) => e.r.raw));
 
-  return enriched.map(({ m, venue, r }) => ({
+  return enriched.map(({ m, stadium, stage, r }) => ({
     ...m,
-    capacity: venue.capacity,
-    lat: venue.lat,
-    lng: venue.lng,
+    stadium,
+    stage,
     impactScore: bucketFor(r.raw, thresholds.p33, thresholds.p66),
     impactReason: r.reason,
     impactDetails: [
@@ -96,4 +148,8 @@ function load(): Match[] {
 export function getMatches(): Match[] {
   if (!cache) cache = load();
   return cache;
+}
+
+export function getMetros(): Metro[] {
+  return z.array(MetroSchema).parse(metrosJson);
 }
