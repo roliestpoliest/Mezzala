@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tzLabel, formatLongDate, formatShortDate, dayOfWeek } from "@/lib/time";
+import { tzLabel, formatLongDate, formatShortDate, dayOfWeek, isWeekend } from "@/lib/time";
 
 describe("tzLabel", () => {
   it("returns abbreviation for known timezone", () => {
@@ -86,5 +86,17 @@ describe("dayOfWeek", () => {
   it("handles leap year dates", () => {
     const result = dayOfWeek("2026-02-28");
     expect(result).toMatch(/Friday|Saturday|Sunday|Monday|Tuesday|Wednesday|Thursday/);
+  });
+});
+
+describe("isWeekend", () => {
+  it("returns true for saturday and sunday", () => {
+    expect(isWeekend("2026-06-13")).toBe(true);
+    expect(isWeekend("2026-06-14")).toBe(true);
+  });
+
+  it("returns false for weekdays", () => {
+    expect(isWeekend("2026-06-12")).toBe(false);
+    expect(isWeekend("2026-06-15")).toBe(false);
   });
 });
