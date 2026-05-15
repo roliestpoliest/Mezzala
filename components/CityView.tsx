@@ -25,6 +25,8 @@ export function CityView({ matches, initialCity = null, showCityFilter = true }:
 
   const cities = useMemo(() => citiesFromMatches(matches), [matches]);
   const filtered = city ? matchesForCity(matches, city) : matches;
+  const showTopCityFilter = showCityFilter && view !== "map";
+  const showMapCityFilter = showCityFilter && view === "map";
 
   const setView = (v: ViewKey) => {
     const sp = new URLSearchParams(params);
@@ -35,7 +37,7 @@ export function CityView({ matches, initialCity = null, showCityFilter = true }:
   return (
     <div>
       <div className="flex flex-col gap-4 border-y border-rule px-5 py-5 md:flex-row md:flex-wrap md:items-center md:gap-6 md:px-16 md:py-6">
-        {showCityFilter ? (
+        {showTopCityFilter ? (
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
             <span className="text-[11px] font-semibold uppercase tracking-widest text-muted md:text-xs">
               Your city
@@ -51,6 +53,14 @@ export function CityView({ matches, initialCity = null, showCityFilter = true }:
         </div>
       </div>
       <section className="px-5 py-8 md:px-16 md:py-12">
+        {showMapCityFilter ? (
+          <div className="mb-6 flex flex-col gap-2 md:mb-8 md:flex-row md:items-center md:gap-4">
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-muted md:text-xs">
+              Your city
+            </span>
+            <CityFilter cities={cities} value={city} onChange={setCity} />
+          </div>
+        ) : null}
         {view === "list" ? <MatchList matches={filtered} collapsible={!city} /> : null}
         {view === "calendar" ? <MatchCalendar matches={filtered} /> : null}
         {view === "map" ? <MatchMapClient matches={filtered} /> : null}
