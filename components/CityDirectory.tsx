@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { MatchCalendar } from "@/components/MatchCalendar";
 import { MatchMapClient } from "@/components/MatchMapClient";
+import { DataList } from "@/components/DataList";
 import { ViewTabs, type ViewKey } from "@/components/ViewTabs";
 import type { Match } from "@/lib/data";
 import { cityDetailRowsFromMatches } from "@/lib/cities";
@@ -49,35 +49,48 @@ export function CityDirectory({ matches }: Props) {
 
       <section className="px-5 py-8 md:px-16 md:py-12">
         {view === "list" ? (
-          <div className="overflow-hidden border-t-2 border-ink">
-            <div className="hidden items-center border-b border-rule py-4 text-[11px] font-semibold uppercase tracking-widest text-muted lg:grid lg:grid-cols-[minmax(180px,1.2fr)_minmax(96px,120px)_minmax(140px,180px)_minmax(88px,110px)_minmax(0,1.3fr)] lg:gap-4">
-              <div>City</div>
-              <div>Region</div>
-              <div>Stadiums</div>
-              <div>Matches</div>
-              <div>Date range</div>
-            </div>
-            {cities.map((city) => (
-              <Link
-                key={city.slug}
-                href={`/city/${city.slug}`}
-                className="block border-b border-rule py-5 text-ink hover:bg-rule/40 lg:grid lg:grid-cols-[minmax(180px,1.2fr)_minmax(96px,120px)_minmax(140px,180px)_minmax(88px,110px)_minmax(0,1.3fr)] lg:items-center lg:gap-4"
-              >
-                <div className="font-display text-[28px] font-bold leading-none tracking-tight lg:text-2xl">
-                  {city.name}
-                </div>
-                <div className="mt-2 text-xs text-muted lg:mt-0 lg:text-sm">{city.region}</div>
-                <div className="mt-2 text-xs text-muted lg:mt-0 lg:text-sm">
+          <DataList
+            gridClassName="lg:grid-cols-[minmax(180px,1.2fr)_minmax(96px,120px)_minmax(140px,180px)_minmax(88px,110px)_minmax(0,1.3fr)]"
+            columns={[
+              { id: "city", label: "City" },
+              { id: "region", label: "Region" },
+              { id: "stadiums", label: "Stadiums" },
+              { id: "matches", label: "Matches" },
+              { id: "dateRange", label: "Date range" },
+            ]}
+            rows={cities.map((city) => ({
+              key: city.slug,
+              href: `/city/${city.slug}`,
+              mobile: (
+                <>
+                  <div className="font-display text-[28px] font-bold leading-none tracking-tight lg:text-2xl">
+                    {city.name}
+                  </div>
+                  <div className="mt-2 text-xs text-muted">{city.region}</div>
+                  <div className="mt-2 text-xs text-muted">
+                    {city.stadiums.slice(0, 2).join(", ")}
+                    {city.stadiums.length > 2 ? ` +${city.stadiums.length - 2}` : ""}
+                  </div>
+                  <div className="mt-2 text-sm font-semibold text-ink">{city.matchCount}</div>
+                  <div className="mt-2 text-xs text-muted">
+                    {formatDate(city.firstDate)} – {formatDate(city.lastDate)}
+                  </div>
+                </>
+              ),
+              cells: [
+                <div className="font-display text-2xl font-bold leading-none tracking-tight">{city.name}</div>,
+                <div className="text-sm text-muted">{city.region}</div>,
+                <div className="text-sm text-muted">
                   {city.stadiums.slice(0, 2).join(", ")}
                   {city.stadiums.length > 2 ? ` +${city.stadiums.length - 2}` : ""}
-                </div>
-                <div className="mt-2 text-sm font-semibold text-ink lg:mt-0">{city.matchCount}</div>
-                <div className="mt-2 text-xs text-muted lg:mt-0 lg:text-sm">
+                </div>,
+                <div className="text-sm font-semibold text-ink">{city.matchCount}</div>,
+                <div className="text-sm text-muted">
                   {formatDate(city.firstDate)} – {formatDate(city.lastDate)}
-                </div>
-              </Link>
-            ))}
-          </div>
+                </div>,
+              ],
+            }))}
+          />
         ) : null}
         {view === "calendar" ? <MatchCalendar matches={matches} /> : null}
         {view === "map" ? <MatchMapClient matches={matches} /> : null}
