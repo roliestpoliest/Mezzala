@@ -4,8 +4,6 @@
     "date": "2026-06-11",
     "kickoffLocal": "13:00",
     "tz": "America/Mexico_City",
-    "hostCity": "Mexico City",
-    "nearestMajorCity": "Mexico City",
     "state": "Ciudad de México",
     "country": "Mexico",
     "stadium": "Estadio Azteca",
@@ -19,15 +17,15 @@
       "gatesOpen": "11:00",
       "end": "15:00",
       "egressClear": "16:00"
-    }
+    },
+    "city": "Mexico City",
+    "stadiumCity": "Mexico City"
   },
   {
     "id": 2,
     "date": "2026-06-11",
     "kickoffLocal": "20:00",
     "tz": "America/Mexico_City",
-    "hostCity": "Zapopan",
-    "nearestMajorCity": "Guadalajara",
     "state": "Jalisco",
     "country": "Mexico",
     "stadium": "Estadio Akron",
@@ -41,15 +39,15 @@
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    }
+    },
+    "city": "Guadalajara",
+    "stadiumCity": "Zapopan"
   },
   {
     "id": 3,
     "date": "2026-06-12",
     "kickoffLocal": "15:00",
     "tz": "America/New_York",
-    "hostCity": "Toronto",
-    "nearestMajorCity": "Toronto",
     "state": "Ontario",
     "country": "Canada",
     "stadium": "BMO Field",
@@ -63,15 +61,15 @@
       "gatesOpen": "13:00",
       "end": "17:00",
       "egressClear": "18:00"
-    }
+    },
+    "city": "Toronto",
+    "stadiumCity": "Toronto"
   },
   {
     "id": 4,
     "date": "2026-06-12",
     "kickoffLocal": "18:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Inglewood",
-    "nearestMajorCity": "Los Angeles",
     "state": "California",
     "country": "USA",
     "stadium": "SoFi Stadium",
@@ -85,15 +83,15 @@
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    }
+    },
+    "city": "Los Angeles",
+    "stadiumCity": "Inglewood"
   },
   {
     "id": 5,
     "date": "2026-06-13",
     "kickoffLocal": "12:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Santa Clara",
-    "nearestMajorCity": "San Francisco",
     "state": "California",
     "country": "USA",
     "stadium": "Levi's Stadium",
@@ -107,15 +105,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "San Francisco",
+    "stadiumCity": "Santa Clara"
   },
   {
     "id": 6,
     "date": "2026-06-13",
     "kickoffLocal": "18:00",
     "tz": "America/New_York",
-    "hostCity": "East Rutherford",
-    "nearestMajorCity": "New York City/Jersey City",
     "state": "New Jersey",
     "country": "USA",
     "stadium": "MetLife Stadium",
@@ -129,15 +127,15 @@
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    }
+    },
+    "city": "New York City/Jersey City",
+    "stadiumCity": "East Rutherford"
   },
   {
     "id": 7,
     "date": "2026-06-13",
     "kickoffLocal": "21:00",
     "tz": "America/New_York",
-    "hostCity": "Foxborough",
-    "nearestMajorCity": "Boston",
     "state": "Massachusetts",
     "country": "USA",
     "stadium": "Gillette Stadium",
@@ -151,15 +149,15 @@
       "gatesOpen": "19:00",
       "end": "23:00",
       "egressClear": "00:00"
-    }
+    },
+    "city": "Boston",
+    "stadiumCity": "Foxborough"
   },
   {
     "id": 8,
     "date": "2026-06-14",
     "kickoffLocal": "09:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Vancouver",
-    "nearestMajorCity": "Vancouver",
     "state": "British Columbia",
     "country": "Canada",
     "stadium": "BC Place",
@@ -173,15 +171,15 @@
       "gatesOpen": "07:00",
       "end": "11:00",
       "egressClear": "12:00"
-    }
+    },
+    "city": "Vancouver",
+    "stadiumCity": "Vancouver"
   },
   {
     "id": 9,
     "date": "2026-06-14",
     "kickoffLocal": "12:00",
     "tz": "America/Chicago",
-    "hostCity": "Houston",
-    "nearestMajorCity": "Houston",
     "state": "Texas",
     "country": "USA",
     "stadium": "NRG Stadium",
@@ -195,15 +193,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "Houston",
+    "stadiumCity": "Houston"
   },
   {
     "id": 10,
     "date": "2026-06-14",
     "kickoffLocal": "15:00",
     "tz": "America/Chicago",
-    "hostCity": "Arlington",
-    "nearestMajorCity": "Dallas",
     "state": "Texas",
     "country": "USA",
     "stadium": "AT&T Stadium",
@@ -217,15 +215,15 @@
       "gatesOpen": "13:00",
       "end": "17:00",
       "egressClear": "18:00"
-    }
+    },
+    "city": "Dallas",
+    "stadiumCity": "Arlington"
   },
   {
     "id": 11,
     "date": "2026-06-14",
     "kickoffLocal": "19:00",
     "tz": "America/New_York",
-    "hostCity": "Philadelphia",
-    "nearestMajorCity": "Philadelphia",
     "state": "Pennsylvania",
     "country": "USA",
     "stadium": "Lincoln Financial Field",
@@ -239,15 +237,15 @@
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    }
+    },
+    "city": "Philadelphia",
+    "stadiumCity": "Philadelphia"
   },
   {
     "id": 12,
     "date": "2026-06-14",
     "kickoffLocal": "20:00",
     "tz": "America/Mexico_City",
-    "hostCity": "Monterrey",
-    "nearestMajorCity": "Monterrey",
     "state": "Nuevo León",
     "country": "Mexico",
     "stadium": "Estadio BBVA",
@@ -261,15 +259,15 @@
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    }
+    },
+    "city": "Monterrey",
+    "stadiumCity": "Monterrey"
   },
   {
     "id": 13,
     "date": "2026-06-15",
     "kickoffLocal": "12:00",
     "tz": "America/New_York",
-    "hostCity": "Atlanta",
-    "nearestMajorCity": "Atlanta",
     "state": "Georgia",
     "country": "USA",
     "stadium": "Mercedes-Benz Stadium",
@@ -283,15 +281,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "Atlanta",
+    "stadiumCity": "Atlanta"
   },
   {
     "id": 14,
     "date": "2026-06-15",
     "kickoffLocal": "12:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Seattle",
-    "nearestMajorCity": "Seattle",
     "state": "Washington",
     "country": "USA",
     "stadium": "Lumen Field",
@@ -305,15 +303,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "Seattle",
+    "stadiumCity": "Seattle"
   },
   {
     "id": 15,
     "date": "2026-06-15",
     "kickoffLocal": "18:00",
     "tz": "America/New_York",
-    "hostCity": "Miami Gardens",
-    "nearestMajorCity": "Miami",
     "state": "Florida",
     "country": "USA",
     "stadium": "Hard Rock Stadium",
@@ -327,15 +325,15 @@
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    }
+    },
+    "city": "Miami",
+    "stadiumCity": "Miami Gardens"
   },
   {
     "id": 16,
     "date": "2026-06-15",
     "kickoffLocal": "18:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Inglewood",
-    "nearestMajorCity": "Los Angeles",
     "state": "California",
     "country": "USA",
     "stadium": "SoFi Stadium",
@@ -349,15 +347,15 @@
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    }
+    },
+    "city": "Los Angeles",
+    "stadiumCity": "Inglewood"
   },
   {
     "id": 17,
     "date": "2026-06-16",
     "kickoffLocal": "15:00",
     "tz": "America/New_York",
-    "hostCity": "East Rutherford",
-    "nearestMajorCity": "New York City/Jersey City",
     "state": "New Jersey",
     "country": "USA",
     "stadium": "MetLife Stadium",
@@ -371,15 +369,15 @@
       "gatesOpen": "13:00",
       "end": "17:00",
       "egressClear": "18:00"
-    }
+    },
+    "city": "New York City/Jersey City",
+    "stadiumCity": "East Rutherford"
   },
   {
     "id": 18,
     "date": "2026-06-16",
     "kickoffLocal": "18:00",
     "tz": "America/New_York",
-    "hostCity": "Foxborough",
-    "nearestMajorCity": "Boston",
     "state": "Massachusetts",
     "country": "USA",
     "stadium": "Gillette Stadium",
@@ -393,15 +391,15 @@
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    }
+    },
+    "city": "Boston",
+    "stadiumCity": "Foxborough"
   },
   {
     "id": 19,
     "date": "2026-06-16",
     "kickoffLocal": "20:00",
     "tz": "America/Chicago",
-    "hostCity": "Kansas City",
-    "nearestMajorCity": "Kansas City",
     "state": "Missouri",
     "country": "USA",
     "stadium": "Arrowhead Stadium",
@@ -415,15 +413,15 @@
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    }
+    },
+    "city": "Kansas City",
+    "stadiumCity": "Kansas City"
   },
   {
     "id": 20,
     "date": "2026-06-16",
     "kickoffLocal": "21:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Santa Clara",
-    "nearestMajorCity": "San Francisco",
     "state": "California",
     "country": "USA",
     "stadium": "Levi's Stadium",
@@ -437,15 +435,15 @@
       "gatesOpen": "19:00",
       "end": "23:00",
       "egressClear": "00:00"
-    }
+    },
+    "city": "San Francisco",
+    "stadiumCity": "Santa Clara"
   },
   {
     "id": 21,
     "date": "2026-06-17",
     "kickoffLocal": "12:00",
     "tz": "America/Chicago",
-    "hostCity": "Houston",
-    "nearestMajorCity": "Houston",
     "state": "Texas",
     "country": "USA",
     "stadium": "NRG Stadium",
@@ -459,15 +457,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "Houston",
+    "stadiumCity": "Houston"
   },
   {
     "id": 22,
     "date": "2026-06-17",
     "kickoffLocal": "15:00",
     "tz": "America/Chicago",
-    "hostCity": "Arlington",
-    "nearestMajorCity": "Dallas",
     "state": "Texas",
     "country": "USA",
     "stadium": "AT&T Stadium",
@@ -481,15 +479,15 @@
       "gatesOpen": "13:00",
       "end": "17:00",
       "egressClear": "18:00"
-    }
+    },
+    "city": "Dallas",
+    "stadiumCity": "Arlington"
   },
   {
     "id": 23,
     "date": "2026-06-17",
     "kickoffLocal": "19:00",
     "tz": "America/New_York",
-    "hostCity": "Toronto",
-    "nearestMajorCity": "Toronto",
     "state": "Ontario",
     "country": "Canada",
     "stadium": "BMO Field",
@@ -503,15 +501,15 @@
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    }
+    },
+    "city": "Toronto",
+    "stadiumCity": "Toronto"
   },
   {
     "id": 24,
     "date": "2026-06-17",
     "kickoffLocal": "20:00",
     "tz": "America/Mexico_City",
-    "hostCity": "Mexico City",
-    "nearestMajorCity": "Mexico City",
     "state": "Ciudad de México",
     "country": "Mexico",
     "stadium": "Estadio Azteca",
@@ -525,15 +523,15 @@
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    }
+    },
+    "city": "Mexico City",
+    "stadiumCity": "Mexico City"
   },
   {
     "id": 25,
     "date": "2026-06-18",
     "kickoffLocal": "12:00",
     "tz": "America/New_York",
-    "hostCity": "Atlanta",
-    "nearestMajorCity": "Atlanta",
     "state": "Georgia",
     "country": "USA",
     "stadium": "Mercedes-Benz Stadium",
@@ -547,15 +545,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "Atlanta",
+    "stadiumCity": "Atlanta"
   },
   {
     "id": 26,
     "date": "2026-06-18",
     "kickoffLocal": "12:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Inglewood",
-    "nearestMajorCity": "Los Angeles",
     "state": "California",
     "country": "USA",
     "stadium": "SoFi Stadium",
@@ -569,15 +567,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "Los Angeles",
+    "stadiumCity": "Inglewood"
   },
   {
     "id": 27,
     "date": "2026-06-18",
     "kickoffLocal": "15:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Vancouver",
-    "nearestMajorCity": "Vancouver",
     "state": "British Columbia",
     "country": "Canada",
     "stadium": "BC Place",
@@ -591,15 +589,15 @@
       "gatesOpen": "13:00",
       "end": "17:00",
       "egressClear": "18:00"
-    }
+    },
+    "city": "Vancouver",
+    "stadiumCity": "Vancouver"
   },
   {
     "id": 28,
     "date": "2026-06-18",
     "kickoffLocal": "19:00",
     "tz": "America/Mexico_City",
-    "hostCity": "Zapopan",
-    "nearestMajorCity": "Guadalajara",
     "state": "Jalisco",
     "country": "Mexico",
     "stadium": "Estadio Akron",
@@ -613,15 +611,15 @@
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    }
+    },
+    "city": "Guadalajara",
+    "stadiumCity": "Zapopan"
   },
   {
     "id": 29,
     "date": "2026-06-19",
     "kickoffLocal": "12:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Seattle",
-    "nearestMajorCity": "Seattle",
     "state": "Washington",
     "country": "USA",
     "stadium": "Lumen Field",
@@ -635,15 +633,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "Seattle",
+    "stadiumCity": "Seattle"
   },
   {
     "id": 30,
     "date": "2026-06-19",
     "kickoffLocal": "18:00",
     "tz": "America/New_York",
-    "hostCity": "Foxborough",
-    "nearestMajorCity": "Boston",
     "state": "Massachusetts",
     "country": "USA",
     "stadium": "Gillette Stadium",
@@ -657,15 +655,15 @@
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    }
+    },
+    "city": "Boston",
+    "stadiumCity": "Foxborough"
   },
   {
     "id": 31,
     "date": "2026-06-19",
     "kickoffLocal": "20:30",
     "tz": "America/New_York",
-    "hostCity": "Philadelphia",
-    "nearestMajorCity": "Philadelphia",
     "state": "Pennsylvania",
     "country": "USA",
     "stadium": "Lincoln Financial Field",
@@ -679,15 +677,15 @@
       "gatesOpen": "18:30",
       "end": "22:30",
       "egressClear": "23:30"
-    }
+    },
+    "city": "Philadelphia",
+    "stadiumCity": "Philadelphia"
   },
   {
     "id": 32,
     "date": "2026-06-19",
     "kickoffLocal": "20:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Santa Clara",
-    "nearestMajorCity": "San Francisco",
     "state": "California",
     "country": "USA",
     "stadium": "Levi's Stadium",
@@ -701,15 +699,15 @@
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    }
+    },
+    "city": "San Francisco",
+    "stadiumCity": "Santa Clara"
   },
   {
     "id": 33,
     "date": "2026-06-20",
     "kickoffLocal": "12:00",
     "tz": "America/Chicago",
-    "hostCity": "Houston",
-    "nearestMajorCity": "Houston",
     "state": "Texas",
     "country": "USA",
     "stadium": "NRG Stadium",
@@ -723,15 +721,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "Houston",
+    "stadiumCity": "Houston"
   },
   {
     "id": 34,
     "date": "2026-06-20",
     "kickoffLocal": "16:00",
     "tz": "America/New_York",
-    "hostCity": "Toronto",
-    "nearestMajorCity": "Toronto",
     "state": "Ontario",
     "country": "Canada",
     "stadium": "BMO Field",
@@ -745,15 +743,15 @@
       "gatesOpen": "14:00",
       "end": "18:00",
       "egressClear": "19:00"
-    }
+    },
+    "city": "Toronto",
+    "stadiumCity": "Toronto"
   },
   {
     "id": 35,
     "date": "2026-06-20",
     "kickoffLocal": "19:00",
     "tz": "America/Chicago",
-    "hostCity": "Kansas City",
-    "nearestMajorCity": "Kansas City",
     "state": "Missouri",
     "country": "USA",
     "stadium": "Arrowhead Stadium",
@@ -767,15 +765,15 @@
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    }
+    },
+    "city": "Kansas City",
+    "stadiumCity": "Kansas City"
   },
   {
     "id": 36,
     "date": "2026-06-20",
     "kickoffLocal": "22:00",
     "tz": "America/Mexico_City",
-    "hostCity": "Monterrey",
-    "nearestMajorCity": "Monterrey",
     "state": "Nuevo León",
     "country": "Mexico",
     "stadium": "Estadio BBVA",
@@ -789,15 +787,15 @@
       "gatesOpen": "20:00",
       "end": "00:00",
       "egressClear": "01:00"
-    }
+    },
+    "city": "Monterrey",
+    "stadiumCity": "Monterrey"
   },
   {
     "id": 37,
     "date": "2026-06-21",
     "kickoffLocal": "12:00",
     "tz": "America/New_York",
-    "hostCity": "Atlanta",
-    "nearestMajorCity": "Atlanta",
     "state": "Georgia",
     "country": "USA",
     "stadium": "Mercedes-Benz Stadium",
@@ -811,15 +809,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "Atlanta",
+    "stadiumCity": "Atlanta"
   },
   {
     "id": 38,
     "date": "2026-06-21",
     "kickoffLocal": "12:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Inglewood",
-    "nearestMajorCity": "Los Angeles",
     "state": "California",
     "country": "USA",
     "stadium": "SoFi Stadium",
@@ -833,15 +831,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "Los Angeles",
+    "stadiumCity": "Inglewood"
   },
   {
     "id": 39,
     "date": "2026-06-21",
     "kickoffLocal": "18:00",
     "tz": "America/New_York",
-    "hostCity": "Miami Gardens",
-    "nearestMajorCity": "Miami",
     "state": "Florida",
     "country": "USA",
     "stadium": "Hard Rock Stadium",
@@ -855,15 +853,15 @@
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    }
+    },
+    "city": "Miami",
+    "stadiumCity": "Miami Gardens"
   },
   {
     "id": 40,
     "date": "2026-06-21",
     "kickoffLocal": "18:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Vancouver",
-    "nearestMajorCity": "Vancouver",
     "state": "British Columbia",
     "country": "Canada",
     "stadium": "BC Place",
@@ -877,15 +875,15 @@
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    }
+    },
+    "city": "Vancouver",
+    "stadiumCity": "Vancouver"
   },
   {
     "id": 41,
     "date": "2026-06-22",
     "kickoffLocal": "12:00",
     "tz": "America/Chicago",
-    "hostCity": "Arlington",
-    "nearestMajorCity": "Dallas",
     "state": "Texas",
     "country": "USA",
     "stadium": "AT&T Stadium",
@@ -899,15 +897,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "Dallas",
+    "stadiumCity": "Arlington"
   },
   {
     "id": 42,
     "date": "2026-06-22",
     "kickoffLocal": "17:00",
     "tz": "America/New_York",
-    "hostCity": "Philadelphia",
-    "nearestMajorCity": "Philadelphia",
     "state": "Pennsylvania",
     "country": "USA",
     "stadium": "Lincoln Financial Field",
@@ -921,15 +919,15 @@
       "gatesOpen": "15:00",
       "end": "19:00",
       "egressClear": "20:00"
-    }
+    },
+    "city": "Philadelphia",
+    "stadiumCity": "Philadelphia"
   },
   {
     "id": 43,
     "date": "2026-06-22",
     "kickoffLocal": "20:00",
     "tz": "America/New_York",
-    "hostCity": "East Rutherford",
-    "nearestMajorCity": "New York City/Jersey City",
     "state": "New Jersey",
     "country": "USA",
     "stadium": "MetLife Stadium",
@@ -943,15 +941,15 @@
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    }
+    },
+    "city": "New York City/Jersey City",
+    "stadiumCity": "East Rutherford"
   },
   {
     "id": 44,
     "date": "2026-06-22",
     "kickoffLocal": "20:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Santa Clara",
-    "nearestMajorCity": "San Francisco",
     "state": "California",
     "country": "USA",
     "stadium": "Levi's Stadium",
@@ -965,15 +963,15 @@
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    }
+    },
+    "city": "San Francisco",
+    "stadiumCity": "Santa Clara"
   },
   {
     "id": 45,
     "date": "2026-06-23",
     "kickoffLocal": "12:00",
     "tz": "America/Chicago",
-    "hostCity": "Houston",
-    "nearestMajorCity": "Houston",
     "state": "Texas",
     "country": "USA",
     "stadium": "NRG Stadium",
@@ -987,15 +985,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "Houston",
+    "stadiumCity": "Houston"
   },
   {
     "id": 46,
     "date": "2026-06-23",
     "kickoffLocal": "16:00",
     "tz": "America/New_York",
-    "hostCity": "Foxborough",
-    "nearestMajorCity": "Boston",
     "state": "Massachusetts",
     "country": "USA",
     "stadium": "Gillette Stadium",
@@ -1009,15 +1007,15 @@
       "gatesOpen": "14:00",
       "end": "18:00",
       "egressClear": "19:00"
-    }
+    },
+    "city": "Boston",
+    "stadiumCity": "Foxborough"
   },
   {
     "id": 47,
     "date": "2026-06-23",
     "kickoffLocal": "19:00",
     "tz": "America/New_York",
-    "hostCity": "Toronto",
-    "nearestMajorCity": "Toronto",
     "state": "Ontario",
     "country": "Canada",
     "stadium": "BMO Field",
@@ -1031,15 +1029,15 @@
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    }
+    },
+    "city": "Toronto",
+    "stadiumCity": "Toronto"
   },
   {
     "id": 48,
     "date": "2026-06-23",
     "kickoffLocal": "20:00",
     "tz": "America/Mexico_City",
-    "hostCity": "Zapopan",
-    "nearestMajorCity": "Guadalajara",
     "state": "Jalisco",
     "country": "Mexico",
     "stadium": "Estadio Akron",
@@ -1053,15 +1051,15 @@
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    }
+    },
+    "city": "Guadalajara",
+    "stadiumCity": "Zapopan"
   },
   {
     "id": 49,
     "date": "2026-06-24",
     "kickoffLocal": "12:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Vancouver",
-    "nearestMajorCity": "Vancouver",
     "state": "British Columbia",
     "country": "Canada",
     "stadium": "BC Place",
@@ -1075,15 +1073,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "Vancouver",
+    "stadiumCity": "Vancouver"
   },
   {
     "id": 50,
     "date": "2026-06-24",
     "kickoffLocal": "12:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Seattle",
-    "nearestMajorCity": "Seattle",
     "state": "Washington",
     "country": "USA",
     "stadium": "Lumen Field",
@@ -1097,15 +1095,15 @@
       "gatesOpen": "10:00",
       "end": "14:00",
       "egressClear": "15:00"
-    }
+    },
+    "city": "Seattle",
+    "stadiumCity": "Seattle"
   },
   {
     "id": 51,
     "date": "2026-06-24",
     "kickoffLocal": "18:00",
     "tz": "America/New_York",
-    "hostCity": "Miami Gardens",
-    "nearestMajorCity": "Miami",
     "state": "Florida",
     "country": "USA",
     "stadium": "Hard Rock Stadium",
@@ -1119,15 +1117,15 @@
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    }
+    },
+    "city": "Miami",
+    "stadiumCity": "Miami Gardens"
   },
   {
     "id": 52,
     "date": "2026-06-24",
     "kickoffLocal": "18:00",
     "tz": "America/New_York",
-    "hostCity": "Atlanta",
-    "nearestMajorCity": "Atlanta",
     "state": "Georgia",
     "country": "USA",
     "stadium": "Mercedes-Benz Stadium",
@@ -1141,15 +1139,15 @@
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    }
+    },
+    "city": "Atlanta",
+    "stadiumCity": "Atlanta"
   },
   {
     "id": 53,
     "date": "2026-06-24",
     "kickoffLocal": "19:00",
     "tz": "America/Mexico_City",
-    "hostCity": "Mexico City",
-    "nearestMajorCity": "Mexico City",
     "state": "Ciudad de México",
     "country": "Mexico",
     "stadium": "Estadio Azteca",
@@ -1163,15 +1161,15 @@
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    }
+    },
+    "city": "Mexico City",
+    "stadiumCity": "Mexico City"
   },
   {
     "id": 54,
     "date": "2026-06-24",
     "kickoffLocal": "20:00",
     "tz": "America/Mexico_City",
-    "hostCity": "Monterrey",
-    "nearestMajorCity": "Monterrey",
     "state": "Nuevo León",
     "country": "Mexico",
     "stadium": "Estadio BBVA",
@@ -1185,15 +1183,15 @@
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    }
+    },
+    "city": "Monterrey",
+    "stadiumCity": "Monterrey"
   },
   {
     "id": 55,
     "date": "2026-06-25",
     "kickoffLocal": "16:00",
     "tz": "America/New_York",
-    "hostCity": "Philadelphia",
-    "nearestMajorCity": "Philadelphia",
     "state": "Pennsylvania",
     "country": "USA",
     "stadium": "Lincoln Financial Field",
@@ -1207,15 +1205,15 @@
       "gatesOpen": "14:00",
       "end": "18:00",
       "egressClear": "19:00"
-    }
+    },
+    "city": "Philadelphia",
+    "stadiumCity": "Philadelphia"
   },
   {
     "id": 56,
     "date": "2026-06-25",
     "kickoffLocal": "16:00",
     "tz": "America/New_York",
-    "hostCity": "East Rutherford",
-    "nearestMajorCity": "New York City/Jersey City",
     "state": "New Jersey",
     "country": "USA",
     "stadium": "MetLife Stadium",
@@ -1229,15 +1227,15 @@
       "gatesOpen": "14:00",
       "end": "18:00",
       "egressClear": "19:00"
-    }
+    },
+    "city": "New York City/Jersey City",
+    "stadiumCity": "East Rutherford"
   },
   {
     "id": 57,
     "date": "2026-06-25",
     "kickoffLocal": "18:00",
     "tz": "America/Chicago",
-    "hostCity": "Arlington",
-    "nearestMajorCity": "Dallas",
     "state": "Texas",
     "country": "USA",
     "stadium": "AT&T Stadium",
@@ -1251,15 +1249,15 @@
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    }
+    },
+    "city": "Dallas",
+    "stadiumCity": "Arlington"
   },
   {
     "id": 58,
     "date": "2026-06-25",
     "kickoffLocal": "18:00",
     "tz": "America/Chicago",
-    "hostCity": "Kansas City",
-    "nearestMajorCity": "Kansas City",
     "state": "Missouri",
     "country": "USA",
     "stadium": "Arrowhead Stadium",
@@ -1273,15 +1271,15 @@
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    }
+    },
+    "city": "Kansas City",
+    "stadiumCity": "Kansas City"
   },
   {
     "id": 59,
     "date": "2026-06-25",
     "kickoffLocal": "19:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Inglewood",
-    "nearestMajorCity": "Los Angeles",
     "state": "California",
     "country": "USA",
     "stadium": "SoFi Stadium",
@@ -1295,15 +1293,15 @@
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    }
+    },
+    "city": "Los Angeles",
+    "stadiumCity": "Inglewood"
   },
   {
     "id": 60,
     "date": "2026-06-25",
     "kickoffLocal": "19:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Santa Clara",
-    "nearestMajorCity": "San Francisco",
     "state": "California",
     "country": "USA",
     "stadium": "Levi's Stadium",
@@ -1317,15 +1315,15 @@
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    }
+    },
+    "city": "San Francisco",
+    "stadiumCity": "Santa Clara"
   },
   {
     "id": 61,
     "date": "2026-06-26",
     "kickoffLocal": "15:00",
     "tz": "America/New_York",
-    "hostCity": "Foxborough",
-    "nearestMajorCity": "Boston",
     "state": "Massachusetts",
     "country": "USA",
     "stadium": "Gillette Stadium",
@@ -1339,15 +1337,15 @@
       "gatesOpen": "13:00",
       "end": "17:00",
       "egressClear": "18:00"
-    }
+    },
+    "city": "Boston",
+    "stadiumCity": "Foxborough"
   },
   {
     "id": 62,
     "date": "2026-06-26",
     "kickoffLocal": "15:00",
     "tz": "America/New_York",
-    "hostCity": "Toronto",
-    "nearestMajorCity": "Toronto",
     "state": "Ontario",
     "country": "Canada",
     "stadium": "BMO Field",
@@ -1361,15 +1359,15 @@
       "gatesOpen": "13:00",
       "end": "17:00",
       "egressClear": "18:00"
-    }
+    },
+    "city": "Toronto",
+    "stadiumCity": "Toronto"
   },
   {
     "id": 63,
     "date": "2026-06-26",
     "kickoffLocal": "19:00",
     "tz": "America/Chicago",
-    "hostCity": "Houston",
-    "nearestMajorCity": "Houston",
     "state": "Texas",
     "country": "USA",
     "stadium": "NRG Stadium",
@@ -1383,15 +1381,15 @@
       "gatesOpen": "17:00",
       "end": "21:00",
       "egressClear": "22:00"
-    }
+    },
+    "city": "Houston",
+    "stadiumCity": "Houston"
   },
   {
     "id": 64,
     "date": "2026-06-26",
     "kickoffLocal": "18:00",
     "tz": "America/Mexico_City",
-    "hostCity": "Zapopan",
-    "nearestMajorCity": "Guadalajara",
     "state": "Jalisco",
     "country": "Mexico",
     "stadium": "Estadio Akron",
@@ -1405,15 +1403,15 @@
       "gatesOpen": "16:00",
       "end": "20:00",
       "egressClear": "21:00"
-    }
+    },
+    "city": "Guadalajara",
+    "stadiumCity": "Zapopan"
   },
   {
     "id": 65,
     "date": "2026-06-26",
     "kickoffLocal": "20:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Seattle",
-    "nearestMajorCity": "Seattle",
     "state": "Washington",
     "country": "USA",
     "stadium": "Lumen Field",
@@ -1427,15 +1425,15 @@
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    }
+    },
+    "city": "Seattle",
+    "stadiumCity": "Seattle"
   },
   {
     "id": 66,
     "date": "2026-06-26",
     "kickoffLocal": "20:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Vancouver",
-    "nearestMajorCity": "Vancouver",
     "state": "British Columbia",
     "country": "Canada",
     "stadium": "BC Place",
@@ -1449,15 +1447,15 @@
       "gatesOpen": "18:00",
       "end": "22:00",
       "egressClear": "23:00"
-    }
+    },
+    "city": "Vancouver",
+    "stadiumCity": "Vancouver"
   },
   {
     "id": 67,
     "date": "2026-06-27",
     "kickoffLocal": "17:00",
     "tz": "America/New_York",
-    "hostCity": "East Rutherford",
-    "nearestMajorCity": "New York City/Jersey City",
     "state": "New Jersey",
     "country": "USA",
     "stadium": "MetLife Stadium",
@@ -1471,15 +1469,15 @@
       "gatesOpen": "15:00",
       "end": "19:00",
       "egressClear": "20:00"
-    }
+    },
+    "city": "New York City/Jersey City",
+    "stadiumCity": "East Rutherford"
   },
   {
     "id": 68,
     "date": "2026-06-27",
     "kickoffLocal": "17:00",
     "tz": "America/New_York",
-    "hostCity": "Philadelphia",
-    "nearestMajorCity": "Philadelphia",
     "state": "Pennsylvania",
     "country": "USA",
     "stadium": "Lincoln Financial Field",
@@ -1493,15 +1491,15 @@
       "gatesOpen": "15:00",
       "end": "19:00",
       "egressClear": "20:00"
-    }
+    },
+    "city": "Philadelphia",
+    "stadiumCity": "Philadelphia"
   },
   {
     "id": 69,
     "date": "2026-06-27",
     "kickoffLocal": "19:30",
     "tz": "America/New_York",
-    "hostCity": "Miami Gardens",
-    "nearestMajorCity": "Miami",
     "state": "Florida",
     "country": "USA",
     "stadium": "Hard Rock Stadium",
@@ -1515,15 +1513,15 @@
       "gatesOpen": "17:30",
       "end": "21:30",
       "egressClear": "22:30"
-    }
+    },
+    "city": "Miami",
+    "stadiumCity": "Miami Gardens"
   },
   {
     "id": 70,
     "date": "2026-06-27",
     "kickoffLocal": "19:30",
     "tz": "America/New_York",
-    "hostCity": "Atlanta",
-    "nearestMajorCity": "Atlanta",
     "state": "Georgia",
     "country": "USA",
     "stadium": "Mercedes-Benz Stadium",
@@ -1537,15 +1535,15 @@
       "gatesOpen": "17:30",
       "end": "21:30",
       "egressClear": "22:30"
-    }
+    },
+    "city": "Atlanta",
+    "stadiumCity": "Atlanta"
   },
   {
     "id": 71,
     "date": "2026-06-27",
     "kickoffLocal": "21:00",
     "tz": "America/Chicago",
-    "hostCity": "Kansas City",
-    "nearestMajorCity": "Kansas City",
     "state": "Missouri",
     "country": "USA",
     "stadium": "Arrowhead Stadium",
@@ -1559,15 +1557,15 @@
       "gatesOpen": "19:00",
       "end": "23:00",
       "egressClear": "00:00"
-    }
+    },
+    "city": "Kansas City",
+    "stadiumCity": "Kansas City"
   },
   {
     "id": 72,
     "date": "2026-06-27",
     "kickoffLocal": "21:00",
     "tz": "America/Chicago",
-    "hostCity": "Arlington",
-    "nearestMajorCity": "Dallas",
     "state": "Texas",
     "country": "USA",
     "stadium": "AT&T Stadium",
@@ -1581,15 +1579,15 @@
       "gatesOpen": "19:00",
       "end": "23:00",
       "egressClear": "00:00"
-    }
+    },
+    "city": "Dallas",
+    "stadiumCity": "Arlington"
   },
   {
     "id": 73,
     "date": "2026-06-28",
     "kickoffLocal": "12:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Inglewood",
-    "nearestMajorCity": "Los Angeles",
     "state": "California",
     "country": "USA",
     "stadium": "SoFi Stadium",
@@ -1603,15 +1601,15 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "city": "Los Angeles",
+    "stadiumCity": "Inglewood"
   },
   {
     "id": 74,
     "date": "2026-06-29",
     "kickoffLocal": "16:30",
     "tz": "America/New_York",
-    "hostCity": "Foxborough",
-    "nearestMajorCity": "Boston",
     "state": "Massachusetts",
     "country": "USA",
     "stadium": "Gillette Stadium",
@@ -1625,15 +1623,15 @@
       "gatesOpen": "14:30",
       "end": "19:00",
       "egressClear": "20:00"
-    }
+    },
+    "city": "Boston",
+    "stadiumCity": "Foxborough"
   },
   {
     "id": 75,
     "date": "2026-06-29",
     "kickoffLocal": "18:00",
     "tz": "America/Chicago",
-    "hostCity": "Guadalupe",
-    "nearestMajorCity": "Monterrey",
     "state": "Nuevo León",
     "country": "Mexico",
     "stadium": "Estadio BBVA",
@@ -1647,15 +1645,15 @@
       "gatesOpen": "16:00",
       "end": "20:30",
       "egressClear": "21:30"
-    }
+    },
+    "city": "Monterrey",
+    "stadiumCity": "Guadalupe"
   },
   {
     "id": 76,
     "date": "2026-06-29",
     "kickoffLocal": "12:00",
     "tz": "America/New_York",
-    "hostCity": "Houston",
-    "nearestMajorCity": "Houston",
     "state": "Texas",
     "country": "USA",
     "stadium": "NRG Stadium",
@@ -1669,15 +1667,15 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "city": "Houston",
+    "stadiumCity": "Houston"
   },
   {
     "id": 77,
     "date": "2026-06-30",
     "kickoffLocal": "17:00",
     "tz": "America/New_York",
-    "hostCity": "East Rutherford",
-    "nearestMajorCity": "New York City/Jersey City",
     "state": "New Jersey",
     "country": "USA",
     "stadium": "MetLife Stadium",
@@ -1691,15 +1689,15 @@
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    }
+    },
+    "city": "New York City/Jersey City",
+    "stadiumCity": "East Rutherford"
   },
   {
     "id": 78,
     "date": "2026-06-30",
     "kickoffLocal": "12:00",
     "tz": "America/New_York",
-    "hostCity": "Arlington",
-    "nearestMajorCity": "Dallas",
     "state": "Texas",
     "country": "USA",
     "stadium": "AT&T Stadium",
@@ -1713,15 +1711,15 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "city": "Dallas",
+    "stadiumCity": "Arlington"
   },
   {
     "id": 79,
     "date": "2026-06-30",
     "kickoffLocal": "18:00",
     "tz": "America/Mexico_City",
-    "hostCity": "Mexico City",
-    "nearestMajorCity": "Mexico City",
     "state": "Ciudad de México",
     "country": "Mexico",
     "stadium": "Estadio Azteca",
@@ -1735,15 +1733,15 @@
       "gatesOpen": "16:00",
       "end": "20:30",
       "egressClear": "21:30"
-    }
+    },
+    "city": "Mexico City",
+    "stadiumCity": "Mexico City"
   },
   {
     "id": 80,
     "date": "2026-07-01",
     "kickoffLocal": "12:00",
     "tz": "America/New_York",
-    "hostCity": "Atlanta",
-    "nearestMajorCity": "Atlanta",
     "state": "Georgia",
     "country": "USA",
     "stadium": "Mercedes-Benz Stadium",
@@ -1757,15 +1755,15 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "city": "Atlanta",
+    "stadiumCity": "Atlanta"
   },
   {
     "id": 81,
     "date": "2026-07-01",
     "kickoffLocal": "17:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Santa Clara",
-    "nearestMajorCity": "San Francisco",
     "state": "California",
     "country": "USA",
     "stadium": "Levi's Stadium",
@@ -1779,15 +1777,15 @@
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    }
+    },
+    "city": "San Francisco",
+    "stadiumCity": "Santa Clara"
   },
   {
     "id": 82,
     "date": "2026-07-01",
     "kickoffLocal": "13:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Seattle",
-    "nearestMajorCity": "Seattle",
     "state": "Washington",
     "country": "USA",
     "stadium": "Lumen Field",
@@ -1801,15 +1799,15 @@
       "gatesOpen": "11:00",
       "end": "15:30",
       "egressClear": "16:30"
-    }
+    },
+    "city": "Seattle",
+    "stadiumCity": "Seattle"
   },
   {
     "id": 83,
     "date": "2026-07-02",
     "kickoffLocal": "19:00",
     "tz": "America/New_York",
-    "hostCity": "Toronto",
-    "nearestMajorCity": "Toronto",
     "state": "Ontario",
     "country": "Canada",
     "stadium": "BMO Field",
@@ -1823,15 +1821,15 @@
       "gatesOpen": "17:00",
       "end": "21:30",
       "egressClear": "22:30"
-    }
+    },
+    "city": "Toronto",
+    "stadiumCity": "Toronto"
   },
   {
     "id": 84,
     "date": "2026-07-02",
     "kickoffLocal": "12:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Inglewood",
-    "nearestMajorCity": "Los Angeles",
     "state": "California",
     "country": "USA",
     "stadium": "SoFi Stadium",
@@ -1845,15 +1843,15 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "city": "Los Angeles",
+    "stadiumCity": "Inglewood"
   },
   {
     "id": 85,
     "date": "2026-07-02",
     "kickoffLocal": "20:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Vancouver",
-    "nearestMajorCity": "Vancouver",
     "state": "British Columbia",
     "country": "Canada",
     "stadium": "BC Place",
@@ -1867,15 +1865,15 @@
       "gatesOpen": "18:00",
       "end": "22:30",
       "egressClear": "23:30"
-    }
+    },
+    "city": "Vancouver",
+    "stadiumCity": "Vancouver"
   },
   {
     "id": 86,
     "date": "2026-07-03",
     "kickoffLocal": "18:00",
     "tz": "America/New_York",
-    "hostCity": "Miami Gardens",
-    "nearestMajorCity": "Miami",
     "state": "Florida",
     "country": "USA",
     "stadium": "Hard Rock Stadium",
@@ -1889,15 +1887,15 @@
       "gatesOpen": "16:00",
       "end": "20:30",
       "egressClear": "21:30"
-    }
+    },
+    "city": "Miami",
+    "stadiumCity": "Miami Gardens"
   },
   {
     "id": 87,
     "date": "2026-07-03",
     "kickoffLocal": "19:30",
     "tz": "America/Chicago",
-    "hostCity": "Kansas City",
-    "nearestMajorCity": "Kansas City",
     "state": "Missouri",
     "country": "USA",
     "stadium": "Arrowhead Stadium",
@@ -1911,15 +1909,15 @@
       "gatesOpen": "17:30",
       "end": "22:00",
       "egressClear": "23:00"
-    }
+    },
+    "city": "Kansas City",
+    "stadiumCity": "Kansas City"
   },
   {
     "id": 88,
     "date": "2026-07-03",
     "kickoffLocal": "12:00",
     "tz": "America/Chicago",
-    "hostCity": "Arlington",
-    "nearestMajorCity": "Dallas",
     "state": "Texas",
     "country": "USA",
     "stadium": "AT&T Stadium",
@@ -1933,15 +1931,15 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "city": "Dallas",
+    "stadiumCity": "Arlington"
   },
   {
     "id": 89,
     "date": "2026-07-04",
     "kickoffLocal": "17:00",
     "tz": "America/New_York",
-    "hostCity": "Philadelphia",
-    "nearestMajorCity": "Philadelphia",
     "state": "Pennsylvania",
     "country": "USA",
     "stadium": "Lincoln Financial Field",
@@ -1955,15 +1953,15 @@
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    }
+    },
+    "city": "Philadelphia",
+    "stadiumCity": "Philadelphia"
   },
   {
     "id": 90,
     "date": "2026-07-04",
     "kickoffLocal": "12:00",
     "tz": "America/New_York",
-    "hostCity": "Houston",
-    "nearestMajorCity": "Houston",
     "state": "Texas",
     "country": "USA",
     "stadium": "NRG Stadium",
@@ -1977,15 +1975,15 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "city": "Houston",
+    "stadiumCity": "Houston"
   },
   {
     "id": 91,
     "date": "2026-07-05",
     "kickoffLocal": "16:00",
     "tz": "America/New_York",
-    "hostCity": "East Rutherford",
-    "nearestMajorCity": "New York City/Jersey City",
     "state": "New Jersey",
     "country": "USA",
     "stadium": "MetLife Stadium",
@@ -1999,15 +1997,15 @@
       "gatesOpen": "14:00",
       "end": "18:30",
       "egressClear": "19:30"
-    }
+    },
+    "city": "New York City/Jersey City",
+    "stadiumCity": "East Rutherford"
   },
   {
     "id": 92,
     "date": "2026-07-05",
     "kickoffLocal": "17:00",
     "tz": "America/Mexico_City",
-    "hostCity": "Mexico City",
-    "nearestMajorCity": "Mexico City",
     "state": "Ciudad de México",
     "country": "Mexico",
     "stadium": "Estadio Azteca",
@@ -2021,15 +2019,15 @@
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    }
+    },
+    "city": "Mexico City",
+    "stadiumCity": "Mexico City"
   },
   {
     "id": 93,
     "date": "2026-07-06",
     "kickoffLocal": "13:00",
     "tz": "America/Chicago",
-    "hostCity": "Arlington",
-    "nearestMajorCity": "Dallas",
     "state": "Texas",
     "country": "USA",
     "stadium": "AT&T Stadium",
@@ -2043,15 +2041,15 @@
       "gatesOpen": "11:00",
       "end": "15:30",
       "egressClear": "16:30"
-    }
+    },
+    "city": "Dallas",
+    "stadiumCity": "Arlington"
   },
   {
     "id": 94,
     "date": "2026-07-06",
     "kickoffLocal": "17:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Seattle",
-    "nearestMajorCity": "Seattle",
     "state": "Washington",
     "country": "USA",
     "stadium": "Lumen Field",
@@ -2065,15 +2063,15 @@
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    }
+    },
+    "city": "Seattle",
+    "stadiumCity": "Seattle"
   },
   {
     "id": 95,
     "date": "2026-07-07",
     "kickoffLocal": "12:00",
     "tz": "America/New_York",
-    "hostCity": "Atlanta",
-    "nearestMajorCity": "Atlanta",
     "state": "Georgia",
     "country": "USA",
     "stadium": "Mercedes-Benz Stadium",
@@ -2087,15 +2085,15 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "city": "Atlanta",
+    "stadiumCity": "Atlanta"
   },
   {
     "id": 96,
     "date": "2026-07-07",
     "kickoffLocal": "13:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Vancouver",
-    "nearestMajorCity": "Vancouver",
     "state": "British Columbia",
     "country": "Canada",
     "stadium": "BC Place",
@@ -2109,15 +2107,15 @@
       "gatesOpen": "11:00",
       "end": "15:30",
       "egressClear": "16:30"
-    }
+    },
+    "city": "Vancouver",
+    "stadiumCity": "Vancouver"
   },
   {
     "id": 97,
     "date": "2026-07-09",
     "kickoffLocal": "16:00",
     "tz": "America/New_York",
-    "hostCity": "Foxborough",
-    "nearestMajorCity": "Boston",
     "state": "Massachusetts",
     "country": "USA",
     "stadium": "Gillette Stadium",
@@ -2131,15 +2129,15 @@
       "gatesOpen": "14:00",
       "end": "18:30",
       "egressClear": "19:30"
-    }
+    },
+    "city": "Boston",
+    "stadiumCity": "Foxborough"
   },
   {
     "id": 98,
     "date": "2026-07-10",
     "kickoffLocal": "12:00",
     "tz": "America/Los_Angeles",
-    "hostCity": "Inglewood",
-    "nearestMajorCity": "Los Angeles",
     "state": "California",
     "country": "USA",
     "stadium": "SoFi Stadium",
@@ -2153,15 +2151,15 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "city": "Los Angeles",
+    "stadiumCity": "Inglewood"
   },
   {
     "id": 99,
     "date": "2026-07-11",
     "kickoffLocal": "17:00",
     "tz": "America/New_York",
-    "hostCity": "Miami Gardens",
-    "nearestMajorCity": "Miami",
     "state": "Florida",
     "country": "USA",
     "stadium": "Hard Rock Stadium",
@@ -2175,15 +2173,15 @@
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    }
+    },
+    "city": "Miami",
+    "stadiumCity": "Miami Gardens"
   },
   {
     "id": 100,
     "date": "2026-07-11",
     "kickoffLocal": "19:00",
     "tz": "America/Chicago",
-    "hostCity": "Kansas City",
-    "nearestMajorCity": "Kansas City",
     "state": "Missouri",
     "country": "USA",
     "stadium": "Arrowhead Stadium",
@@ -2197,15 +2195,15 @@
       "gatesOpen": "17:00",
       "end": "21:30",
       "egressClear": "22:30"
-    }
+    },
+    "city": "Kansas City",
+    "stadiumCity": "Kansas City"
   },
   {
     "id": 101,
     "date": "2026-07-14",
     "kickoffLocal": "14:00",
     "tz": "America/Chicago",
-    "hostCity": "Arlington",
-    "nearestMajorCity": "Dallas",
     "state": "Texas",
     "country": "USA",
     "stadium": "AT&T Stadium",
@@ -2219,15 +2217,15 @@
       "gatesOpen": "12:00",
       "end": "16:30",
       "egressClear": "17:30"
-    }
+    },
+    "city": "Dallas",
+    "stadiumCity": "Arlington"
   },
   {
     "id": 102,
     "date": "2026-07-15",
     "kickoffLocal": "15:00",
     "tz": "America/New_York",
-    "hostCity": "Atlanta",
-    "nearestMajorCity": "Atlanta",
     "state": "Georgia",
     "country": "USA",
     "stadium": "Mercedes-Benz Stadium",
@@ -2241,15 +2239,15 @@
       "gatesOpen": "13:00",
       "end": "17:30",
       "egressClear": "18:30"
-    }
+    },
+    "city": "Atlanta",
+    "stadiumCity": "Atlanta"
   },
   {
     "id": 103,
     "date": "2026-07-18",
     "kickoffLocal": "17:00",
     "tz": "America/New_York",
-    "hostCity": "Miami Gardens",
-    "nearestMajorCity": "Miami",
     "state": "Florida",
     "country": "USA",
     "stadium": "Hard Rock Stadium",
@@ -2263,15 +2261,15 @@
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    }
+    },
+    "city": "Miami",
+    "stadiumCity": "Miami Gardens"
   },
   {
     "id": 104,
     "date": "2026-07-19",
     "kickoffLocal": "15:00",
     "tz": "America/New_York",
-    "hostCity": "East Rutherford",
-    "nearestMajorCity": "New York City/Jersey City",
     "state": "New Jersey",
     "country": "USA",
     "stadium": "MetLife Stadium",
@@ -2285,6 +2283,8 @@
       "gatesOpen": "13:00",
       "end": "17:30",
       "egressClear": "18:30"
-    }
+    },
+    "city": "New York City/Jersey City",
+    "stadiumCity": "East Rutherford"
   }
 ]
