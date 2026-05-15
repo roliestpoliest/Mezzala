@@ -19,7 +19,7 @@ export function MethodStrip() {
   return (
     <section
       id="method"
-      className="flex flex-col gap-8 bg-ink px-5 py-10 text-white md:flex-row md:flex-wrap md:items-start md:gap-24 md:px-16 md:py-16"
+      className="flex flex-col gap-8 bg-ink px-5 py-10 text-white md:flex-row md:flex-wrap md:items-start md:gap-24 md:px-8 lg:px-16 md:py-12 lg:py-16"
     >
       <div className="max-w-sm">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-white/50 md:text-xs">
