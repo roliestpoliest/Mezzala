@@ -28,9 +28,9 @@ export function CityFilter({ cities, value, onChange }: Props) {
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="flex min-w-[280px] items-center gap-3 border border-ink bg-white px-4 py-3 text-left text-base font-semibold text-ink"
+          className="flex min-w-[180px] items-center gap-3 border border-ink bg-white px-3 py-3 text-left text-sm font-semibold text-ink sm:min-w-[220px] sm:px-4 sm:text-base md:min-w-[280px]"
         >
-          <span className="flex-1">{label}</span>
+          <span className="flex-1 truncate">{label}</span>
           <ChevronDown className="size-4 shrink-0" strokeWidth={1.5} />
         </button>
       </PopoverTrigger>

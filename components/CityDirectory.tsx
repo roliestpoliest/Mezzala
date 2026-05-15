@@ -24,7 +24,7 @@ export function CityDirectory({ matches }: Props) {
 
   return (
     <div>
-      <section className="border-b border-rule px-5 py-10 md:px-16 md:py-24">
+      <section className="border-b border-rule px-5 py-10 md:px-8 lg:px-16 md:py-12 lg:py-24">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-cobalt md:text-xs">
           Host cities
         </p>
@@ -37,7 +37,7 @@ export function CityDirectory({ matches }: Props) {
         </p>
       </section>
 
-      <div className="flex flex-col gap-4 border-y border-rule px-5 py-5 md:flex-row md:flex-wrap md:items-center md:gap-6 md:px-16 md:py-6">
+      <div className="flex flex-col gap-4 border-y border-rule px-5 py-5 md:flex-row md:flex-wrap md:items-center md:gap-6 md:px-8 lg:px-16 md:py-6">
         <ViewTabs value={view} onChange={setView} />
         <span className="text-xs text-muted md:ml-auto md:text-sm">
           <span className="font-semibold text-ink">
@@ -47,7 +47,7 @@ export function CityDirectory({ matches }: Props) {
         </span>
       </div>
 
-      <section className="px-5 py-8 md:px-16 md:py-12">
+      <section className="px-5 py-8 md:px-8 lg:px-16 md:py-12">
         {view === "list" ? (
           <DataList
             gridClassName="lg:grid-cols-[minmax(180px,1.2fr)_minmax(96px,120px)_minmax(140px,180px)_minmax(88px,110px)_minmax(0,1.3fr)]"
