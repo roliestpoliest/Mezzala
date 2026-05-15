@@ -74,5 +74,5 @@ export function MatchMap({ matches }: { matches: Match[] }) {
     };
   }, [venues]);
 
-  return <div ref={containerRef} className="h-[420px] w-full border border-rule md:h-[560px]" />;
+  return <div ref={containerRef} className="relative z-0 h-[420px] w-full border border-rule md:h-[560px]" />;
 }
