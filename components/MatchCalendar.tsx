@@ -51,7 +51,8 @@ export function MatchCalendar({ matches }: { matches: Match[] }) {
   }
 
   return (
-    <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
+    <div className="w-full overflow-x-hidden">
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
       {months.map(({ y, m, label }) => {
         const cells = buildMonth(y, m, byDate);
         return (
@@ -148,6 +149,7 @@ export function MatchCalendar({ matches }: { matches: Match[] }) {
           </section>
         );
       })}
+      </div>
     </div>
   );
 }
