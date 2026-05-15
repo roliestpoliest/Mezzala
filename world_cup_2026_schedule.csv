@@ -1,4 +1,4 @@
-match_number,date,day_of_week,kickoff_local_time,host_city,nearest_major_city,host_state,host_country,stadium,team_1,team_2,stage,arrival_window_start,gates_open,est_end_time,est_egress_clear
+match_id,date,day_of_week,kickoff_local_time,city,metro,state,country,stadium,team_1,team_2,stage,arrival_window_start,gates_open,est_end_time,est_egress_clear
 1,2026-06-11,Thursday,13:00 CST,Mexico City,Mexico City,Ciudad de México,Mexico,Estadio Azteca,Mexico,South Africa,Group A,10:00 CST,11:00 CST,15:00 CST,16:00 CST
 2,2026-06-11,Thursday,20:00 CST,Zapopan,Guadalajara,Jalisco,Mexico,Estadio Akron,South Korea,Czechia,Group A,17:00 CST,18:00 CST,22:00 CST,23:00 CST
 3,2026-06-12,Friday,15:00 ET,Toronto,Toronto,Ontario,Canada,BMO Field,Canada,Bosnia & Herzegovina,Group B,12:00 ET,13:00 ET,17:00 ET,18:00 ET
