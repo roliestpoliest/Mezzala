@@ -5,8 +5,8 @@ import Link from "next/link";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { ImpactBadge } from "@/components/ImpactBadge";
 import type { Match } from "@/lib/data";
-import { matchLocationLabel } from "@/lib/city-abbreviations";
-import { formatShortDate, dayOfWeek, tzLabel } from "@/lib/time";
+import { cn } from "@/lib/utils";
+import { formatShortDate, dayOfWeek, tzLabel, isWeekend } from "@/lib/time";
 import { useTimeFormat, convertTime } from "@/lib/time-format-context";
 
 const INITIAL_VISIBLE = 8;
@@ -30,7 +30,7 @@ export function MatchList({
 
   return (
     <div className="border-t-2 border-ink">
-      <div className="hidden items-center border-b border-rule py-4 text-[11px] font-semibold uppercase tracking-widest text-muted lg:grid lg:grid-cols-[80px_minmax(72px,100px)_minmax(110px,140px)_minmax(180px,240px)_minmax(0,1.5fr)_minmax(65px,85px)_minmax(96px,120px)] lg:gap-4">
+      <div className="hidden items-center border-b border-rule py-4 text-[11px] font-semibold uppercase tracking-widest text-muted lg:grid lg:grid-cols-[80px_minmax(72px,100px)_minmax(110px,140px)_minmax(180px,240px)_minmax(0,1.5fr)_minmax(65px,85px)_minmax(96px,120px)] lg:gap-4 lg:pr-4">
         <div>Date</div>
         <div>Day</div>
         <div>Host City</div>
@@ -46,7 +46,9 @@ export function MatchList({
           <Link
             key={m.id}
             href={`/match/${m.id}`}
-            className="block border-b border-rule py-5 text-ink hover:bg-rule/40 lg:grid lg:grid-cols-[80px_minmax(72px,100px)_minmax(110px,140px)_minmax(180px,240px)_minmax(0,1.5fr)_minmax(65px,85px)_minmax(96px,120px)] lg:items-center lg:gap-4 lg:py-5"
+            className={cn(
+              "block border-b border-rule py-5 text-ink hover:bg-rule/40 lg:grid lg:grid-cols-[80px_minmax(72px,100px)_minmax(110px,140px)_minmax(180px,240px)_minmax(0,1.5fr)_minmax(65px,85px)_minmax(96px,120px)] lg:items-center lg:gap-4 lg:py-5 lg:pr-4",
+            )}
           >
             <div className="flex items-start justify-between gap-3 lg:contents">
               <div className="min-w-0">
@@ -94,7 +96,7 @@ export function MatchList({
               </div>
             </div>
             <div className="hidden min-w-0 truncate text-sm lg:block">{m.stage}</div>
-            <div className="hidden min-w-0 justify-end lg:flex">
+            <div className="hidden min-w-0 justify-end lg:flex lg:pr-2">
               <ImpactBadge score={m.impactScore} reason={m.impactReason} details={m.impactDetails} />
             </div>
           </Link>

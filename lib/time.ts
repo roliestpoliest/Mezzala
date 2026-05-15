@@ -36,3 +36,8 @@ export function dayOfWeek(iso: string): string {
     timeZone: "UTC",
   });
 }
+
+export function isWeekend(iso: string): boolean {
+  const day = new Date(iso + "T12:00:00Z").getUTCDay();
+  return day === 0 || day === 6;
+}

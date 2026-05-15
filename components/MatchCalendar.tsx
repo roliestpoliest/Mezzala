@@ -4,6 +4,7 @@ import type { Match } from "@/lib/data";
 import { cityCodeFor } from "@/lib/city-abbreviations";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { isWeekend } from "@/lib/time";
 
 const TONE = {
   1: "bg-[#E9F4EB] text-impact-low",
@@ -94,6 +95,7 @@ export function MatchCalendar({ matches }: { matches: Match[] }) {
                   tabIndex={c.iso ? 0 : -1}
                   className={cn(
                     "min-h-14 bg-white p-1.5 text-[11px] md:min-h-20 md:p-2 md:text-xs cursor-pointer hover:shadow-sm hover:brightness-95 focus:brightness-95 transition",
+                    c.iso && isWeekend(c.iso) ? "bg-[#F5F5F5]" : "",
                     c.maxScore === 0 ? "" : TONE[c.maxScore],
                   )}
                 >
