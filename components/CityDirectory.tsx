@@ -6,7 +6,7 @@ import { MatchMapClient } from "@/components/MatchMapClient";
 import { DataList } from "@/components/DataList";
 import { ViewTabs, type ViewKey } from "@/components/ViewTabs";
 import type { Match } from "@/lib/data";
-import { cityDetailRowsFromMatches } from "@/lib/cities";
+import { metroDetailRowsFromMatches } from "@/lib/metros";
 
 type Props = {
   matches: Match[];
@@ -14,7 +14,7 @@ type Props = {
 
 export function CityDirectory({ matches }: Props) {
   const [view, setView] = useState<ViewKey>("list");
-  const cities = useMemo(() => cityDetailRowsFromMatches(matches), [matches]);
+  const cities = useMemo(() => metroDetailRowsFromMatches(matches), [matches]);
   const subtitle =
     view === "list"
       ? "Alphabetical host-city directory"
@@ -66,7 +66,7 @@ export function CityDirectory({ matches }: Props) {
                   <div className="font-display text-[28px] font-bold leading-none tracking-tight lg:text-2xl">
                     {city.name}
                   </div>
-                  <div className="mt-2 text-xs text-muted">{city.region}</div>
+                  <div className="mt-2 text-xs text-muted">{city.state}</div>
                   <div className="mt-2 text-xs text-muted">
                     {city.stadiums.slice(0, 2).join(", ")}
                     {city.stadiums.length > 2 ? ` +${city.stadiums.length - 2}` : ""}
@@ -78,14 +78,14 @@ export function CityDirectory({ matches }: Props) {
                 </>
               ),
               cells: [
-                <div className="font-display text-2xl font-bold leading-none tracking-tight">{city.name}</div>,
-                <div className="text-sm text-muted">{city.region}</div>,
-                <div className="text-sm text-muted">
+                <div key="city" className="font-display text-2xl font-bold leading-none tracking-tight">{city.name}</div>,
+                <div key="region" className="text-sm text-muted">{city.state}</div>,
+                <div key="stadiums" className="text-sm text-muted">
                   {city.stadiums.slice(0, 2).join(", ")}
                   {city.stadiums.length > 2 ? ` +${city.stadiums.length - 2}` : ""}
                 </div>,
-                <div className="text-sm font-semibold text-ink">{city.matchCount}</div>,
-                <div className="text-sm text-muted">
+                <div key="matches" className="text-sm font-semibold text-ink">{city.matchCount}</div>,
+                <div key="dateRange" className="text-sm text-muted">
                   {formatDate(city.firstDate)} – {formatDate(city.lastDate)}
                 </div>,
               ],

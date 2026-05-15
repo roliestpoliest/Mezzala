@@ -3,11 +3,11 @@ import { Hero } from "@/components/Hero";
 import { CityView } from "@/components/CityView";
 import { CityViewSkeleton } from "@/components/CityViewSkeleton";
 import { getMatches } from "@/lib/data";
-import { citiesFromMatches } from "@/lib/cities";
+import { metrosFromMatches } from "@/lib/metros";
 
 export default function Home() {
   const matches = getMatches();
-  const cities = citiesFromMatches(matches);
+  const cities = metrosFromMatches(matches);
   return (
     <main className="w-full overflow-x-hidden">
       <Hero matchCount={matches.length} cityCount={cities.length} />

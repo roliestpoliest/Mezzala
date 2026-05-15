@@ -14,9 +14,9 @@ export function MatchMap({ matches }: { matches: Match[] }) {
   const mapRef = useRef<any>(null);
 
   const venues = useMemo<VenueAgg[]>(() => {
-    const map = new Map<string, VenueAgg>();
+    const map = new Map<number, VenueAgg>();
     for (const m of matches) {
-      const key = m.stadium;
+      const key = m.stadium.id;
       const existing = map.get(key);
       if (existing) {
         existing.count += 1;
@@ -46,8 +46,9 @@ export function MatchMap({ matches }: { matches: Match[] }) {
       const layer = L.layerGroup().addTo(map);
       const bounds = L.latLngBounds([]);
       for (const v of venues) {
-        const radius = 8 + Math.sqrt(v.match.capacity) / 80;
-        L.circleMarker([v.match.lat, v.match.lng], {
+        const stadium = v.match.stadium;
+        const radius = 8 + Math.sqrt(stadium.capacity) / 80;
+        L.circleMarker([stadium.coordinates.lat, stadium.coordinates.lng], {
           radius,
           color: COLORS[v.maxScore],
           fillColor: COLORS[v.maxScore],
@@ -55,10 +56,10 @@ export function MatchMap({ matches }: { matches: Match[] }) {
           weight: 1.5,
         })
           .bindPopup(
-            `<strong>${v.match.stadium}</strong><br/>${v.match.nearestMajorCity}<br/>${v.count} match${v.count > 1 ? "es" : ""}`,
+            `<strong>${stadium.name}</strong><br/>${stadium.metro.name}<br/>${v.count} match${v.count > 1 ? "es" : ""}`,
           )
           .addTo(layer);
-        bounds.extend([v.match.lat, v.match.lng]);
+        bounds.extend([stadium.coordinates.lat, stadium.coordinates.lng]);
       }
       if (venues.length > 0) map.fitBounds(bounds, { padding: [40, 40] });
 
