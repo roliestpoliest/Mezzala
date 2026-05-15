@@ -15,7 +15,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
   if (!m) notFound();
   const tz = tzLabel(m.tz);
   return (
-    <main className="px-5 py-10 md:px-16 md:py-24">
+    <main className="px-5 py-10 md:px-8 lg:px-16 md:py-12 lg:py-24">
       <Link
         href="/"
         className="text-[11px] font-semibold uppercase tracking-widest text-cobalt hover:underline md:text-xs"

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="px-5 py-10 md:px-16 md:py-24">
+    <main className="px-5 py-10 md:px-8 lg:px-16 md:py-12 lg:py-24">
       <p className="text-[11px] font-semibold uppercase tracking-widest text-cobalt md:text-xs">
         404
       </p>
