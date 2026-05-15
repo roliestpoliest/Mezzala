@@ -10,7 +10,7 @@ match_id,date,day_of_week,kickoff_local_time,city,metro,state,country,stadium,te
 9,2026-06-14,Sunday,12:00 CT,Houston,Houston,Texas,USA,NRG Stadium,Germany,Curaçao,Group E,09:00 CT,10:00 CT,14:00 CT,15:00 CT
 10,2026-06-14,Sunday,15:00 CT,Arlington,Dallas,Texas,USA,AT&T Stadium,Netherlands,Japan,Group F,12:00 CT,13:00 CT,17:00 CT,18:00 CT
 11,2026-06-14,Sunday,19:00 ET,Philadelphia,Philadelphia,Pennsylvania,USA,Lincoln Financial Field,Ivory Coast,Ecuador,Group E,16:00 ET,17:00 ET,21:00 ET,22:00 ET
-12,2026-06-14,Sunday,20:00 CST,Monterrey,Monterrey,Nuevo León,Mexico,Estadio BBVA,Sweden,Tunisia,Group F,17:00 CST,18:00 CST,22:00 CST,23:00 CST
+12,2026-06-14,Sunday,20:00 CST,Guadalupe,Monterrey,Nuevo León,Mexico,Estadio BBVA,Sweden,Tunisia,Group F,17:00 CST,18:00 CST,22:00 CST,23:00 CST
 13,2026-06-15,Monday,12:00 ET,Atlanta,Atlanta,Georgia,USA,Mercedes-Benz Stadium,Spain,Cape Verde,Group H,09:00 ET,10:00 ET,14:00 ET,15:00 ET
 14,2026-06-15,Monday,12:00 PT,Seattle,Seattle,Washington,USA,Lumen Field,Belgium,Egypt,Group G,09:00 PT,10:00 PT,14:00 PT,15:00 PT
 15,2026-06-15,Monday,18:00 ET,Miami Gardens,Miami,Florida,USA,Hard Rock Stadium,Saudi Arabia,Uruguay,Group H,15:00 ET,16:00 ET,20:00 ET,21:00 ET
@@ -34,7 +34,7 @@ match_id,date,day_of_week,kickoff_local_time,city,metro,state,country,stadium,te
 33,2026-06-20,Saturday,12:00 CT,Houston,Houston,Texas,USA,NRG Stadium,Netherlands,Sweden,Group F,09:00 CT,10:00 CT,14:00 CT,15:00 CT
 34,2026-06-20,Saturday,16:00 ET,Toronto,Toronto,Ontario,Canada,BMO Field,Germany,Ivory Coast,Group E,13:00 ET,14:00 ET,18:00 ET,19:00 ET
 35,2026-06-20,Saturday,19:00 CT,Kansas City,Kansas City,Missouri,USA,Arrowhead Stadium,Ecuador,Curaçao,Group E,16:00 CT,17:00 CT,21:00 CT,22:00 CT
-36,2026-06-20,Saturday,22:00 CST,Monterrey,Monterrey,Nuevo León,Mexico,Estadio BBVA,Tunisia,Japan,Group F,19:00 CST,20:00 CST,00:00 CST (2026-06-21),01:00 CST (2026-06-21)
+36,2026-06-20,Saturday,22:00 CST,Guadalupe,Monterrey,Nuevo León,Mexico,Estadio BBVA,Tunisia,Japan,Group F,19:00 CST,20:00 CST,00:00 CST (2026-06-21),01:00 CST (2026-06-21)
 37,2026-06-21,Sunday,12:00 ET,Atlanta,Atlanta,Georgia,USA,Mercedes-Benz Stadium,Spain,Saudi Arabia,Group H,09:00 ET,10:00 ET,14:00 ET,15:00 ET
 38,2026-06-21,Sunday,12:00 PT,Inglewood,Los Angeles,California,USA,SoFi Stadium,Belgium,Iran,Group G,09:00 PT,10:00 PT,14:00 PT,15:00 PT
 39,2026-06-21,Sunday,18:00 ET,Miami Gardens,Miami,Florida,USA,Hard Rock Stadium,Uruguay,Cape Verde,Group H,15:00 ET,16:00 ET,20:00 ET,21:00 ET
@@ -52,7 +52,7 @@ match_id,date,day_of_week,kickoff_local_time,city,metro,state,country,stadium,te
 51,2026-06-24,Wednesday,18:00 ET,Miami Gardens,Miami,Florida,USA,Hard Rock Stadium,Scotland,Brazil,Group C,15:00 ET,16:00 ET,20:00 ET,21:00 ET
 52,2026-06-24,Wednesday,18:00 ET,Atlanta,Atlanta,Georgia,USA,Mercedes-Benz Stadium,Morocco,Haiti,Group C,15:00 ET,16:00 ET,20:00 ET,21:00 ET
 53,2026-06-24,Wednesday,19:00 CST,Mexico City,Mexico City,Ciudad de México,Mexico,Estadio Azteca,Czechia,Mexico,Group A,16:00 CST,17:00 CST,21:00 CST,22:00 CST
-54,2026-06-24,Wednesday,20:00 CST,Monterrey,Monterrey,Nuevo León,Mexico,Estadio BBVA,South Africa,South Korea,Group A,17:00 CST,18:00 CST,22:00 CST,23:00 CST
+54,2026-06-24,Wednesday,20:00 CST,Guadalupe,Monterrey,Nuevo León,Mexico,Estadio BBVA,South Africa,South Korea,Group A,17:00 CST,18:00 CST,22:00 CST,23:00 CST
 55,2026-06-25,Thursday,16:00 ET,Philadelphia,Philadelphia,Pennsylvania,USA,Lincoln Financial Field,Curaçao,Ivory Coast,Group E,13:00 ET,14:00 ET,18:00 ET,19:00 ET
 56,2026-06-25,Thursday,16:00 ET,East Rutherford,New York City/Jersey City,New Jersey,USA,MetLife Stadium,Ecuador,Germany,Group E,13:00 ET,14:00 ET,18:00 ET,19:00 ET
 57,2026-06-25,Thursday,18:00 CT,Arlington,Dallas,Texas,USA,AT&T Stadium,Japan,Sweden,Group F,15:00 CT,16:00 CT,20:00 CT,21:00 CT
