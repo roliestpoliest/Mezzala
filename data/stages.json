@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "name": "Group A",
+    "slug": "group-a"
+  },
+  {
+    "id": 2,
+    "name": "Group B",
+    "slug": "group-b"
+  },
+  {
+    "id": 3,
+    "name": "Group C",
+    "slug": "group-c"
+  },
+  {
+    "id": 4,
+    "name": "Group D",
+    "slug": "group-d"
+  },
+  {
+    "id": 5,
+    "name": "Group E",
+    "slug": "group-e"
+  },
+  {
+    "id": 6,
+    "name": "Group F",
+    "slug": "group-f"
+  },
+  {
+    "id": 7,
+    "name": "Group G",
+    "slug": "group-g"
+  },
+  {
+    "id": 8,
+    "name": "Group H",
+    "slug": "group-h"
+  },
+  {
+    "id": 9,
+    "name": "Group I",
+    "slug": "group-i"
+  },
+  {
+    "id": 10,
+    "name": "Group J",
+    "slug": "group-j"
+  },
+  {
+    "id": 11,
+    "name": "Group K",
+    "slug": "group-k"
+  },
+  {
+    "id": 12,
+    "name": "Group L",
+    "slug": "group-l"
+  },
+  {
+    "id": 13,
+    "name": "Round of 32",
+    "slug": "round-of-32"
+  },
+  {
+    "id": 14,
+    "name": "Round of 16",
+    "slug": "round-of-16"
+  },
+  {
+    "id": 15,
+    "name": "Quarter-final",
+    "slug": "quarter-final"
+  },
+  {
+    "id": 16,
+    "name": "Semi-final",
+    "slug": "semi-final"
+  },
+  {
+    "id": 17,
+    "name": "Third-place",
+    "slug": "third-place"
+  },
+  {
+    "id": 18,
+    "name": "Final",
+    "slug": "final"
+  }
+]

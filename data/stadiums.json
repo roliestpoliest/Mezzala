@@ -1,0 +1,290 @@
+[
+  {
+    "id": 1,
+    "name": "Estadio Azteca",
+    "slug": "estadio-azteca",
+    "metroId": 1,
+    "city": "Mexico City",
+    "capacity": 87523,
+    "coordinates": {
+      "lat": 19.3029,
+      "lng": -99.1505
+    },
+    "accessibility": {
+      "nearestRailM": 150,
+      "railLinesWithin1km": 1,
+      "nearestHighwayM": 3000,
+      "highwayCorridors": 1
+    }
+  },
+  {
+    "id": 2,
+    "name": "Estadio Akron",
+    "slug": "estadio-akron",
+    "metroId": 2,
+    "city": "Zapopan",
+    "capacity": 49850,
+    "coordinates": {
+      "lat": 20.6817,
+      "lng": -103.4625
+    },
+    "accessibility": {
+      "nearestRailM": 9000,
+      "railLinesWithin1km": 0,
+      "nearestHighwayM": 150,
+      "highwayCorridors": 1
+    }
+  },
+  {
+    "id": 3,
+    "name": "BMO Field",
+    "slug": "bmo-field",
+    "metroId": 3,
+    "city": "Toronto",
+    "capacity": 28026,
+    "coordinates": {
+      "lat": 43.6332,
+      "lng": -79.4185
+    },
+    "accessibility": {
+      "nearestRailM": 500,
+      "railLinesWithin1km": 2,
+      "nearestHighwayM": 500,
+      "highwayCorridors": 1
+    }
+  },
+  {
+    "id": 4,
+    "name": "SoFi Stadium",
+    "slug": "sofi-stadium",
+    "metroId": 4,
+    "city": "Inglewood",
+    "capacity": 70240,
+    "coordinates": {
+      "lat": 33.9534,
+      "lng": -118.3387
+    },
+    "accessibility": {
+      "nearestRailM": 1000,
+      "railLinesWithin1km": 1,
+      "nearestHighwayM": 600,
+      "highwayCorridors": 2
+    }
+  },
+  {
+    "id": 5,
+    "name": "Levi's Stadium",
+    "slug": "levi-s-stadium",
+    "metroId": 5,
+    "city": "Santa Clara",
+    "capacity": 68500,
+    "coordinates": {
+      "lat": 37.4031,
+      "lng": -121.9697
+    },
+    "accessibility": {
+      "nearestRailM": 250,
+      "railLinesWithin1km": 1,
+      "nearestHighwayM": 400,
+      "highwayCorridors": 2
+    }
+  },
+  {
+    "id": 6,
+    "name": "MetLife Stadium",
+    "slug": "metlife-stadium",
+    "metroId": 6,
+    "city": "East Rutherford",
+    "capacity": 82500,
+    "coordinates": {
+      "lat": 40.8135,
+      "lng": -74.0745
+    },
+    "accessibility": {
+      "nearestRailM": 200,
+      "railLinesWithin1km": 1,
+      "nearestHighwayM": 500,
+      "highwayCorridors": 3
+    }
+  },
+  {
+    "id": 7,
+    "name": "Gillette Stadium",
+    "slug": "gillette-stadium",
+    "metroId": 7,
+    "city": "Foxborough",
+    "capacity": 65878,
+    "coordinates": {
+      "lat": 42.0909,
+      "lng": -71.2643
+    },
+    "accessibility": {
+      "nearestRailM": 9000,
+      "railLinesWithin1km": 0,
+      "nearestHighwayM": 3000,
+      "highwayCorridors": 1
+    }
+  },
+  {
+    "id": 8,
+    "name": "BC Place",
+    "slug": "bc-place",
+    "metroId": 8,
+    "city": "Vancouver",
+    "capacity": 54500,
+    "coordinates": {
+      "lat": 49.2768,
+      "lng": -123.1119
+    },
+    "accessibility": {
+      "nearestRailM": 200,
+      "railLinesWithin1km": 2,
+      "nearestHighwayM": 9000,
+      "highwayCorridors": 0
+    }
+  },
+  {
+    "id": 9,
+    "name": "NRG Stadium",
+    "slug": "nrg-stadium",
+    "metroId": 9,
+    "city": "Houston",
+    "capacity": 72220,
+    "coordinates": {
+      "lat": 29.6847,
+      "lng": -95.4107
+    },
+    "accessibility": {
+      "nearestRailM": 250,
+      "railLinesWithin1km": 1,
+      "nearestHighwayM": 200,
+      "highwayCorridors": 2
+    }
+  },
+  {
+    "id": 10,
+    "name": "AT&T Stadium",
+    "slug": "atandt-stadium",
+    "metroId": 10,
+    "city": "Arlington",
+    "capacity": 80000,
+    "coordinates": {
+      "lat": 32.7473,
+      "lng": -97.0945
+    },
+    "accessibility": {
+      "nearestRailM": 9000,
+      "railLinesWithin1km": 0,
+      "nearestHighwayM": 600,
+      "highwayCorridors": 2
+    }
+  },
+  {
+    "id": 11,
+    "name": "Lincoln Financial Field",
+    "slug": "lincoln-financial-field",
+    "metroId": 11,
+    "city": "Philadelphia",
+    "capacity": 67594,
+    "coordinates": {
+      "lat": 39.9008,
+      "lng": -75.1675
+    },
+    "accessibility": {
+      "nearestRailM": 350,
+      "railLinesWithin1km": 1,
+      "nearestHighwayM": 600,
+      "highwayCorridors": 2
+    }
+  },
+  {
+    "id": 12,
+    "name": "Estadio BBVA",
+    "slug": "estadio-bbva",
+    "metroId": 12,
+    "city": "Guadalupe",
+    "capacity": 53500,
+    "coordinates": {
+      "lat": 25.6692,
+      "lng": -100.2447
+    },
+    "accessibility": {
+      "nearestRailM": 9000,
+      "railLinesWithin1km": 0,
+      "nearestHighwayM": 500,
+      "highwayCorridors": 2
+    }
+  },
+  {
+    "id": 13,
+    "name": "Mercedes-Benz Stadium",
+    "slug": "mercedes-benz-stadium",
+    "metroId": 13,
+    "city": "Atlanta",
+    "capacity": 71000,
+    "coordinates": {
+      "lat": 33.7553,
+      "lng": -84.4006
+    },
+    "accessibility": {
+      "nearestRailM": 400,
+      "railLinesWithin1km": 2,
+      "nearestHighwayM": 400,
+      "highwayCorridors": 3
+    }
+  },
+  {
+    "id": 14,
+    "name": "Lumen Field",
+    "slug": "lumen-field",
+    "metroId": 14,
+    "city": "Seattle",
+    "capacity": 68740,
+    "coordinates": {
+      "lat": 47.5952,
+      "lng": -122.3316
+    },
+    "accessibility": {
+      "nearestRailM": 150,
+      "railLinesWithin1km": 3,
+      "nearestHighwayM": 400,
+      "highwayCorridors": 2
+    }
+  },
+  {
+    "id": 15,
+    "name": "Hard Rock Stadium",
+    "slug": "hard-rock-stadium",
+    "metroId": 15,
+    "city": "Miami Gardens",
+    "capacity": 64767,
+    "coordinates": {
+      "lat": 25.958,
+      "lng": -80.2389
+    },
+    "accessibility": {
+      "nearestRailM": 6000,
+      "railLinesWithin1km": 0,
+      "nearestHighwayM": 3000,
+      "highwayCorridors": 2
+    }
+  },
+  {
+    "id": 16,
+    "name": "Arrowhead Stadium",
+    "slug": "arrowhead-stadium",
+    "metroId": 16,
+    "city": "Kansas City",
+    "capacity": 76416,
+    "coordinates": {
+      "lat": 39.0489,
+      "lng": -94.4839
+    },
+    "accessibility": {
+      "nearestRailM": 9000,
+      "railLinesWithin1km": 0,
+      "nearestHighwayM": 700,
+      "highwayCorridors": 2
+    }
+  }
+]
