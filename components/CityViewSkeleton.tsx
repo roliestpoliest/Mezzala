@@ -1,7 +1,8 @@
 export function CityViewSkeleton({ rows = 8 }: { rows?: number }) {
   return (
-    <div className="animate-pulse" aria-hidden="true">
-      <div className="flex flex-col gap-4 border-y border-rule px-5 py-5 md:flex-row md:flex-wrap md:items-center md:gap-6 md:px-16 md:py-6">
+    <div className="w-full overflow-x-hidden">
+      <div className="animate-pulse" aria-hidden="true">
+      <div className="flex flex-col gap-4 border-y border-rule px-5 py-5 md:flex-row md:flex-wrap md:items-center md:gap-6 md:px-8 lg:px-16 md:py-6">
         <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
           <div className="h-3 w-16 bg-rule" />
           <div className="h-12 w-full bg-rule md:w-[280px]" />
@@ -11,13 +12,14 @@ export function CityViewSkeleton({ rows = 8 }: { rows?: number }) {
           <div className="h-3 w-28 bg-rule" />
         </div>
       </div>
-      <div className="px-5 py-8 md:px-16 md:py-12">
+      <div className="px-5 py-8 md:px-8 lg:px-16 md:py-12">
         <div className="border-t-2 border-ink">
           <div className="hidden h-10 border-b border-rule md:block" />
           {Array.from({ length: rows }).map((_, i) => (
             <SkeletonRow key={i} />
           ))}
         </div>
+      </div>
       </div>
     </div>
   );

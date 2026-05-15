@@ -9,5 +9,9 @@ const MatchMap = dynamic(() => import("./MatchMap").then((m) => m.MatchMap), {
 });
 
 export function MatchMapClient({ matches }: { matches: Match[] }) {
-  return <MatchMap matches={matches} />;
+  return (
+    <div className="w-full overflow-x-hidden">
+      <MatchMap matches={matches} />
+    </div>
+  );
 }
