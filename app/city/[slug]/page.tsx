@@ -1,8 +1,5 @@
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { CityView } from "@/components/CityView";
-import { CityViewSkeleton } from "@/components/CityViewSkeleton";
 import { getMatches } from "@/lib/data";
 import { metrosFromMatches, metroBySlug, matchesForMetro } from "@/lib/metros";
 
@@ -33,9 +30,6 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           June&nbsp;11 and July&nbsp;19, 2026.
         </p>
       </section>
-      <Suspense fallback={<CityViewSkeleton rows={Math.min(matches.length, 8)} />}>
-        <CityView matches={all} initialCity={city.name} showCityFilter={false} />
-      </Suspense>
     </main>
   );
 }
