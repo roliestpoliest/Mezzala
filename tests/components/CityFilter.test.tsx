@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CityFilter } from "@/components/CityFilter";
@@ -113,9 +114,6 @@ describe("CityFilter", () => {
       const [val, setVal] = useState<string | null>(null);
       return <CityFilter cities={CITIES} value={val} onChange={setVal} />;
     }
-    const { useState: _useState } = await import("react");
-    const ReactModule = await import("react");
-    const { useState } = ReactModule;
     render(<Wrapper />);
 
     // All → Atlanta
