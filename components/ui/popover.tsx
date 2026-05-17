@@ -7,30 +7,22 @@ import { cn } from "@/lib/utils";
 export const Popover = PopoverPrimitive.Root;
 export const PopoverTrigger = PopoverPrimitive.Trigger;
 
+function getCollisionPadding(): number {
+  if (typeof window === "undefined") return 12;
+  if (window.innerWidth >= 1024) return 24;
+  if (window.innerWidth >= 640) return 16;
+  return 12;
+}
+
 function usePopoverCollisionPadding() {
-  const [collisionPadding, setCollisionPadding] = useState(12);
+  const [collisionPadding, setCollisionPadding] = useState(getCollisionPadding);
 
   useEffect(() => {
-    function updateCollisionPadding() {
-      const width = window.innerWidth;
-
-      if (width >= 1024) {
-        setCollisionPadding(24);
-        return;
-      }
-
-      if (width >= 640) {
-        setCollisionPadding(16);
-        return;
-      }
-
-      setCollisionPadding(12);
+    function update() {
+      setCollisionPadding(getCollisionPadding());
     }
-
-    updateCollisionPadding();
-    window.addEventListener("resize", updateCollisionPadding);
-
-    return () => window.removeEventListener("resize", updateCollisionPadding);
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
   }, []);
 
   return collisionPadding;
