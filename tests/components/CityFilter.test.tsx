@@ -11,15 +11,20 @@ const CITIES: MetroSummary[] = [
   { id: 3, name: "Chicago", code: "CHI", slug: "chicago", country: "USA", state: "IL", matchCount: 4 },
 ];
 
+// Helpers: trigger is role="button", list items are role="option"
+const trigger = (name: RegExp | string) => screen.getByRole("button", { name });
+const option = (name: RegExp | string) => screen.getByRole("option", { name });
+const queryOption = (name: RegExp | string) => screen.queryByRole("option", { name });
+
 describe("CityFilter", () => {
   it("shows 'All cities' when value is null", () => {
     render(<CityFilter cities={CITIES} value={null} onChange={vi.fn()} />);
-    expect(screen.getByRole("button", { name: /all cities/i })).toBeInTheDocument();
+    expect(trigger(/all cities/i)).toBeInTheDocument();
   });
 
   it("shows selected city name when value is a slug", () => {
     render(<CityFilter cities={CITIES} value="atlanta" onChange={vi.fn()} />);
-    expect(screen.getByRole("button", { name: /atlanta/i })).toBeInTheDocument();
+    expect(trigger(/atlanta/i)).toBeInTheDocument();
   });
 
   it("dropdown is closed initially", () => {
@@ -30,16 +35,16 @@ describe("CityFilter", () => {
   it("opens dropdown on trigger click", async () => {
     const user = userEvent.setup();
     render(<CityFilter cities={CITIES} value={null} onChange={vi.fn()} />);
-    await user.click(screen.getByRole("button", { name: /all cities/i }));
+    await user.click(trigger(/all cities/i));
     expect(screen.getByPlaceholderText(/search cities/i)).toBeInTheDocument();
   });
 
   it("closes dropdown on second trigger click", async () => {
     const user = userEvent.setup();
     render(<CityFilter cities={CITIES} value={null} onChange={vi.fn()} />);
-    const trigger = screen.getByRole("button", { name: /all cities/i });
-    await user.click(trigger);
-    await user.click(trigger);
+    const btn = trigger(/all cities/i);
+    await user.click(btn);
+    await user.click(btn);
     expect(screen.queryByPlaceholderText(/search cities/i)).not.toBeInTheDocument();
   });
 
@@ -47,42 +52,42 @@ describe("CityFilter", () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(<CityFilter cities={CITIES} value={null} onChange={onChange} />);
-    await user.click(screen.getByRole("button", { name: /all cities/i }));
-    await user.click(screen.getByRole("button", { name: "Atlanta" }));
+    await user.click(trigger(/all cities/i));
+    await user.click(option("Atlanta"));
     expect(onChange).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenCalledWith("atlanta");
   });
 
-  it("calls onChange with null when 'All cities' selected", async () => {
+  it("calls onChange with null when 'All cities' option selected", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(<CityFilter cities={CITIES} value="atlanta" onChange={onChange} />);
-    await user.click(screen.getByRole("button", { name: /atlanta/i }));
-    await user.click(screen.getByRole("button", { name: /^all cities$/i }));
+    await user.click(trigger(/atlanta/i));
+    await user.click(option(/^all cities$/i));
     expect(onChange).toHaveBeenCalledWith(null);
   });
 
   it("closes dropdown after selecting a city", async () => {
     const user = userEvent.setup();
     render(<CityFilter cities={CITIES} value={null} onChange={vi.fn()} />);
-    await user.click(screen.getByRole("button", { name: /all cities/i }));
-    await user.click(screen.getByRole("button", { name: "Atlanta" }));
+    await user.click(trigger(/all cities/i));
+    await user.click(option("Atlanta"));
     expect(screen.queryByPlaceholderText(/search cities/i)).not.toBeInTheDocument();
   });
 
   it("filters city list by search query", async () => {
     const user = userEvent.setup();
     render(<CityFilter cities={CITIES} value={null} onChange={vi.fn()} />);
-    await user.click(screen.getByRole("button", { name: /all cities/i }));
+    await user.click(trigger(/all cities/i));
     await user.type(screen.getByPlaceholderText(/search cities/i), "bos");
-    expect(screen.getByRole("button", { name: "Boston" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Atlanta" })).not.toBeInTheDocument();
+    expect(option("Boston")).toBeInTheDocument();
+    expect(queryOption("Atlanta")).not.toBeInTheDocument();
   });
 
   it("shows 'No cities found' when search has no matches", async () => {
     const user = userEvent.setup();
     render(<CityFilter cities={CITIES} value={null} onChange={vi.fn()} />);
-    await user.click(screen.getByRole("button", { name: /all cities/i }));
+    await user.click(trigger(/all cities/i));
     await user.type(screen.getByPlaceholderText(/search cities/i), "zzz");
     expect(screen.getByText(/no cities found/i)).toBeInTheDocument();
   });
@@ -90,7 +95,7 @@ describe("CityFilter", () => {
   it("closes on Escape key", async () => {
     const user = userEvent.setup();
     render(<CityFilter cities={CITIES} value={null} onChange={vi.fn()} />);
-    await user.click(screen.getByRole("button", { name: /all cities/i }));
+    await user.click(trigger(/all cities/i));
     expect(screen.getByPlaceholderText(/search cities/i)).toBeInTheDocument();
     await user.keyboard("{Escape}");
     expect(screen.queryByPlaceholderText(/search cities/i)).not.toBeInTheDocument();
@@ -99,17 +104,17 @@ describe("CityFilter", () => {
   it("resets search query after closing", async () => {
     const user = userEvent.setup();
     render(<CityFilter cities={CITIES} value={null} onChange={vi.fn()} />);
-    await user.click(screen.getByRole("button", { name: /all cities/i }));
+    await user.click(trigger(/all cities/i));
     await user.type(screen.getByPlaceholderText(/search cities/i), "bos");
     await user.keyboard("{Escape}");
-    await user.click(screen.getByRole("button", { name: /all cities/i }));
-    expect(screen.getByRole("button", { name: "Atlanta" })).toBeInTheDocument();
+    await user.click(trigger(/all cities/i));
+    expect(option("Atlanta")).toBeInTheDocument();
   });
 
   it("can open the filter again immediately after closing (no freeze)", async () => {
     const user = userEvent.setup();
-    // Use a stateful wrapper so the trigger label updates after each selection,
-    // replicating the All→City→All→open sequence that caused the Radix freeze.
+    // Stateful wrapper replicates parent re-render on each selection —
+    // exactly the sequence that caused the Radix freeze.
     function Wrapper() {
       const [val, setVal] = useState<string | null>(null);
       return <CityFilter cities={CITIES} value={val} onChange={setVal} />;
@@ -117,13 +122,13 @@ describe("CityFilter", () => {
     render(<Wrapper />);
 
     // All → Atlanta
-    await user.click(screen.getByRole("button", { name: /all cities/i }));
-    await user.click(screen.getByRole("button", { name: "Atlanta" }));
+    await user.click(trigger(/all cities/i));
+    await user.click(option("Atlanta"));
     // trigger now shows "Atlanta" → open → pick All cities
-    await user.click(screen.getByRole("button", { name: /atlanta/i }));
-    await user.click(screen.getByRole("button", { name: /^all cities$/i }));
-    // trigger now shows "All cities" again → must be able to open
-    await user.click(screen.getByRole("button", { name: /all cities/i }));
+    await user.click(trigger(/atlanta/i));
+    await user.click(option(/^all cities$/i));
+    // trigger now shows "All cities" again → must be openable (this was the freeze point)
+    await user.click(trigger(/all cities/i));
     expect(screen.getByPlaceholderText(/search cities/i)).toBeInTheDocument();
   });
 });
