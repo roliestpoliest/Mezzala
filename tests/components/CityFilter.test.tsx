@@ -111,6 +111,67 @@ describe("CityFilter", () => {
     expect(option("Atlanta")).toBeInTheDocument();
   });
 
+  it("highlights first option by default when dropdown opens", async () => {
+    const user = userEvent.setup();
+    render(<CityFilter cities={CITIES} value={null} onChange={vi.fn()} />);
+    await user.click(trigger(/all cities/i));
+    expect(screen.getByRole("option", { name: /^all cities$/i })).toHaveAttribute("data-highlighted", "true");
+  });
+
+  it("resets highlight to first city when query is non-empty", async () => {
+    const user = userEvent.setup();
+    render(<CityFilter cities={CITIES} value={null} onChange={vi.fn()} />);
+    await user.click(trigger(/all cities/i));
+    await user.keyboard("{ArrowDown}{ArrowDown}");
+    await user.type(screen.getByPlaceholderText(/search cities/i), "bos");
+    expect(option("Boston")).toHaveAttribute("data-highlighted", "true");
+  });
+
+  it("ArrowDown moves highlight to next option", async () => {
+    const user = userEvent.setup();
+    render(<CityFilter cities={CITIES} value={null} onChange={vi.fn()} />);
+    await user.click(trigger(/all cities/i));
+    await user.keyboard("{ArrowDown}");
+    expect(option("Atlanta")).toHaveAttribute("data-highlighted", "true");
+  });
+
+  it("ArrowUp wraps from top to last option", async () => {
+    const user = userEvent.setup();
+    render(<CityFilter cities={CITIES} value={null} onChange={vi.fn()} />);
+    await user.click(trigger(/all cities/i));
+    await user.keyboard("{ArrowUp}");
+    expect(option("Chicago")).toHaveAttribute("data-highlighted", "true");
+  });
+
+  it("Enter selects highlighted option", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<CityFilter cities={CITIES} value={null} onChange={onChange} />);
+    await user.click(trigger(/all cities/i));
+    await user.keyboard("{ArrowDown}");
+    await user.keyboard("{Enter}");
+    expect(onChange).toHaveBeenCalledWith("atlanta");
+  });
+
+  it("Enter on highlighted 'All cities' calls onChange with null", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<CityFilter cities={CITIES} value="atlanta" onChange={onChange} />);
+    await user.click(trigger(/atlanta/i));
+    await user.keyboard("{Enter}");
+    expect(onChange).toHaveBeenCalledWith(null);
+  });
+
+  it("typing filter leaves single match highlighted and Enter selects it", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<CityFilter cities={CITIES} value={null} onChange={onChange} />);
+    await user.click(trigger(/all cities/i));
+    await user.type(screen.getByPlaceholderText(/search cities/i), "chi");
+    await user.keyboard("{Enter}");
+    expect(onChange).toHaveBeenCalledWith("chicago");
+  });
+
   it("can open the filter again immediately after closing (no freeze)", async () => {
     const user = userEvent.setup();
     // Stateful wrapper replicates parent re-render on each selection —
