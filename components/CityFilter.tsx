@@ -13,8 +13,10 @@ type CityFilterProps = {
 export function CityFilter({ cities, value, onChange }: CityFilterProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const listboxId = useId();
 
   const selected = cities.find((c) => c.slug === value);
@@ -24,6 +26,19 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
     if (!q) return cities;
     return cities.filter((c) => c.name.toLowerCase().includes(q));
   }, [cities, query]);
+
+  // Options list: index 0 = "All cities", index 1..N = filtered cities
+  // When query is non-empty, highlight first city result; otherwise highlight "All cities"
+  useEffect(() => {
+    setActiveIndex(query.trim() && filtered.length > 0 ? 1 : 0);
+  }, [query, open, filtered.length]);
+
+  // Scroll active option into view
+  useEffect(() => {
+    if (!open || !listRef.current) return;
+    const el = listRef.current.querySelector<HTMLElement>("[data-highlighted=true]");
+    el?.scrollIntoView?.({ block: "nearest" });
+  }, [activeIndex, open]);
 
   // Close on click outside the container
   useEffect(() => {
@@ -38,18 +53,33 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [open]);
 
-  // Close on Escape key
+  // Keyboard navigation
   useEffect(() => {
     if (!open) return;
+    const total = 1 + filtered.length; // "All cities" + filtered
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
         setQuery("");
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActiveIndex((i) => (i + 1) % total);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActiveIndex((i) => (i - 1 + total) % total);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (activeIndex === 0) {
+          pick(null);
+        } else {
+          const city = filtered[activeIndex - 1];
+          if (city) pick(city.slug);
+        }
       }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, activeIndex, filtered]);
 
   // Focus search input when dropdown opens
   useEffect(() => {
@@ -65,12 +95,17 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
     }
   };
 
-  // onChange called synchronously — no setTimeout, no deferred state
   const pick = (slug: string | null) => {
     onChange(slug);
     setOpen(false);
     setQuery("");
   };
+
+  const optionClass = (highlighted: boolean, selected: boolean) =>
+    [
+      "flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-sm outline-none",
+      highlighted || selected ? "bg-ink text-white" : "text-ink hover:bg-ink hover:text-white",
+    ].join(" ");
 
   return (
     <div ref={containerRef} className="relative inline-block w-full md:w-[280px]">
@@ -102,29 +137,31 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
               className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-muted"
             />
           </div>
-          <div className="max-h-72 overflow-y-auto p-2">
+          <div ref={listRef} className="max-h-72 overflow-y-auto p-2">
             <button
               type="button"
               role="option"
               aria-selected={value === null}
+              data-highlighted={activeIndex === 0}
               onClick={() => pick(null)}
-              data-active={value === null}
-              className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-sm text-ink outline-none hover:bg-ink hover:text-white data-[active=true]:bg-ink data-[active=true]:text-white"
+              onMouseEnter={() => setActiveIndex(0)}
+              className={optionClass(activeIndex === 0, value === null)}
             >
               All cities
             </button>
             {filtered.length === 0 ? (
               <p className="p-4 text-center text-sm text-muted">No cities found.</p>
             ) : (
-              filtered.map((c) => (
+              filtered.map((c, i) => (
                 <button
                   key={c.slug}
                   type="button"
                   role="option"
                   aria-selected={value === c.slug}
+                  data-highlighted={activeIndex === i + 1}
                   onClick={() => pick(c.slug)}
-                  data-active={value === c.slug}
-                  className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-sm text-ink outline-none hover:bg-ink hover:text-white data-[active=true]:bg-ink data-[active=true]:text-white"
+                  onMouseEnter={() => setActiveIndex(i + 1)}
+                  className={optionClass(activeIndex === i + 1, value === c.slug)}
                 >
                   {c.name}
                 </button>
