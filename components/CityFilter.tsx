@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import type { MetroSummary } from "@/lib/metros";
 
@@ -15,6 +15,7 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
   const [query, setQuery] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listboxId = useId();
 
   const selected = cities.find((c) => c.slug === value);
 
@@ -78,6 +79,7 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
         onClick={toggle}
         aria-expanded={open}
         aria-haspopup="listbox"
+        aria-controls={open ? listboxId : undefined}
         className="inline-flex w-full items-center justify-between gap-2 border border-ink bg-white px-4 py-3 text-left text-sm font-medium text-ink"
       >
         <span className="truncate">{selected ? selected.name : "All cities"}</span>
@@ -86,6 +88,7 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
 
       {open && (
         <div
+          id={listboxId}
           role="listbox"
           className="absolute left-0 top-full z-50 w-full border border-ink bg-white shadow-xl"
         >
@@ -102,6 +105,8 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
           <div className="max-h-72 overflow-y-auto p-2">
             <button
               type="button"
+              role="option"
+              aria-selected={value === null}
               onClick={() => pick(null)}
               data-active={value === null}
               className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-sm text-ink outline-none hover:bg-ink hover:text-white data-[active=true]:bg-ink data-[active=true]:text-white"
@@ -115,6 +120,8 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
                 <button
                   key={c.slug}
                   type="button"
+                  role="option"
+                  aria-selected={value === c.slug}
                   onClick={() => pick(c.slug)}
                   data-active={value === c.slug}
                   className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-sm text-ink outline-none hover:bg-ink hover:text-white data-[active=true]:bg-ink data-[active=true]:text-white"
