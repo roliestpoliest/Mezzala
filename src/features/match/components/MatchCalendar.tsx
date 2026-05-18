@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import type { Match } from "@/lib/data";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { isWeekend } from "@/lib/time";
+import { isWeekend } from "@/features/match/utils/time";
 
 const TONE = {
   1: "bg-[#E9F4EB] text-impact-low",

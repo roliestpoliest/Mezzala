@@ -4,8 +4,8 @@ import { useMemo, useState } from "react";
 import { DataView, VIEW_TABS } from "@/components/DataView";
 import { DataTable } from "@/components/DataView/DataTable";
 import { cityColumns } from "@/features/city/columns/cityColumns";
-import { MatchCalendar } from "@/components/MatchCalendar";
-import { MatchMapClient } from "@/components/MatchMapClient";
+import { MatchCalendar } from "@/features/match/components/MatchCalendar";
+import { MatchMapClient } from "@/features/match/components/MatchMapClient";
 import { metroDetailRowsFromMatches } from "@/features/city/utils/metros";
 import type { Match } from "@/lib/data";
 

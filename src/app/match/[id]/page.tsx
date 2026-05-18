@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { MatchDetailList, MatchImpactCard } from "@/components/MatchDetailList";
+import { MatchDetailList, MatchImpactCard } from "@/features/match/components/MatchDetailList";
 import { getMatches } from "@/lib/data";
-import { tzLabel, formatLongDate } from "@/lib/time";
+import { tzLabel, formatLongDate } from "@/features/match/utils/time";
 import { metroBySlug } from "@/features/city/utils/metros";
 
 export function generateStaticParams() {

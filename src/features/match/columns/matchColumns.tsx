@@ -3,7 +3,7 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { Match } from "@/lib/data";
 import { ImpactBadge } from "@/components/ImpactBadge";
-import { tzLabel } from "@/lib/time";
+import { tzLabel } from "@/features/match/utils/time";
 import { useTimeFormat, convertTime } from "@/lib/time-format-context";
 
 function MonthDay({ iso }: { iso: string }) {
