@@ -41,6 +41,7 @@ type DataTableProps<Row> = {
   getRowId?: (row: Row) => string;
   rowHref?: (row: Row) => string | undefined;
   collapsible?: { initial: number };
+  onExpandedChange?: (expanded: boolean) => void;
   empty?: ReactNode;
 };
 
@@ -81,11 +82,13 @@ export function DataTable<Row>({
   getRowId,
   rowHref,
   collapsible,
+  onExpandedChange,
   empty,
 }: DataTableProps<Row>) {
   const [expanded, setExpanded] = useState(false);
   useEffect(() => {
     setExpanded(false);
+    onExpandedChange?.(false);
   }, [collapsible]);
   const showToggle = !!collapsible && data.length > collapsible.initial;
   const initial = collapsible?.initial;
@@ -256,7 +259,10 @@ export function DataTable<Row>({
                 ?.dispatchEvent(
                   new CustomEvent("data-table:dismiss-tooltips", { bubbles: false }),
                 );
-              setExpanded((v) => !v);
+              setExpanded((v) => {
+                onExpandedChange?.(!v);
+                return !v;
+              });
             }}
             className="inline-flex items-center gap-2 border border-ink px-4 py-2 text-sm font-semibold text-ink hover:bg-ink hover:text-white"
           >
