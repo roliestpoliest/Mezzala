@@ -47,7 +47,7 @@ export const cityColumns: ColumnDef<MetroDetailRow>[] = [
       </div>
     ),
     meta: {
-      gridWidth: { md: "minmax(140px,1.2fr)", xl: "minmax(180px,1.4fr)" },
+      gridWidth: { md: "minmax(160px,2fr)", xl: "minmax(180px,2fr)" },
       mobileCell: (c) => <CityHeadline c={c} />,
     },
   },
@@ -58,7 +58,7 @@ export const cityColumns: ColumnDef<MetroDetailRow>[] = [
       <div className="min-w-0 truncate text-sm text-muted">{row.original.state}</div>
     ),
     meta: {
-      gridWidth: { md: "minmax(110px,150px)", xl: "minmax(130px,170px)" },
+      gridWidth: { md: "minmax(90px,1fr)", xl: "minmax(110px,1fr)" },
     },
   },
   {
@@ -70,7 +70,7 @@ export const cityColumns: ColumnDef<MetroDetailRow>[] = [
       </div>
     ),
     meta: {
-      gridWidth: { md: "minmax(140px,1fr)", xl: "minmax(160px,1.1fr)" },
+      gridWidth: { md: "minmax(140px,1.5fr)", xl: "minmax(160px,1.5fr)" },
       mobileCell: (c) => <StadiumsLine c={c} />,
     },
   },
@@ -81,7 +81,7 @@ export const cityColumns: ColumnDef<MetroDetailRow>[] = [
       <div className="text-sm font-semibold text-ink">{row.original.matchCount}</div>
     ),
     meta: {
-      gridWidth: { md: "minmax(72px,88px)", xl: "minmax(88px,110px)" },
+      gridWidth: { md: "minmax(60px,76px)", xl: "minmax(72px,88px)" },
       mobileCell: (c) => <MatchesCount c={c} />,
     },
   },
@@ -94,7 +94,7 @@ export const cityColumns: ColumnDef<MetroDetailRow>[] = [
       </div>
     ),
     meta: {
-      gridWidth: { md: "minmax(110px,150px)", xl: "minmax(130px,170px)" },
+      gridWidth: { md: "minmax(100px,1fr)", xl: "minmax(120px,1fr)" },
       mobileCell: (c) => <DateRangeLine c={c} />,
     },
   },
