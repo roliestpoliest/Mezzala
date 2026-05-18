@@ -16,7 +16,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
   const matches = matchesForMetro(all, city.name);
   return (
     <main className="w-full overflow-x-clip">
-      <section className="border-b border-rule px-5 py-10 md:px-8 md:py-12 xl:px-16 lg:py-16 xl:py-24">
+      <section className="border-b border-rule px-5 py-10 md:px-8 md:py-12 xl:px-16 xl:py-24">
         <Link
           href="/city"
           className="text-[11px] font-semibold uppercase tracking-widest text-cobalt hover:underline md:text-xs"
