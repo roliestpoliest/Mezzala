@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
-import type { Match } from "@/lib/data";
+import type { Match, Stage } from "@/lib/data";
 import { ImpactBadge } from "@/components/ImpactBadge";
+import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { tzLabel, parseDateParts } from "@/features/match/utils/time";
 import { useTimeFormat, convertTime } from "@/lib/time-format-context";
 
@@ -83,6 +85,26 @@ function MatchTitleCell({ m }: { m: Match }) {
   );
 }
 
+function StageCode({ stage }: { stage: Stage }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <span
+          onMouseEnter={() => setOpen(true)}
+          onMouseLeave={() => setOpen(false)}
+          className="cursor-default text-sm underline decoration-dotted underline-offset-2 md:text-xs"
+        >
+          {stage.code}
+        </span>
+      </PopoverTrigger>
+      <PopoverContent className="px-3 py-2 text-xs">
+        {stage.name}
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 export const matchColumns: ColumnDef<Match>[] = [
   {
     id: "date",
@@ -106,7 +128,7 @@ export const matchColumns: ColumnDef<Match>[] = [
       </div>
     ),
     meta: {
-      gridWidth: { md: "52px", xl: "64px" },
+      gridWidth: { md: "40px", xl: "48px" },
     },
   },
   {
@@ -128,8 +150,8 @@ export const matchColumns: ColumnDef<Match>[] = [
     cell: ({ row }) => <ImpactWindowCell m={row.original} />,
     meta: {
       gridWidth: {
-        md: "minmax(145px,1fr)",
-        xl: "minmax(200px,1fr)",
+        md: "minmax(155px,1.2fr)",
+        xl: "minmax(200px,1.2fr)",
       },
     },
   },
@@ -139,8 +161,8 @@ export const matchColumns: ColumnDef<Match>[] = [
     cell: ({ row }) => <MatchTitleCell m={row.original} />,
     meta: {
       gridWidth: {
-        md: "minmax(155px,1fr)",
-        xl: "minmax(280px,1fr)",
+        md: "minmax(155px,1.8fr)",
+        xl: "minmax(240px,1.8fr)",
       },
       mobileCell: (m) => <MatchSummary m={m} />,
     },
@@ -148,11 +170,9 @@ export const matchColumns: ColumnDef<Match>[] = [
   {
     id: "stage",
     header: () => "Stage",
-    cell: ({ row }) => (
-      <div className="min-w-0 truncate text-sm md:text-xs">{row.original.stage.code}</div>
-    ),
+    cell: ({ row }) => <StageCode stage={row.original.stage} />,
     meta: {
-      gridWidth: { md: "40px", xl: "60px" },
+      gridWidth: { md: "56px", xl: "72px" },
     },
   },
   {
