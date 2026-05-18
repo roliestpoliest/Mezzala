@@ -82,10 +82,3 @@ export function matchesForMetro(matches: Match[], metroName: string): Match[] {
     .sort((a, b) => a.date.localeCompare(b.date) || a.kickoffLocal.localeCompare(b.kickoffLocal));
 }
 
-export function metroLabel(metro: { code: string; name: string }): string {
-  return `${metro.code} ${metro.name}`;
-}
-
-export function matchLocationLabel(match: Match): string {
-  return `${match.stadium.metro.code} ${match.stadium.city}, ${match.stadium.metro.state}`;
-}
