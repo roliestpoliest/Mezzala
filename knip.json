@@ -1,8 +1,8 @@
 {
   "$schema": "https://unpkg.com/knip@5/schema.json",
   "entry": [
-    "app/**/{page,layout,route,loading,error,not-found,icon}.{ts,tsx,svg}",
-    "scripts/**/*.ts"
+    "src/app/**/{page,layout,route,loading,error,not-found,icon}.{ts,tsx,svg}",
+    "src/scripts/**/*.ts"
   ],
   "project": ["**/*.{ts,tsx}"],
   "ignoreDependencies": ["eslint-config-next", "eslint-config-prettier", "@next/bundle-analyzer"]
