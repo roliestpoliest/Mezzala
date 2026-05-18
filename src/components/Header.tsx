@@ -13,7 +13,7 @@ export function Header() {
       <div className="flex items-center justify-between border-b border-rule px-5 py-4 md:px-8 xl:px-16 md:py-5 xl:py-6">
       <Link href="/" className="flex flex-col items-baseline gap-0.5 md:flex-row md:gap-3">
         <span className="font-display text-xl font-bold tracking-tight md:text-2xl">
-          Midfielders
+          Mezzala
         </span>
         <span className="text-[11px] text-muted md:text-sm">
           <span className="md:hidden">WC 2026 traffic planner</span>
