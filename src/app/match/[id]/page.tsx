@@ -18,7 +18,7 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
 
   return (
     <main className="w-full overflow-x-clip">
-      <section className="border-b border-rule px-5 py-10 md:px-8 md:py-12 lg:px-16 lg:py-24">
+      <section className="border-b border-rule px-5 py-10 md:px-8 md:py-12 xl:px-16 lg:py-16 xl:py-24">
         <Link
           href={fromCity ? `/city/${fromCity.slug}` : "/"}
           className="text-[11px] font-semibold uppercase tracking-widest text-cobalt hover:underline md:text-xs"
@@ -32,7 +32,7 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
           {m.stage.name} · {m.stadium.name} · {m.stadium.city}, {m.stadium.metro.state}
         </p>
       </section>
-      <section className="grid gap-8 px-5 py-8 md:grid-cols-2 md:gap-12 md:px-8 md:py-12 lg:px-16">
+      <section className="grid gap-8 px-5 py-8 md:grid-cols-2 md:gap-12 md:px-8 md:py-12 xl:px-16">
         <div className="border-t-2 border-ink pt-6 md:pt-8">
           <MatchDetailClient match={m} />
         </div>
