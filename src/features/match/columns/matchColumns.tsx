@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { Match, Stage } from "@/lib/data";
 import { ImpactBadge } from "@/components/ImpactBadge";
@@ -99,6 +99,13 @@ function StageCode({ stage }: { stage: Stage }) {
     if (openTimer.current) clearTimeout(openTimer.current);
     closeTimer.current = setTimeout(() => setOpen(false), 150);
   };
+
+  useEffect(() => {
+    return () => {
+      if (openTimer.current) clearTimeout(openTimer.current);
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    };
+  }, []);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
