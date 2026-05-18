@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tzLabel, formatLongDate, formatShortDate, dayOfWeek, isWeekend } from "@/lib/time";
+import { tzLabel, formatLongDate, isWeekend } from "@/lib/time";
 
 describe("tzLabel", () => {
   it("returns abbreviation for known timezone", () => {
@@ -40,54 +40,6 @@ describe("formatLongDate", () => {
   });
 });
 
-describe("formatShortDate", () => {
-  it("returns object with month, day, year fields", () => {
-    const result = formatShortDate("2026-06-12");
-    expect(result).toHaveProperty("month");
-    expect(result).toHaveProperty("day");
-    expect(result).toHaveProperty("year");
-  });
-
-  it("formats day as 2-digit string", () => {
-    const result = formatShortDate("2026-06-05");
-    expect(result.day).toBe("05");
-    expect(result.day.length).toBe(2);
-  });
-
-  it("formats month as 3-letter abbreviation", () => {
-    const result = formatShortDate("2026-06-12");
-    expect(result.month).toBe("Jun");
-  });
-
-  it("includes full year", () => {
-    const result = formatShortDate("2026-06-12");
-    expect(result.year).toBe("2026");
-  });
-
-  it("handles first day of month", () => {
-    const result = formatShortDate("2026-03-01");
-    expect(result.day).toBe("01");
-    expect(result.month).toBe("Mar");
-  });
-});
-
-describe("dayOfWeek", () => {
-  it("returns correct day for given date", () => {
-    expect(dayOfWeek("2026-06-12")).toBe("Friday");
-    expect(dayOfWeek("2026-06-13")).toBe("Saturday");
-    expect(dayOfWeek("2026-06-14")).toBe("Sunday");
-  });
-
-  it("handles year boundaries", () => {
-    expect(dayOfWeek("2026-12-31")).toBe("Thursday");
-    expect(dayOfWeek("2026-01-01")).toBe("Thursday");
-  });
-
-  it("handles leap year dates", () => {
-    const result = dayOfWeek("2026-02-28");
-    expect(result).toMatch(/Friday|Saturday|Sunday|Monday|Tuesday|Wednesday|Thursday/);
-  });
-});
 
 describe("isWeekend", () => {
   it("returns true for saturday and sunday", () => {

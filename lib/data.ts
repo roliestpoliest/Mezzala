@@ -149,7 +149,3 @@ export function getMatches(): Match[] {
   if (!cache) cache = load();
   return cache;
 }
-
-export function getMetros(): Metro[] {
-  return z.array(MetroSchema).parse(metrosJson);
-}

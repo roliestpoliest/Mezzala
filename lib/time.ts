@@ -22,20 +22,6 @@ export function formatLongDate(iso: string): string {
   });
 }
 
-export function formatShortDate(iso: string): { month: string; day: string; year: string } {
-  const d = new Date(iso + "T12:00:00Z");
-  const month = d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
-  const day = d.toLocaleDateString("en-US", { day: "2-digit", timeZone: "UTC" });
-  const year = d.toLocaleDateString("en-US", { year: "numeric", timeZone: "UTC" });
-  return { month, day, year };
-}
-
-export function dayOfWeek(iso: string): string {
-  return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {
-    weekday: "long",
-    timeZone: "UTC",
-  });
-}
 
 export function isWeekend(iso: string): boolean {
   const day = new Date(iso + "T12:00:00Z").getUTCDay();
