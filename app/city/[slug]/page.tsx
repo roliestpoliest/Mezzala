@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { CityView } from "@/components/CityView";
 import { getMatches } from "@/lib/data";
 import { metrosFromMatches, metroBySlug, matchesForMetro } from "@/lib/metros";
 
@@ -14,8 +15,8 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
   if (!city) notFound();
   const matches = matchesForMetro(all, city.name);
   return (
-    <main>
-      <section className="border-b border-rule px-5 py-10 md:px-8 lg:px-16 md:py-12 lg:py-24">
+    <main className="w-full overflow-x-clip">
+      <section className="border-b border-rule px-5 py-10 md:px-8 md:py-12 lg:px-16 lg:py-24">
         <Link
           href="/city"
           className="text-[11px] font-semibold uppercase tracking-widest text-cobalt hover:underline md:text-xs"
@@ -30,6 +31,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           June&nbsp;11 and July&nbsp;19, 2026.
         </p>
       </section>
+      <CityView matches={matches} showCityFilter={false} defaultFrom={slug} />
     </main>
   );
 }
