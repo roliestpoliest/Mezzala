@@ -297,4 +297,4 @@ DataView.Count = Count;
 DataView.Panel = Panel;
 DataView.Skeleton = Skeleton;
 
-export { trackForTier, skeletonShowFromClass };
+export { trackForTier, skeletonShowFromClass, Skeleton as DataViewSkeleton };
