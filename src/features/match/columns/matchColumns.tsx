@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { Match, Stage } from "@/lib/data";
 import { ImpactBadge } from "@/components/ImpactBadge";
@@ -87,18 +87,35 @@ function MatchTitleCell({ m }: { m: Match }) {
 
 function StageCode({ stage }: { stage: Stage }) {
   const [open, setOpen] = useState(false);
+  const openTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  const requestOpen = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    openTimer.current = setTimeout(() => setOpen(true), 100);
+  };
+
+  const requestClose = () => {
+    if (openTimer.current) clearTimeout(openTimer.current);
+    closeTimer.current = setTimeout(() => setOpen(false), 150);
+  };
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <span
-          onMouseEnter={() => setOpen(true)}
-          onMouseLeave={() => setOpen(false)}
+          onMouseEnter={requestOpen}
+          onMouseLeave={requestClose}
           className="cursor-default text-sm underline decoration-dotted underline-offset-2 md:text-xs"
         >
           {stage.code}
         </span>
       </PopoverTrigger>
-      <PopoverContent className="px-3 py-2 text-xs">
+      <PopoverContent
+        className="px-3 py-2 text-xs"
+        onMouseEnter={requestOpen}
+        onMouseLeave={requestClose}
+      >
         {stage.name}
       </PopoverContent>
     </Popover>
