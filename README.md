@@ -1,4 +1,4 @@
-# Midfielders
+# Mezzala
 
 World Cup 2026 traffic planner. Public Next.js app that surfaces the days,
 times, and impact windows of all 104 matches so you can plan when to work

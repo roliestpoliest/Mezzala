@@ -18,7 +18,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Midfielders — World Cup 2026 traffic planner",
+  title: "Mezzala — World Cup 2026 traffic planner",
   description: "Plan around the 104 World Cup 2026 matches that will impact traffic in your city.",
 };
 

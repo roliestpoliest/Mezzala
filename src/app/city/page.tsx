@@ -2,7 +2,7 @@ import { CityDirectory } from "@/features/city/components/CityDirectory";
 import { getMatches } from "@/lib/data";
 
 export const metadata = {
-  title: "Cities — Midfielders",
+  title: "Cities — Mezzala",
   description: "Browse World Cup 2026 matches by host city.",
 };
 
