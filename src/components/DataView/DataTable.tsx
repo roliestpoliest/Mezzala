@@ -15,9 +15,9 @@ import { cn } from "@/lib/utils";
 export type ColumnAlign = "left" | "right" | "center";
 
 export type DataTableColumnMeta<Row = unknown> = {
-  gridWidth: { md: string; lg?: string; xl?: string };
+  gridWidth: { md: string; xl?: string };
   align?: ColumnAlign;
-  showFrom?: "md" | "lg" | "xl";
+  showFrom?: "md" | "xl";
   mobileCell?: (row: Row) => ReactNode;
   cellClassName?: string;
   headerClassName?: string;
@@ -26,9 +26,9 @@ export type DataTableColumnMeta<Row = unknown> = {
 declare module "@tanstack/react-table" {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   interface ColumnMeta<TData extends RowData, TValue> {
-    gridWidth?: { md: string; lg?: string; xl?: string };
+    gridWidth?: { md: string; xl?: string };
     align?: ColumnAlign;
-    showFrom?: "md" | "lg" | "xl";
+    showFrom?: "md" | "xl";
     mobileCell?: (row: TData) => ReactNode;
     cellClassName?: string;
     headerClassName?: string;
@@ -45,27 +45,25 @@ type DataTableProps<Row> = {
   empty?: ReactNode;
 };
 
-const TIER_ORDER: Record<"md" | "lg" | "xl", number> = { md: 0, lg: 1, xl: 2 };
+const TIER_ORDER: Record<"md" | "xl", number> = { md: 0, xl: 1 };
 
 function trackForTier(
   width: DataTableColumnMeta["gridWidth"] | undefined,
-  tier: "md" | "lg" | "xl",
+  tier: "md" | "xl",
 ): string {
   if (!width) return "minmax(0, 1fr)";
-  if (tier === "xl") return width.xl ?? width.lg ?? width.md;
-  if (tier === "lg") return width.lg ?? width.md;
+  if (tier === "xl") return width.xl ?? width.md;
   return width.md;
 }
 
-function buildGtc<Row>(columns: ColumnDef<Row>[], tier: "md" | "lg" | "xl") {
+function buildGtc<Row>(columns: ColumnDef<Row>[], tier: "md" | "xl") {
   return columns
     .filter((c) => TIER_ORDER[c.meta?.showFrom ?? "md"] <= TIER_ORDER[tier])
     .map((c) => trackForTier(c.meta?.gridWidth, tier))
     .join(" ");
 }
 
-function showFromClass(showFrom?: "md" | "lg" | "xl") {
-  if (showFrom === "lg") return "hidden lg:block";
+function showFromClass(showFrom?: "md" | "xl") {
   if (showFrom === "xl") return "hidden xl:block";
   return "";
 }
@@ -116,7 +114,6 @@ export function DataTable<Row>({
   }
 
   const gtcMd = buildGtc(columns, "md");
-  const gtcLg = buildGtc(columns, "lg");
   const gtcXl = buildGtc(columns, "xl");
 
   const headerCells = table.getHeaderGroups()[0]?.headers ?? [];
@@ -129,14 +126,13 @@ export function DataTable<Row>({
       style={
         {
           "--gtc-md": gtcMd,
-          "--gtc-lg": gtcLg,
           "--gtc-xl": gtcXl,
         } as React.CSSProperties
       }
     >
       <div
         role="row"
-        className="hidden md:grid md:items-stretch border-b border-rule py-4 text-[11px] font-semibold uppercase tracking-widest text-muted md:[grid-template-columns:var(--gtc-md)] lg:[grid-template-columns:var(--gtc-lg)] xl:[grid-template-columns:var(--gtc-xl)]"
+        className="hidden md:grid md:items-stretch border-b border-rule py-4 text-[11px] font-semibold uppercase tracking-widest text-muted md:[grid-template-columns:var(--gtc-md)] xl:[grid-template-columns:var(--gtc-xl)]"
       >
         {headerCells.map((h) => {
           const meta = h.column.columnDef.meta;
@@ -197,7 +193,7 @@ export function DataTable<Row>({
               ) : null}
             </div>
 
-            <div className="hidden md:grid md:items-stretch md:[grid-template-columns:var(--gtc-md)] lg:[grid-template-columns:var(--gtc-lg)] xl:[grid-template-columns:var(--gtc-xl)]">
+            <div className="hidden md:grid md:items-stretch md:[grid-template-columns:var(--gtc-md)] xl:[grid-template-columns:var(--gtc-xl)]">
               {cells.map((c) => {
                 const meta = c.column.columnDef.meta;
                 const align = meta?.align;

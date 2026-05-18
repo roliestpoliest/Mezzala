@@ -3,38 +3,37 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { matchColumns } from "@/features/match/columns/matchColumns";
 import { cityColumns } from "@/features/city/columns/cityColumns";
 
-const TIER_BUDGET = { md: 704, lg: 896, xl: 1152 } as const;
+const TIER_BUDGET = { md: 704, xl: 1152 } as const;
 const GAP = 0;
 
-const TIER_ORDER: Record<"md" | "lg" | "xl", number> = { md: 0, lg: 1, xl: 2 };
+const TIER_ORDER: Record<"md" | "xl", number> = { md: 0, xl: 1 };
 
 function trackForTier(
-  width: { md: string; lg?: string; xl?: string } | undefined,
-  tier: "md" | "lg" | "xl",
+  width: { md: string; xl?: string } | undefined,
+  tier: "md" | "xl",
 ): string {
   if (!width) return "minmax(0, 1fr)";
-  if (tier === "xl") return width.xl ?? width.lg ?? width.md;
-  if (tier === "lg") return width.lg ?? width.md;
+  if (tier === "xl") return width.xl ?? width.md;
   return width.md;
 }
 
 function parseMin(track: string): number {
   const t = track.trim();
-  const fixed = /^(\d+)px$/.exec(t);
-  if (fixed) return Number(fixed[1]);
-  const mm = /^minmax\(\s*([^,]+)\s*,/.exec(t);
-  if (mm) {
-    const v = mm[1].trim();
+  const fixedMatch = t.match(/^(\d+)px$/);
+  if (fixedMatch) return Number(fixedMatch[1]);
+  const mmMatch = t.match(/^minmax\(\s*([^,]+)\s*,/);
+  if (mmMatch) {
+    const v = mmMatch[1].trim();
     if (v.endsWith("fr") || v === "0") return 0;
-    const px = /^(\d+)px$/.exec(v);
-    if (px) return Number(px[1]);
+    const pxMatch = v.match(/^(\d+)px$/);
+    if (pxMatch) return Number(pxMatch[1]);
     return 0;
   }
   if (t.endsWith("fr")) return 0;
   return 0;
 }
 
-function minSum(cols: ColumnDef<unknown>[], tier: "md" | "lg" | "xl") {
+function minSum(cols: ColumnDef<unknown>[], tier: "md" | "xl") {
   const visible = cols.filter((c) => TIER_ORDER[c.meta?.showFrom ?? "md"] <= TIER_ORDER[tier]);
   const mins = visible.map((c) => parseMin(trackForTier(c.meta?.gridWidth, tier)));
   const sum = mins.reduce((a, b) => a + b, 0);
@@ -42,7 +41,7 @@ function minSum(cols: ColumnDef<unknown>[], tier: "md" | "lg" | "xl") {
 }
 
 describe("DataTable column sizing", () => {
-  for (const tier of ["md", "lg", "xl"] as const) {
+  for (const tier of ["md", "xl"] as const) {
     it("matchColumns fit at tier " + tier, () => {
       expect(minSum(matchColumns as unknown as ColumnDef<unknown>[], tier)).toBeLessThanOrEqual(
         TIER_BUDGET[tier],

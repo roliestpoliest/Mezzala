@@ -198,7 +198,6 @@ type SkeletonProps = {
 function Skeleton({ columns, rows = 8 }: SkeletonProps) {
   const visibleCols = columns;
   const gtcMd = buildSkeletonGtc(columns, "md");
-  const gtcLg = buildSkeletonGtc(columns, "lg");
   const gtcXl = buildSkeletonGtc(columns, "xl");
 
   return (
@@ -220,7 +219,6 @@ function Skeleton({ columns, rows = 8 }: SkeletonProps) {
         style={
           {
             "--gtc-md": gtcMd,
-            "--gtc-lg": gtcLg,
             "--gtc-xl": gtcXl,
           } as React.CSSProperties
         }
@@ -229,7 +227,7 @@ function Skeleton({ columns, rows = 8 }: SkeletonProps) {
         {Array.from({ length: rows }).map((_, r) => (
           <div
             key={r}
-            className="block border-b border-rule py-5 md:grid md:items-center md:[grid-template-columns:var(--gtc-md)] lg:[grid-template-columns:var(--gtc-lg)] xl:[grid-template-columns:var(--gtc-xl)]"
+            className="block border-b border-rule py-5 md:grid md:items-center md:[grid-template-columns:var(--gtc-md)] xl:[grid-template-columns:var(--gtc-xl)]"
           >
             <div className="md:hidden">
               <div className="flex items-start justify-between gap-3">
@@ -266,14 +264,13 @@ function Skeleton({ columns, rows = 8 }: SkeletonProps) {
   );
 }
 
-function skeletonShowFromClass(showFrom?: "md" | "lg" | "xl") {
-  if (showFrom === "lg") return "hidden lg:block";
+function skeletonShowFromClass(showFrom?: "md" | "xl") {
   if (showFrom === "xl") return "hidden xl:block";
   return "";
 }
 
-function buildSkeletonGtc(columns: ColumnDef<unknown>[], tier: "md" | "lg" | "xl") {
-  const tierOrder: Record<"md" | "lg" | "xl", number> = { md: 0, lg: 1, xl: 2 };
+function buildSkeletonGtc(columns: ColumnDef<unknown>[], tier: "md" | "xl") {
+  const tierOrder: Record<"md" | "xl", number> = { md: 0, xl: 1 };
   return columns
     .filter((c) => tierOrder[c.meta?.showFrom ?? "md"] <= tierOrder[tier])
     .map((c) => trackForTier(c.meta?.gridWidth, tier))
@@ -281,12 +278,11 @@ function buildSkeletonGtc(columns: ColumnDef<unknown>[], tier: "md" | "lg" | "xl
 }
 
 function trackForTier(
-  width: { md: string; lg?: string; xl?: string } | undefined,
-  tier: "md" | "lg" | "xl",
+  width: { md: string; xl?: string } | undefined,
+  tier: "md" | "xl",
 ): string {
   if (!width) return "minmax(0, 1fr)";
-  if (tier === "xl") return width.xl ?? width.lg ?? width.md;
-  if (tier === "lg") return width.lg ?? width.md;
+  if (tier === "xl") return width.xl ?? width.md;
   return width.md;
 }
 
