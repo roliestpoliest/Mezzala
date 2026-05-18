@@ -10,6 +10,7 @@ test-results
 playwright-report
 .playwright
 .playwright-mcp
+docs/superpowers/
 .claude
 .instructions.md
 .husky
