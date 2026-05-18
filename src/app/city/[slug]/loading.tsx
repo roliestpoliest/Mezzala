@@ -1,5 +1,5 @@
 import { DataViewSkeleton } from "@/components/DataView";
-import { matchColumns } from "@/components/DataView/columns/matchColumns";
+import { matchColumns } from "@/features/match/columns/matchColumns";
 import type { ColumnDef } from "@tanstack/react-table";
 
 export default function Loading() {

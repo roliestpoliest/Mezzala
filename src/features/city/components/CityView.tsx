@@ -3,9 +3,9 @@
 import { useMemo, useState } from "react";
 import { DataView, VIEW_TABS } from "@/components/DataView";
 import { CityFilter } from "@/features/city/components/CityFilter";
-import { MatchList } from "@/components/MatchList";
-import { MatchCalendar } from "@/components/MatchCalendar";
-import { MatchMapClient } from "@/components/MatchMapClient";
+import { MatchList } from "@/features/match/components/MatchList";
+import { MatchCalendar } from "@/features/match/components/MatchCalendar";
+import { MatchMapClient } from "@/features/match/components/MatchMapClient";
 import type { Match } from "@/lib/data";
 import { metrosFromMatches } from "@/features/city/utils/metros";
 

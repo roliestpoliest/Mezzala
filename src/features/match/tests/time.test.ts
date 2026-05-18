@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tzLabel, formatLongDate, isWeekend } from "@/lib/time";
+import { tzLabel, formatLongDate, formatShortDate, dayOfWeek, isWeekend } from "@/features/match/utils/time";
 
 describe("tzLabel", () => {
   it("returns abbreviation for known timezone", () => {

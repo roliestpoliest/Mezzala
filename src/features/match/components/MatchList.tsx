@@ -2,7 +2,7 @@
 
 import type { Match } from "@/lib/data";
 import { DataTable } from "@/components/DataView/DataTable";
-import { matchColumns } from "@/components/DataView/columns/matchColumns";
+import { matchColumns } from "@/features/match/columns/matchColumns";
 
 export function MatchList({
   matches,
