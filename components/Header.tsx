@@ -9,7 +9,7 @@ export function Header() {
   const { format, toggleFormat } = useTimeFormat();
 
   return (
-    <header className="w-full overflow-x-hidden">
+    <header className="w-full overflow-x-clip">
       <div className="flex items-center justify-between border-b border-rule px-5 py-4 md:px-8 lg:px-16 md:py-5 lg:py-6">
       <Link href="/" className="flex flex-col items-baseline gap-0.5 md:flex-row md:gap-3">
         <span className="font-display text-xl font-bold tracking-tight md:text-2xl">
