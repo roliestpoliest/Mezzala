@@ -31,7 +31,7 @@ export function CityView({ matches, showCityFilter = true, defaultFrom }: { matc
     <DataView view={view} onViewChange={setView}>
       <DataView.Header>
         {showCityFilter ? (
-          <DataView.Filter label="Your city">
+          <DataView.Filter label="City">
             <CityFilter cities={cities} value={citySlug} onChange={setCitySlug} />
           </DataView.Filter>
         ) : null}
@@ -40,7 +40,7 @@ export function CityView({ matches, showCityFilter = true, defaultFrom }: { matc
           {visibleCount < filtered.length ? (
             <>Showing <strong className="font-semibold text-ink">{visibleCount} of {filtered.length} matches</strong></>
           ) : (
-            <><strong className="font-semibold text-ink">{filtered.length}</strong> {filtered.length === 1 ? "match" : "matches"}</>
+            <>Showing <strong className="font-semibold text-ink">{filtered.length}</strong> {filtered.length === 1 ? "match" : "matches"}</>
           )}
         </DataView.Count>
       </DataView.Header>

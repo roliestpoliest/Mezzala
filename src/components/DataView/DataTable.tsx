@@ -248,10 +248,11 @@ export function DataTable<Row>({
       {showToggle ? (
         <div className="relative z-50 flex items-center justify-between gap-4 py-5">
           <span className="text-xs text-muted md:text-sm">
-            Showing{" "}
-            <strong className="font-semibold text-ink">
-              {visible.length} of {data.length}
-            </strong>
+            {expanded ? (
+              <>Showing <strong className="font-semibold text-ink">{data.length}</strong> {data.length === 1 ? "match" : "matches"}</>
+            ) : (
+              <>Showing <strong className="font-semibold text-ink">{visible.length} of {data.length}</strong></>
+            )}
           </span>
           <button
             type="button"
