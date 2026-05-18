@@ -16,3 +16,17 @@ body {
   color: #0a0a0a;
   -webkit-font-smoothing: antialiased;
 }
+
+[data-data-table] {
+  --gtc: var(--gtc-md);
+}
+@media (min-width: 1024px) {
+  [data-data-table] {
+    --gtc: var(--gtc-lg);
+  }
+}
+@media (min-width: 1280px) {
+  [data-data-table] {
+    --gtc: var(--gtc-xl);
+  }
+}
