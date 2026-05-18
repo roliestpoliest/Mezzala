@@ -111,11 +111,11 @@ describe("CityFilter", () => {
     expect(option("Atlanta")).toBeInTheDocument();
   });
 
-  it("highlights first option by default when dropdown opens", async () => {
+  it("highlights nothing by default when dropdown opens", async () => {
     const user = userEvent.setup();
     render(<CityFilter cities={CITIES} value={null} onChange={vi.fn()} />);
     await user.click(trigger(/all cities/i));
-    expect(screen.getByRole("option", { name: /^all cities$/i })).toHaveAttribute("data-highlighted", "true");
+    expect(screen.getByRole("option", { name: /^all cities$/i })).toHaveAttribute("data-highlighted", "false");
   });
 
   it("resets highlight to first city when query is non-empty", async () => {
@@ -127,12 +127,12 @@ describe("CityFilter", () => {
     expect(option("Boston")).toHaveAttribute("data-highlighted", "true");
   });
 
-  it("ArrowDown moves highlight to next option", async () => {
+  it("ArrowDown moves highlight to first option", async () => {
     const user = userEvent.setup();
     render(<CityFilter cities={CITIES} value={null} onChange={vi.fn()} />);
     await user.click(trigger(/all cities/i));
     await user.keyboard("{ArrowDown}");
-    expect(option("Atlanta")).toHaveAttribute("data-highlighted", "true");
+    expect(screen.getByRole("option", { name: /^all cities$/i })).toHaveAttribute("data-highlighted", "true");
   });
 
   it("ArrowUp wraps from top to last option", async () => {
@@ -148,7 +148,7 @@ describe("CityFilter", () => {
     const onChange = vi.fn();
     render(<CityFilter cities={CITIES} value={null} onChange={onChange} />);
     await user.click(trigger(/all cities/i));
-    await user.keyboard("{ArrowDown}");
+    await user.keyboard("{ArrowDown}{ArrowDown}");
     await user.keyboard("{Enter}");
     expect(onChange).toHaveBeenCalledWith("atlanta");
   });
@@ -158,6 +158,7 @@ describe("CityFilter", () => {
     const onChange = vi.fn();
     render(<CityFilter cities={CITIES} value="atlanta" onChange={onChange} />);
     await user.click(trigger(/atlanta/i));
+    await user.keyboard("{ArrowDown}");
     await user.keyboard("{Enter}");
     expect(onChange).toHaveBeenCalledWith(null);
   });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import type { MetroSummary } from "@/features/city/utils/metros";
 
 type CityFilterProps = {
@@ -13,7 +13,7 @@ type CityFilterProps = {
 export function CityFilter({ cities, value, onChange }: CityFilterProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -28,9 +28,9 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
   }, [cities, query]);
 
   // Options list: index 0 = "All cities", index 1..N = filtered cities
-  // When query is non-empty, highlight first city result; otherwise highlight "All cities"
+  // When query is non-empty, highlight first city result; otherwise no highlight
   useEffect(() => {
-    setActiveIndex(query.trim() && filtered.length > 0 ? 1 : 0);
+    setActiveIndex(query.trim() && filtered.length > 0 ? 1 : -1);
   }, [query, open, filtered.length]);
 
   // Scroll active option into view
@@ -66,7 +66,7 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
         setActiveIndex((i) => (i + 1) % total);
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        setActiveIndex((i) => (i - 1 + total) % total);
+        setActiveIndex((i) => (i <= 0 ? total - 1 : i - 1));
       } else if (e.key === "Enter") {
         e.preventDefault();
         if (activeIndex === 0) {
@@ -101,10 +101,10 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
     setQuery("");
   };
 
-  const optionClass = (highlighted: boolean, selected: boolean) =>
+  const optionClass = (highlighted: boolean) =>
     [
       "flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-sm outline-none",
-      highlighted || selected ? "bg-ink text-white" : "text-ink hover:bg-ink hover:text-white",
+      highlighted ? "bg-ink text-white" : "text-ink hover:bg-ink hover:text-white",
     ].join(" ");
 
   return (
@@ -137,7 +137,7 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
               className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-muted"
             />
           </div>
-          <div ref={listRef} className="max-h-72 overflow-y-auto p-2">
+          <div ref={listRef} className="max-h-72 overflow-y-auto p-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button
               type="button"
               role="option"
@@ -145,9 +145,10 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
               data-highlighted={activeIndex === 0}
               onClick={() => pick(null)}
               onMouseEnter={() => setActiveIndex(0)}
-              className={optionClass(activeIndex === 0, value === null)}
+              className={optionClass(activeIndex === 0)}
             >
               All cities
+              {value === null && <Check size={14} strokeWidth={2} className="shrink-0" />}
             </button>
             {filtered.length === 0 ? (
               <p className="p-4 text-center text-sm text-muted">No cities found.</p>
@@ -161,9 +162,10 @@ export function CityFilter({ cities, value, onChange }: CityFilterProps) {
                   data-highlighted={activeIndex === i + 1}
                   onClick={() => pick(c.slug)}
                   onMouseEnter={() => setActiveIndex(i + 1)}
-                  className={optionClass(activeIndex === i + 1, value === c.slug)}
+                  className={optionClass(activeIndex === i + 1)}
                 >
                   {c.name}
+                  {value === c.slug && <Check size={14} strokeWidth={2} className="shrink-0" />}
                 </button>
               ))
             )}

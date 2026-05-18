@@ -78,7 +78,7 @@ function Header({ align = "between", children }: HeaderProps) {
   return (
     <div
       data-align={align}
-      className="flex flex-col gap-3 border-y border-rule px-5 py-5 sm:gap-4 md:flex-row md:items-center md:gap-5 md:px-8 md:py-6 lg:px-16"
+      className="flex flex-col gap-3 border-y border-rule px-5 py-5 sm:gap-4 md:px-8 md:py-6 lg:flex-row lg:items-center lg:gap-4 lg:px-16"
     >
       {children}
     </div>
@@ -127,7 +127,7 @@ function Tabs<K extends string>({ items }: TabsProps<K>) {
   return (
     <div
       role="tablist"
-      className="flex w-full items-stretch border border-rule sm:w-auto md:ml-auto md:inline-flex"
+      className="flex w-full items-stretch border border-rule lg:ml-auto lg:w-auto lg:inline-flex"
       data-data-view-tabs
     >
       {items.map((item, i) => {
@@ -149,7 +149,7 @@ function Tabs<K extends string>({ items }: TabsProps<K>) {
             onClick={() => ctx.setView(item.key)}
             onKeyDown={(e) => onKeyDown(e, item.key)}
             className={cn(
-              "flex flex-1 items-center justify-center gap-1 px-2 py-2 text-xs font-medium sm:flex-none sm:gap-2 sm:px-3 sm:py-2.5 sm:text-sm md:px-5 md:py-3",
+              "flex flex-1 items-center justify-center gap-1 px-2 py-2 text-xs font-medium sm:gap-2 sm:px-3 sm:py-2.5 sm:text-sm lg:flex-none lg:px-5 lg:py-3",
               i > 0 && "border-l border-rule",
               active ? "bg-ink font-semibold text-white" : "bg-white text-ink",
             )}
