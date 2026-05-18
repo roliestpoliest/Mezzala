@@ -4,6 +4,9 @@ const config: Config = {
   content: ["./src/app/**/*.{ts,tsx}", "./src/components/**/*.{ts,tsx}", "./src/features/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      maxWidth: {
+        cap: "1440px",
+      },
       colors: {
         ink: "#0A0A0A",
         muted: "#5C5C5C",

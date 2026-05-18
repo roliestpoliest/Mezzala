@@ -27,8 +27,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${inter.variable} ${fraunces.variable} overflow-x-clip`}>
       <body className="font-sans overflow-x-clip">
         <Providers>
-          <Header />
-          {children}
+          <div className="mx-auto w-full max-w-cap">
+            <Header />
+            {children}
+          </div>
         </Providers>
       </body>
     </html>
