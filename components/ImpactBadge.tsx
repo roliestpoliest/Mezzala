@@ -1,13 +1,18 @@
-'use client';
+"use client";
 
-import { useState, useRef, useEffect } from 'react';
+import { useEffect, useId, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import type { ImpactBucket } from "@/lib/score";
 
 const TONES = { 1: "low", 2: "med", 3: "high" } as const;
 const LABELS = { 1: "Low", 2: "Medium", 3: "High" } as const;
 
-type TooltipPlacement = 'top' | 'bottom';
+type Placement = "top" | "bottom";
+
+const OPEN_DELAY = 100;
+const CLOSE_DELAY = 150;
+const TOUCH_HIDE = 3000;
+const BOUNDARY_PAD = 12;
 
 export function ImpactBadge({
   score,
@@ -18,148 +23,185 @@ export function ImpactBadge({
   reason?: string;
   details?: string;
 }) {
-  const tooltip = [reason, details].filter(Boolean).join("\n\n");
-  const badgeRef = useRef<HTMLSpanElement>(null);
+  const tooltipText = [reason, details].filter(Boolean).join("\n\n");
+  const tooltipId = useId();
+  const wrapperRef = useRef<HTMLSpanElement>(null);
   const tooltipRef = useRef<HTMLSpanElement>(null);
-  const boundaryRef = useRef<HTMLElement | null>(null);
-  const [placement, setPlacement] = useState<TooltipPlacement>('bottom');
-  const [horizontalShift, setHorizontalShift] = useState(0);
-  const [maxTooltipWidth, setMaxTooltipWidth] = useState(280);
-  const [maxTooltipHeight, setMaxTooltipHeight] = useState<number | undefined>(undefined);
-  const [isTooltipVisible, setIsTooltipVisible] = useState(false);
-  const hideTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
-  const handleBadgeClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIsTooltipVisible(true);
-    
-    // Clear existing timeout
-    if (hideTimeoutRef.current) {
-      clearTimeout(hideTimeoutRef.current);
-    }
-    
-    // Auto-hide after 3 seconds on mobile/touch
-    hideTimeoutRef.current = setTimeout(() => {
-      setIsTooltipVisible(false);
-    }, 3000);
+  const [open, setOpen] = useState(false);
+  const [placement, setPlacement] = useState<Placement>("bottom");
+  const [shift, setShift] = useState(0);
+  const [maxWidth, setMaxWidth] = useState(280);
+  const [maxHeight, setMaxHeight] = useState<number | undefined>(undefined);
+
+  const openTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const touchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  const clearTimers = () => {
+    if (openTimer.current) clearTimeout(openTimer.current);
+    if (closeTimer.current) clearTimeout(closeTimer.current);
   };
 
-  const handleDocumentClick = () => {
-    setIsTooltipVisible(false);
+  const requestOpen = () => {
+    if (!tooltipText) return;
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    openTimer.current = setTimeout(() => setOpen(true), OPEN_DELAY);
+  };
+
+  const requestClose = () => {
+    if (openTimer.current) clearTimeout(openTimer.current);
+    closeTimer.current = setTimeout(() => setOpen(false), CLOSE_DELAY);
+  };
+
+  const onPointerEnter = (e: React.PointerEvent) => {
+    if (e.pointerType === "touch") {
+      if (touchTimer.current) clearTimeout(touchTimer.current);
+      setOpen((v) => !v);
+      touchTimer.current = setTimeout(() => setOpen(false), TOUCH_HIDE);
+      return;
+    }
+    requestOpen();
   };
 
   useEffect(() => {
-    if (isTooltipVisible) {
-      document.addEventListener('click', handleDocumentClick);
-      return () => {
-        document.removeEventListener('click', handleDocumentClick);
-      };
-    }
-  }, [isTooltipVisible]);
+    if (!open) return;
+    const onDocClick = (ev: MouseEvent) => {
+      if (!wrapperRef.current?.contains(ev.target as Node)) setOpen(false);
+    };
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("click", onDocClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onDocClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const root = wrapperRef.current?.closest("[data-data-table]");
+    if (!root) return;
+    const onDismiss = () => setOpen(false);
+    root.addEventListener("data-table:dismiss-tooltips", onDismiss);
+    return () => root.removeEventListener("data-table:dismiss-tooltips", onDismiss);
+  }, []);
 
   useEffect(() => {
     return () => {
-      if (hideTimeoutRef.current) {
-        clearTimeout(hideTimeoutRef.current);
-      }
+      clearTimers();
+      if (touchTimer.current) clearTimeout(touchTimer.current);
     };
   }, []);
 
   useEffect(() => {
-    if (!badgeRef.current || !tooltipRef.current) return;
-    boundaryRef.current = badgeRef.current.closest('[data-tooltip-boundary]') as HTMLElement | null;
+    if (!open) return;
+    if (!wrapperRef.current || !tooltipRef.current) return;
+    const boundary = (wrapperRef.current.closest(
+      "[data-tooltip-boundary]",
+    ) as HTMLElement | null) ?? null;
 
-    const calculatePlacement = () => {
-      // Guard against null refs in test environments
-      if (!badgeRef.current || !tooltipRef.current) return;
-      
-      const badgeRect = badgeRef.current.getBoundingClientRect();
-      const tooltipRect = tooltipRef.current.getBoundingClientRect();
-      const boundaryRect = boundaryRef.current?.getBoundingClientRect();
+    const compute = () => {
+      if (!wrapperRef.current || !tooltipRef.current) return;
+      const badgeRect = wrapperRef.current.getBoundingClientRect();
+      const tipRect = tooltipRef.current.getBoundingClientRect();
+      const boundRect = boundary?.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
 
-      const padding = 8;
-      const boundaryPadding = 12;
-      const space = {
-        top: boundaryRect ? badgeRect.top - boundaryRect.top - boundaryPadding : badgeRect.top - 16,
-        bottom: boundaryRect
-          ? boundaryRect.bottom - badgeRect.bottom - boundaryPadding
-          : window.innerHeight - badgeRect.bottom - 16,
-      };
-
-      // Only use vertical placement to avoid horizontal scroll
-      const newPlacement = space.bottom >= tooltipRect.height + padding || space.bottom >= space.top ? 'bottom' : 'top';
-      setPlacement(newPlacement);
-
-      // Clamp the tooltip frame inside the table boundary.
-      const badgeCenter = badgeRect.left + badgeRect.width / 2;
-      const boundaryLeft = boundaryRect?.left ?? 0;
-      const boundaryRight = boundaryRect?.right ?? window.innerWidth;
-      const boundaryWidth = Math.max(0, boundaryRight - boundaryLeft);
-      const nextMaxWidth = Math.max(0, Math.min(280, boundaryWidth - boundaryPadding * 2));
-      setMaxTooltipWidth(nextMaxWidth || 280);
-
-      const tooltipWidth = Math.min(tooltipRect.width, nextMaxWidth || tooltipRect.width);
-      const tooltipLeft = badgeCenter - tooltipWidth / 2;
-      const tooltipRight = tooltipLeft + tooltipWidth;
-
-      let shift = 0;
-      if (tooltipLeft < boundaryLeft + boundaryPadding) {
-        shift = boundaryLeft + boundaryPadding - tooltipLeft;
-      } else if (tooltipRight > boundaryRight - boundaryPadding) {
-        shift = boundaryRight - boundaryPadding - tooltipRight;
-      }
-      setHorizontalShift(shift);
-
-      const nextMaxHeight = Math.max(
-        0,
-        Math.min(
-          window.innerHeight - 32,
-          boundaryRect ? boundaryRect.height - boundaryPadding * 2 : window.innerHeight - 32,
-          newPlacement === 'bottom' ? space.bottom : space.top,
-        ),
+      const effLeft = Math.max(BOUNDARY_PAD, boundRect ? boundRect.left + BOUNDARY_PAD : BOUNDARY_PAD);
+      const effRight = Math.min(
+        vw - BOUNDARY_PAD,
+        boundRect ? boundRect.right - BOUNDARY_PAD : vw - BOUNDARY_PAD,
       );
-      setMaxTooltipHeight(nextMaxHeight || undefined);
+      const effTop = Math.max(BOUNDARY_PAD, boundRect ? boundRect.top + BOUNDARY_PAD : BOUNDARY_PAD);
+      const effBottom = Math.min(
+        vh - BOUNDARY_PAD,
+        boundRect ? boundRect.bottom - BOUNDARY_PAD : vh - BOUNDARY_PAD,
+      );
+
+      const spaceBelow = effBottom - badgeRect.bottom;
+      const spaceAbove = badgeRect.top - effTop;
+      const nextPlacement: Placement =
+        spaceBelow >= tipRect.height || spaceBelow >= spaceAbove ? "bottom" : "top";
+      setPlacement(nextPlacement);
+
+      const effWidth = Math.max(0, effRight - effLeft);
+      const nextMaxW = Math.max(0, Math.min(280, effWidth));
+      setMaxWidth(nextMaxW || 280);
+
+      const tipW = Math.min(tipRect.width, nextMaxW || tipRect.width);
+      const center = badgeRect.left + badgeRect.width / 2;
+      const wantLeft = center - tipW / 2;
+      const wantRight = wantLeft + tipW;
+      let s = 0;
+      if (wantLeft < effLeft) s = effLeft - wantLeft;
+      else if (wantRight > effRight) s = effRight - wantRight;
+      setShift(s);
+
+      const verticalSpace = nextPlacement === "bottom" ? spaceBelow : spaceAbove;
+      const cap = Math.max(0, Math.min(effBottom - effTop, verticalSpace));
+      setMaxHeight(cap || undefined);
     };
 
-    // Calculate placement on mount and when window resizes/scrolls
-    setTimeout(calculatePlacement, 0);
-    window.addEventListener('scroll', calculatePlacement, { passive: true });
-    window.addEventListener('resize', calculatePlacement);
-
+    const raf = requestAnimationFrame(compute);
+    window.addEventListener("scroll", compute, { passive: true });
+    window.addEventListener("resize", compute);
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(compute);
+      if (boundary) observer.observe(boundary);
+      observer.observe(document.documentElement);
+    }
     return () => {
-      window.removeEventListener('scroll', calculatePlacement);
-      window.removeEventListener('resize', calculatePlacement);
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", compute);
+      window.removeEventListener("resize", compute);
+      observer?.disconnect();
     };
-  }, [tooltip]);
+  }, [tooltipText, open]);
 
-  const placementClasses: Record<TooltipPlacement, string> = {
-    top: 'left-1/2 bottom-full -translate-x-1/2 mb-2',
-    bottom: 'left-1/2 top-full -translate-x-1/2 mt-2',
-  };
+  const placementClass =
+    placement === "bottom"
+      ? "left-1/2 top-full -translate-x-1/2 mt-2"
+      : "left-1/2 bottom-full -translate-x-1/2 mb-2";
 
   return (
-    <span className="group relative inline-flex" ref={badgeRef}>
-      <Badge tone={TONES[score]} onClick={handleBadgeClick} className="cursor-pointer">
-        <span
-          className="size-1.5 rounded-full bg-current"
-          style={{ backgroundColor: "currentColor" }}
-        />
+    <span
+      ref={wrapperRef}
+      className="relative inline-flex"
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "touch") return;
+        requestClose();
+      }}
+      onFocus={requestOpen}
+      onBlur={requestClose}
+    >
+      <Badge
+        tone={TONES[score]}
+        className="cursor-default"
+        aria-describedby={tooltipText ? tooltipId : undefined}
+      >
+        <span className="size-1.5 rounded-full" style={{ backgroundColor: "currentColor" }} />
         {LABELS[score]}
       </Badge>
-      {tooltip ? (
+      {tooltipText ? (
         <span
           ref={tooltipRef}
+          id={tooltipId}
           role="tooltip"
-          className={`pointer-events-none absolute z-40 w-max rounded border border-ink bg-white px-3 py-2 text-left text-[11px] font-medium normal-case tracking-normal text-ink shadow-lg transition-opacity overflow-y-auto ${placementClasses[placement]} ${
-            isTooltipVisible ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
+          className={`pointer-events-none absolute z-40 w-max border border-ink bg-white px-3 py-2 text-left text-[11px] font-medium normal-case tracking-normal text-ink shadow-lg transition-opacity overflow-y-auto ${placementClass} ${
+            open ? "opacity-100" : "opacity-0"
           }`}
           style={{
-            transform: `translateX(calc(-50% + ${horizontalShift}px))`,
-            maxWidth: `${maxTooltipWidth}px`,
-            maxHeight: maxTooltipHeight ? `${maxTooltipHeight}px` : undefined,
+            transform: `translateX(calc(-50% + ${shift}px))`,
+            maxWidth: `${maxWidth}px`,
+            maxHeight: maxHeight ? `${maxHeight}px` : undefined,
           }}
         >
-          <span className="block whitespace-pre-line">{tooltip}</span>
+          <span className="block whitespace-pre-line">{tooltipText}</span>
         </span>
       ) : null}
     </span>
