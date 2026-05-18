@@ -52,7 +52,7 @@ export function MatchCalendar({ matches }: { matches: Match[] }) {
 
   return (
     <div className="w-full overflow-x-clip">
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
+      <div className="grid gap-10 xl:grid-cols-2 xl:gap-12">
         {months.map(({ y, m, label }) => {
           const cells = buildMonth(y, m, byDate);
           return (

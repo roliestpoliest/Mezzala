@@ -10,7 +10,7 @@ export default function CitiesPage() {
   const matches = getMatches();
   return (
     <main className="w-full overflow-x-clip">
-      <section className="border-b border-rule px-5 py-10 md:px-8 md:py-12 xl:px-16 lg:py-16 xl:py-24">
+      <section className="border-b border-rule px-5 py-10 md:px-8 md:py-12 xl:px-16 xl:py-24">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-cobalt md:text-xs">
           Host cities
         </p>
