@@ -78,7 +78,7 @@ function Header({ align = "between", children }: HeaderProps) {
   return (
     <div
       data-align={align}
-      className="flex flex-col gap-3 border-y border-rule px-5 py-5 sm:gap-4 md:px-8 md:py-6 lg:flex-row lg:items-center lg:gap-4 lg:px-16"
+      className="flex flex-col gap-3 border-y border-rule px-5 py-5 sm:gap-4 md:flex-row md:items-center md:gap-4 md:px-8 md:py-6 xl:px-16"
     >
       {children}
     </div>
@@ -89,7 +89,7 @@ type FilterProps = { label?: string; children: ReactNode };
 
 function Filter({ label, children }: FilterProps) {
   return (
-    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3 md:gap-4">
+    <div className="flex flex-row items-center gap-2 sm:gap-3 md:gap-4">
       {label ? (
         <span className="text-[11px] font-semibold uppercase tracking-widest text-muted md:text-xs">
           {label}
@@ -127,7 +127,7 @@ function Tabs<K extends string>({ items }: TabsProps<K>) {
   return (
     <div
       role="tablist"
-      className="flex w-full items-stretch border border-rule lg:ml-auto lg:w-auto lg:inline-flex"
+      className="flex w-full items-stretch border border-rule md:ml-auto md:w-auto md:inline-flex"
       data-data-view-tabs
     >
       {items.map((item, i) => {
@@ -149,7 +149,7 @@ function Tabs<K extends string>({ items }: TabsProps<K>) {
             onClick={() => ctx.setView(item.key)}
             onKeyDown={(e) => onKeyDown(e, item.key)}
             className={cn(
-              "flex flex-1 items-center justify-center gap-1 px-2 py-2 text-xs font-medium sm:gap-2 sm:px-3 sm:py-2.5 sm:text-sm lg:flex-none lg:px-5 lg:py-3",
+              "flex flex-1 items-center justify-center gap-1 px-2 py-2 text-xs font-medium sm:gap-2 sm:px-3 sm:py-2.5 sm:text-sm md:flex-none md:px-5 md:py-3",
               i > 0 && "border-l border-rule",
               active ? "bg-ink font-semibold text-white" : "bg-white text-ink",
             )}
@@ -166,7 +166,7 @@ function Tabs<K extends string>({ items }: TabsProps<K>) {
 type CountProps = { children: ReactNode };
 
 function Count({ children }: CountProps) {
-  return <span className="text-xs text-muted md:text-sm">{children}</span>;
+  return <span className="self-end text-xs text-muted md:self-auto md:text-sm">{children}</span>;
 }
 
 type PanelProps = { value: string; children: ReactNode };
@@ -179,7 +179,7 @@ function Panel({ value, children }: PanelProps) {
       role="tabpanel"
       id={panelId(value)}
       aria-labelledby={tabId(value)}
-      className="w-full overflow-x-clip px-5 py-8 md:px-8 md:py-12 lg:px-16"
+      className="w-full overflow-x-clip px-5 py-8 md:px-8 md:py-12 xl:px-16"
     >
       {children}
     </section>
@@ -203,7 +203,7 @@ function Skeleton({ columns, rows = 8 }: SkeletonProps) {
 
   return (
     <div aria-hidden="true" className="w-full">
-      <div className="flex flex-col gap-3 border-y border-rule px-5 py-5 sm:gap-4 md:flex-row md:items-center md:gap-5 md:px-8 md:py-6 lg:px-16">
+      <div className="flex flex-col gap-3 border-y border-rule px-5 py-5 sm:gap-4 md:flex-row md:items-center md:gap-5 md:px-8 md:py-6 xl:px-16">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3 md:gap-4">
           <Bar className="h-3 w-16" />
           <Bar className="h-12 w-full md:w-[280px]" />
@@ -216,7 +216,7 @@ function Skeleton({ columns, rows = 8 }: SkeletonProps) {
 
       <div
         data-data-table
-        className="border-t-2 border-ink px-5 md:px-8 lg:px-16"
+        className="border-t-2 border-ink px-5 md:px-8 xl:px-16"
         style={
           {
             "--gtc-md": gtcMd,
