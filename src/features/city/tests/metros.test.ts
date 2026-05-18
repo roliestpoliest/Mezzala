@@ -4,7 +4,7 @@ import {
   metroBySlug,
   matchesForMetro,
   metroDetailRowsFromMatches,
-} from "@/lib/metros";
+} from "@/features/city/utils/metros";
 import type { Match, Metro, Stadium, Stage } from "@/lib/data";
 
 function makeMetro(id: number, name: string, country: Metro["country"], state: string): Metro {

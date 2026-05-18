@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import type { ColumnDef } from "@tanstack/react-table";
 import { matchColumns } from "@/components/DataView/columns/matchColumns";
-import { cityColumns } from "@/components/DataView/columns/cityColumns";
+import { cityColumns } from "@/features/city/columns/cityColumns";
 
 const TIER_BUDGET = { md: 704, lg: 896, xl: 1152 } as const;
 const GAP = 0;

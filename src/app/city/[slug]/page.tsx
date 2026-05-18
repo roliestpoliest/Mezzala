@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { CityView } from "@/components/CityView";
+import { CityView } from "@/features/city/components/CityView";
 import { getMatches } from "@/lib/data";
-import { metrosFromMatches, metroBySlug, matchesForMetro } from "@/lib/metros";
+import { metrosFromMatches, metroBySlug, matchesForMetro } from "@/features/city/utils/metros";
 
 export function generateStaticParams() {
   return metrosFromMatches(getMatches()).map((c) => ({ slug: c.slug }));

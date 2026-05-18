@@ -1,7 +1,7 @@
 "use client";
 
 import type { ColumnDef } from "@tanstack/react-table";
-import type { MetroDetailRow } from "@/lib/metros";
+import type { MetroDetailRow } from "@/features/city/utils/metros";
 
 function formatStadiums(list: string[]): string {
   if (list.length === 0) return "";
