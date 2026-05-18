@@ -1,4 +1,4 @@
-import type { Match, Metro } from "./data";
+import type { Match, Metro } from "@/lib/data";
 
 export type MetroSummary = {
   id: number;

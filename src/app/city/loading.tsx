@@ -1,5 +1,5 @@
 import { DataViewSkeleton } from "@/components/DataView";
-import { cityColumns } from "@/components/DataView/columns/cityColumns";
+import { cityColumns } from "@/features/city/columns/cityColumns";
 import type { ColumnDef } from "@tanstack/react-table";
 
 export default function Loading() {

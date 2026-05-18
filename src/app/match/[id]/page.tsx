@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MatchDetailList, MatchImpactCard } from "@/components/MatchDetailList";
 import { getMatches } from "@/lib/data";
 import { tzLabel, formatLongDate } from "@/lib/time";
-import { metroBySlug } from "@/lib/metros";
+import { metroBySlug } from "@/features/city/utils/metros";
 
 export function generateStaticParams() {
   return getMatches().map((m) => ({ id: String(m.id) }));

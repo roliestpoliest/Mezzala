@@ -1,4 +1,4 @@
-import { CityDirectory } from "@/components/CityDirectory";
+import { CityDirectory } from "@/features/city/components/CityDirectory";
 import { getMatches } from "@/lib/data";
 
 export const metadata = {

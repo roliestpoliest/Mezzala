@@ -2,12 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { DataView, VIEW_TABS } from "@/components/DataView";
-import { CityFilter } from "@/components/CityFilter";
+import { CityFilter } from "@/features/city/components/CityFilter";
 import { MatchList } from "@/components/MatchList";
 import { MatchCalendar } from "@/components/MatchCalendar";
 import { MatchMapClient } from "@/components/MatchMapClient";
 import type { Match } from "@/lib/data";
-import { metrosFromMatches } from "@/lib/metros";
+import { metrosFromMatches } from "@/features/city/utils/metros";
 
 type ViewKey = "list" | "calendar" | "map";
 

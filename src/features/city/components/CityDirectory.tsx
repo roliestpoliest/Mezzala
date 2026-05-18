@@ -3,10 +3,10 @@
 import { useMemo, useState } from "react";
 import { DataView, VIEW_TABS } from "@/components/DataView";
 import { DataTable } from "@/components/DataView/DataTable";
-import { cityColumns } from "@/components/DataView/columns/cityColumns";
+import { cityColumns } from "@/features/city/columns/cityColumns";
 import { MatchCalendar } from "@/components/MatchCalendar";
 import { MatchMapClient } from "@/components/MatchMapClient";
-import { metroDetailRowsFromMatches } from "@/lib/metros";
+import { metroDetailRowsFromMatches } from "@/features/city/utils/metros";
 import type { Match } from "@/lib/data";
 
 type ViewKey = "list" | "calendar" | "map";

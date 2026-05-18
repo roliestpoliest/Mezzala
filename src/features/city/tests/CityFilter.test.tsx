@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { CityFilter } from "@/components/CityFilter";
-import type { MetroSummary } from "@/lib/metros";
+import { CityFilter } from "@/features/city/components/CityFilter";
+import type { MetroSummary } from "@/features/city/utils/metros";
 
 const CITIES: MetroSummary[] = [
   { id: 1, name: "Atlanta", code: "ATL", slug: "atlanta", country: "USA", state: "GA", matchCount: 3 },

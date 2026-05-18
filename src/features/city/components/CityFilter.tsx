@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import type { MetroSummary } from "@/lib/metros";
+import type { MetroSummary } from "@/features/city/utils/metros";
 
 type CityFilterProps = {
   cities: MetroSummary[];

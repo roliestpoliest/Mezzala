@@ -1,8 +1,8 @@
 import { Hero } from "@/components/Hero";
-import { CityView } from "@/components/CityView";
+import { CityView } from "@/features/city/components/CityView";
 import { MethodStrip } from "@/components/MethodStrip";
 import { getMatches } from "@/lib/data";
-import { metrosFromMatches } from "@/lib/metros";
+import { metrosFromMatches } from "@/features/city/utils/metros";
 
 export default function Home() {
   const matches = getMatches();

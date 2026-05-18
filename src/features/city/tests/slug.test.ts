@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toSlug } from "@/lib/slug";
+import { toSlug } from "@/features/city/utils/slug";
 
 describe("toSlug", () => {
   it("converts simple city names to lowercase", () => {
