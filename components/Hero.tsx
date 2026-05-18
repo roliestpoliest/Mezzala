@@ -1,6 +1,6 @@
 export function Hero({ matchCount,  cityCount }: { matchCount: number; cityCount: number }) {
   return (
-    <div className="w-full overflow-x-hidden">
+    <div className="w-full overflow-x-clip">
       <section className="flex flex-col gap-6 border-b border-rule px-5 py-10 md:flex-row md:flex-wrap md:items-start md:justify-between md:gap-16 md:px-8 lg:px-16 md:py-12 lg:py-24">
       <div className="max-w-3xl">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-cobalt md:text-xs">
