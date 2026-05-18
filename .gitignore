@@ -9,6 +9,7 @@ next-env.d.ts
 test-results
 playwright-report
 .playwright
+.playwright-mcp
 .claude
 .instructions.md
 .husky
