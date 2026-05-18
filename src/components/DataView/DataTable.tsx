@@ -86,10 +86,12 @@ export function DataTable<Row>({
   empty,
 }: DataTableProps<Row>) {
   const [expanded, setExpanded] = useState(false);
+  const isCollapsible = !!collapsible;
   useEffect(() => {
     setExpanded(false);
     onExpandedChange?.(false);
-  }, [collapsible]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isCollapsible]);
   const showToggle = !!collapsible && data.length > collapsible.initial;
   const initial = collapsible?.initial;
   const visible = useMemo(
@@ -259,10 +261,9 @@ export function DataTable<Row>({
                 ?.dispatchEvent(
                   new CustomEvent("data-table:dismiss-tooltips", { bubbles: false }),
                 );
-              setExpanded((v) => {
-                onExpandedChange?.(!v);
-                return !v;
-              });
+              const next = !expanded;
+              setExpanded(next);
+              onExpandedChange?.(next);
             }}
             className="inline-flex items-center gap-2 border border-ink px-4 py-2 text-sm font-semibold text-ink hover:bg-ink hover:text-white"
           >

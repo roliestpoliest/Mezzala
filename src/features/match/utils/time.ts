@@ -11,6 +11,23 @@ export function tzLabel(tz: string): string {
   return TZ_LABELS[tz] ?? tz;
 }
 
+export function parseDateParts(iso: string): { month: string; day: string; weekday: string } {
+  const d = new Date(iso + "T12:00:00Z");
+  return {
+    month: d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }),
+    day: d.toLocaleDateString("en-US", { day: "2-digit", timeZone: "UTC" }),
+    weekday: d.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }),
+  };
+}
+
+export function formatShortDate(iso: string): string {
+  return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 export function formatLongDate(iso: string): string {
   const d = new Date(iso + "T12:00:00Z");
   return d.toLocaleDateString("en-US", {

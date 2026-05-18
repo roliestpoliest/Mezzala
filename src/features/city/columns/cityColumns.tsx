@@ -2,6 +2,7 @@
 
 import type { ColumnDef } from "@tanstack/react-table";
 import type { MetroDetailRow } from "@/features/city/utils/metros";
+import { formatShortDate } from "@/features/match/utils/time";
 
 function formatStadiums(list: string[]): string {
   if (list.length === 0) return "";
@@ -9,18 +10,9 @@ function formatStadiums(list: string[]): string {
   return `${list.slice(0, 2).join(", ")} +${list.length - 2}`;
 }
 
-function monShortDay(iso: string): string {
-  const d = new Date(iso + "T12:00:00Z");
-  return d.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-}
-
 function dateRangeLabel(first: string, last: string): string {
-  if (first === last) return monShortDay(first);
-  return `${monShortDay(first)} – ${monShortDay(last)}`;
+  if (first === last) return formatShortDate(first);
+  return `${formatShortDate(first)} – ${formatShortDate(last)}`;
 }
 
 function CityHeadline({ c }: { c: MetroDetailRow }) {

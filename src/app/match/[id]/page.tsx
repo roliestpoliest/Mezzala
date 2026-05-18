@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { MatchDetailList, MatchImpactCard } from "@/features/match/components/MatchDetailList";
+import { MatchImpactCard } from "@/features/match/components/MatchDetailList";
+import { MatchDetailClient } from "@/features/match/components/MatchDetailClient";
 import { getMatches } from "@/lib/data";
-import { tzLabel, formatLongDate } from "@/features/match/utils/time";
 import { metroBySlug } from "@/features/city/utils/metros";
 
 export function generateStaticParams() {
@@ -15,19 +15,6 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
   const m = all.find((x) => x.id === Number(id));
   if (!m) notFound();
   const fromCity = from ? metroBySlug(all, from) : undefined;
-
-  const tz = tzLabel(m.stadium.metro.timezone);
-  const items = [
-    { label: "Date", value: formatLongDate(m.date) },
-    { label: "Kickoff", value: `${m.kickoffLocal} ${tz}` },
-    {
-      label: "Impact window",
-      value: `${m.windows.arrival} → ${m.windows.egressClear} ${tz}`,
-    },
-    { label: "Gates open", value: `${m.windows.gatesOpen} ${tz}` },
-    { label: "Estimated end", value: `${m.windows.end} ${tz}` },
-    { label: "Stadium capacity", value: `${m.stadium.capacity.toLocaleString()} seats` },
-  ];
 
   return (
     <main className="w-full overflow-x-clip">
@@ -47,7 +34,7 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
       </section>
       <section className="grid gap-8 px-5 py-8 md:grid-cols-2 md:gap-12 md:px-8 md:py-12 lg:px-16">
         <div className="border-t-2 border-ink pt-6 md:pt-8">
-          <MatchDetailList items={items} />
+          <MatchDetailClient match={m} />
         </div>
         <div className="border-t-2 border-ink pt-6 md:pt-8">
           <MatchImpactCard match={m} />

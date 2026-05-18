@@ -3,32 +3,20 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { Match } from "@/lib/data";
 import { ImpactBadge } from "@/components/ImpactBadge";
-import { tzLabel } from "@/features/match/utils/time";
+import { tzLabel, parseDateParts } from "@/features/match/utils/time";
 import { useTimeFormat, convertTime } from "@/lib/time-format-context";
 
 function MonthDay({ iso }: { iso: string }) {
-  const d = new Date(iso + "T12:00:00Z");
-  const month = d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
-  const day = d.toLocaleDateString("en-US", { day: "2-digit", timeZone: "UTC" });
-  return (
-    <span>
-      {month} {day}
-    </span>
-  );
+  const { month, day } = parseDateParts(iso);
+  return <span>{month} {day}</span>;
 }
 
 function DayShort({ iso }: { iso: string }) {
-  return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {
-    weekday: "short",
-    timeZone: "UTC",
-  });
+  return parseDateParts(iso).weekday;
 }
 
 function DateHeadline({ m }: { m: Match }) {
-  const d = new Date(m.date + "T12:00:00Z");
-  const month = d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
-  const day = d.toLocaleDateString("en-US", { day: "2-digit", timeZone: "UTC" });
-  const weekday = d.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
+  const { month, day, weekday } = parseDateParts(m.date);
   return (
     <div>
       <div className="font-display text-[28px] font-bold leading-none tracking-tight">
@@ -100,12 +88,12 @@ export const matchColumns: ColumnDef<Match>[] = [
     id: "date",
     header: () => "Date",
     cell: ({ row }) => (
-      <div className="font-display text-2xl font-bold leading-none tracking-tight md:text-lg">
+      <div className="whitespace-nowrap font-display text-2xl font-bold leading-none tracking-tight md:text-lg">
         <MonthDay iso={row.original.date} />
       </div>
     ),
     meta: {
-      gridWidth: { md: "50px", lg: "60px", xl: "72px" },
+      gridWidth: { md: "68px", lg: "72px", xl: "80px" },
       mobileCell: (m) => <DateHeadline m={m} />,
     },
   },
