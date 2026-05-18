@@ -93,7 +93,7 @@ export const matchColumns: ColumnDef<Match>[] = [
       </div>
     ),
     meta: {
-      gridWidth: { md: "68px", lg: "72px", xl: "80px" },
+      gridWidth: { md: "82px", xl: "92px" },
       mobileCell: (m) => <DateHeadline m={m} />,
     },
   },
@@ -106,7 +106,7 @@ export const matchColumns: ColumnDef<Match>[] = [
       </div>
     ),
     meta: {
-      gridWidth: { md: "40px", lg: "52px", xl: "60px" },
+      gridWidth: { md: "52px", xl: "64px" },
     },
   },
   {
@@ -117,9 +117,8 @@ export const matchColumns: ColumnDef<Match>[] = [
     ),
     meta: {
       gridWidth: {
-        md: "minmax(110px,1fr)",
-        lg: "minmax(150px,1fr)",
-        xl: "minmax(170px,1fr)",
+        md: "minmax(100px,140px)",
+        xl: "minmax(140px,180px)",
       },
     },
   },
@@ -129,9 +128,8 @@ export const matchColumns: ColumnDef<Match>[] = [
     cell: ({ row }) => <ImpactWindowCell m={row.original} />,
     meta: {
       gridWidth: {
-        md: "minmax(150px,170px)",
-        lg: "minmax(170px,1fr)",
-        xl: "minmax(180px,1fr)",
+        md: "minmax(145px,1fr)",
+        xl: "minmax(200px,1fr)",
       },
     },
   },
@@ -141,8 +139,7 @@ export const matchColumns: ColumnDef<Match>[] = [
     cell: ({ row }) => <MatchTitleCell m={row.original} />,
     meta: {
       gridWidth: {
-        md: "minmax(180px,1fr)",
-        lg: "minmax(240px,1fr)",
+        md: "minmax(155px,1fr)",
         xl: "minmax(280px,1fr)",
       },
       mobileCell: (m) => <MatchSummary m={m} />,
@@ -155,7 +152,7 @@ export const matchColumns: ColumnDef<Match>[] = [
       <div className="min-w-0 truncate text-sm md:text-xs">{row.original.stage.code}</div>
     ),
     meta: {
-      gridWidth: { md: "40px", lg: "52px", xl: "60px" },
+      gridWidth: { md: "40px", xl: "60px" },
     },
   },
   {
@@ -169,7 +166,7 @@ export const matchColumns: ColumnDef<Match>[] = [
       />
     ),
     meta: {
-      gridWidth: { md: "80px", lg: "96px", xl: "100px" },
+      gridWidth: { md: "80px", xl: "100px" },
       align: "right",
       mobileCell: (m) => (
         <ImpactBadge score={m.impactScore} reason={m.impactReason} details={m.impactDetails} />
