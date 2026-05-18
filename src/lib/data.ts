@@ -1,8 +1,8 @@
 import { z } from "zod";
-import metrosJson from "@/data/metros.json";
-import stadiumsJson from "@/data/stadiums.json";
-import stagesJson from "@/data/stages.json";
-import matchesJson from "@/data/matches.json";
+import metrosJson from "@/assets/metros.json";
+import stadiumsJson from "@/assets/stadiums.json";
+import stagesJson from "@/assets/stages.json";
+import matchesJson from "@/assets/matches.json";
 import { rawScore, bucketsFromRaws, bucketFor, type ImpactBucket } from "./score";
 
 const MetroSchema = z.object({
