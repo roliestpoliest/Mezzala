@@ -1,6 +1,6 @@
 export function Footer() {
   return (
-    <footer className="ml-[calc(50%-50vw)] w-screen bg-ink py-6 text-white md:py-8">
+    <footer className="bg-ink py-6 text-white md:py-8">
       <div className="mx-auto w-full max-w-cap px-10 md:px-16 xl:px-32">
         <div className="flex items-center justify-between text-[11px] text-white/50 md:text-xs">
           <span>

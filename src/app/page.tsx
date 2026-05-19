@@ -9,8 +9,10 @@ export default function Home() {
   const cities = metrosFromMatches(matches);
   return (
     <main className="w-full">
-      <Hero matchCount={matches.length} cityCount={cities.length} />
-      <CityView matches={matches} />
+      <div className="mx-auto w-full max-w-cap">
+        <Hero matchCount={matches.length} cityCount={cities.length} />
+        <CityView matches={matches} />
+      </div>
       <MethodStrip />
     </main>
   );
