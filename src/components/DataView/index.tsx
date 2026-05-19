@@ -179,7 +179,7 @@ function Panel({ value, children }: PanelProps) {
       role="tabpanel"
       id={panelId(value)}
       aria-labelledby={tabId(value)}
-      className="w-full overflow-x-clip px-5 py-8 md:px-8 md:py-12 xl:px-16"
+      className="w-full overflow-x-clip px-5 pt-8 pb-12 md:px-8 md:pt-12 md:pb-16 xl:px-16 xl:pb-24"
     >
       {children}
     </section>
