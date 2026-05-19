@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 
 const inter = Inter({
@@ -28,7 +29,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="overflow-x-clip font-sans">
         <Providers>
           <Header />
-          <div className="mx-auto w-full max-w-cap">{children}</div>
+          <div className="mx-auto w-full max-w-cap">
+            {children}
+            <Footer />
+          </div>
         </Providers>
       </body>
     </html>
