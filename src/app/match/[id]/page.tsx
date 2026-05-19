@@ -17,7 +17,7 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
   const fromCity = from ? metroBySlug(all, from) : undefined;
 
   return (
-    <main className="w-full overflow-x-clip">
+    <main className="mx-auto w-full max-w-cap overflow-x-clip">
       <section className="border-b border-rule px-5 py-10 md:px-8 md:py-12 xl:px-16 xl:py-24">
         <Link
           href={fromCity ? `/city/${fromCity.slug}` : "/"}

@@ -19,7 +19,7 @@ export function MethodStrip() {
   return (
     <section
       id="method"
-      className="ml-[calc(50%-50vw)] w-screen bg-ink py-10 text-white md:py-12 xl:py-16"
+      className="bg-ink py-10 text-white md:py-12 xl:py-16"
     >
       <div className="mx-auto flex w-full max-w-cap flex-col gap-8 px-5 md:flex-row md:flex-wrap md:items-start md:gap-24 md:px-8 xl:px-16">
         <div className="max-w-sm">

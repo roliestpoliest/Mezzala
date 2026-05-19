@@ -25,14 +25,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable} overflow-x-clip`}>
-      <body className="overflow-x-clip font-sans">
+    <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
+      <body className="font-sans flex min-h-dvh flex-col">
         <Providers>
           <Header />
-          <div className="mx-auto w-full max-w-cap">
+          <div className="flex-1">
             {children}
-            <Footer />
           </div>
+          <Footer />
         </Providers>
       </body>
     </html>
