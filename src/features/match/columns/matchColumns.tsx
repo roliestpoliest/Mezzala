@@ -4,7 +4,6 @@ import { useState, useRef, useEffect } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { Match, Stage } from "@/lib/data";
 import { ImpactBadge } from "@/components/ImpactBadge";
-import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { tzLabel, parseDateParts } from "@/features/match/utils/time";
 import { useTimeFormat, convertTime } from "@/lib/time-format-context";
 
@@ -108,24 +107,24 @@ function StageCode({ stage }: { stage: Stage }) {
   }, []);
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
+    <span className="relative">
+      <span
+        onMouseEnter={requestOpen}
+        onMouseLeave={requestClose}
+        className="cursor-default text-sm underline decoration-dotted underline-offset-2 md:text-xs"
+      >
+        {stage.code}
+      </span>
+      {open && (
         <span
           onMouseEnter={requestOpen}
           onMouseLeave={requestClose}
-          className="cursor-default text-sm underline decoration-dotted underline-offset-2 md:text-xs"
+          className="pointer-events-auto absolute bottom-full left-1/2 z-40 mb-2 -translate-x-1/2 whitespace-nowrap border border-ink bg-white px-3 py-2 text-xs font-medium text-ink shadow-lg"
         >
-          {stage.code}
+          {stage.name}
         </span>
-      </PopoverTrigger>
-      <PopoverContent
-        className="px-3 py-2 text-xs"
-        onMouseEnter={requestOpen}
-        onMouseLeave={requestClose}
-      >
-        {stage.name}
-      </PopoverContent>
-    </Popover>
+      )}
+    </span>
   );
 }
 
