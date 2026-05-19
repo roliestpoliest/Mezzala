@@ -9,8 +9,8 @@ export function Header() {
   const { format, toggleFormat } = useTimeFormat();
 
   return (
-    <header className="w-full overflow-x-clip">
-      <div className="flex items-center justify-between border-b border-rule px-5 py-4 md:px-8 xl:px-16 md:py-5 xl:py-6">
+    <header className="w-full overflow-x-clip border-b border-rule">
+      <div className="mx-auto w-full max-w-cap flex items-center justify-between px-5 py-4 md:px-8 xl:px-16 md:py-5 xl:py-6">
       <Link href="/" className="flex flex-col items-baseline gap-0.5 md:flex-row md:gap-3">
         <span className="font-display text-xl font-bold tracking-tight md:text-2xl">
           Mezzala
