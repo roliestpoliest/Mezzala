@@ -8,7 +8,7 @@ export default function Home() {
   const matches = getMatches();
   const cities = metrosFromMatches(matches);
   return (
-    <main className="w-full overflow-x-clip">
+    <main className="w-full">
       <Hero matchCount={matches.length} cityCount={cities.length} />
       <CityView matches={matches} />
       <MethodStrip />
