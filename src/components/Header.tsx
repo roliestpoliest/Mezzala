@@ -9,7 +9,7 @@ export function Header() {
   const { format, toggleFormat } = useTimeFormat();
 
   return (
-    <header className="w-full overflow-x-clip border-b border-rule">
+    <header className="relative w-full overflow-x-clip border-b border-rule">
       <div className="mx-auto w-full max-w-cap flex items-center justify-between px-5 py-4 md:px-8 xl:px-16 md:py-5 xl:py-6">
       <Link href="/" className="flex flex-col items-baseline gap-0.5 md:flex-row md:gap-3">
         <span className="font-display text-xl font-bold tracking-tight md:text-2xl">
@@ -53,7 +53,7 @@ export function Header() {
         </button>
       </div>
       {menuOpen && (
-        <div className="absolute right-0 top-[70px] z-50 w-48 border-b border-r border-rule bg-white md:hidden">
+        <div className="absolute right-0 top-full z-50 w-48 border-b border-r border-rule bg-white md:hidden">
           <nav className="flex flex-col gap-4 px-5 py-4">
             <Link href="/" onClick={() => setMenuOpen(false)} className="text-sm font-medium">
               Schedule
