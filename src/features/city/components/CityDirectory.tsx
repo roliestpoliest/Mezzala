@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useHashView } from "@/components/DataView/useHashView";
 import { DataView, VIEW_TABS } from "@/components/DataView";
 import { DataTable } from "@/components/DataView/DataTable";
 import { cityColumns } from "@/features/city/columns/cityColumns";
@@ -9,10 +10,8 @@ import { MatchMapClient } from "@/features/match/components/MatchMapClient";
 import { metroDetailRowsFromMatches } from "@/features/city/utils/metros";
 import type { Match } from "@/lib/data";
 
-type ViewKey = "list" | "calendar" | "map";
-
 export function CityDirectory({ matches }: { matches: Match[] }) {
-  const [view, setView] = useState<ViewKey>("list");
+  const [view, setView] = useHashView();
   const rows = useMemo(() => metroDetailRowsFromMatches(matches), [matches]);
   const subtitle = "Alphabetical host-city directory";
 

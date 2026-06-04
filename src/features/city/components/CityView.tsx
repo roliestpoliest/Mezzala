@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { DataView, VIEW_TABS } from "@/components/DataView";
+import { useHashView } from "@/components/DataView/useHashView";
 import { CityFilter } from "@/features/city/components/CityFilter";
 import { MatchList } from "@/features/match/components/MatchList";
 import { MatchCalendar } from "@/features/match/components/MatchCalendar";
@@ -9,12 +10,10 @@ import { MatchMapClient } from "@/features/match/components/MatchMapClient";
 import type { Match } from "@/lib/data";
 import { metrosFromMatches } from "@/features/city/utils/metros";
 
-type ViewKey = "list" | "calendar" | "map";
-
 const INITIAL = 8;
 
 export function CityView({ matches, showCityFilter = true, defaultFrom }: { matches: Match[]; showCityFilter?: boolean; defaultFrom?: string }) {
-  const [view, setView] = useState<ViewKey>("list");
+  const [view, setView] = useHashView();
   const [citySlug, setCitySlug] = useState<string | null>(null);
   const [listExpanded, setListExpanded] = useState(false);
   const cities = useMemo(() => metrosFromMatches(matches), [matches]);
