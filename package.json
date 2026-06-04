@@ -2,7 +2,7 @@
   "name": "mezzala",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "pnpm@9.12.0",
+  "packageManager": "pnpm@11.4.0",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",

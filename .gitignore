@@ -15,3 +15,5 @@ docs/
 .instructions.md
 .husky
 .superpowers/
+graphify-out/
+.pnpm-store/
