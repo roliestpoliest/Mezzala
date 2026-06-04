@@ -30,6 +30,7 @@ export function Header() {
         </button>
         <Link href="/">Schedule</Link>
         <Link href="/city">Cities</Link>
+        <Link href="/bracket">Bracket</Link>
       </nav>
       <div className="flex items-center gap-4 md:hidden">
         <button
@@ -60,6 +61,9 @@ export function Header() {
             </Link>
             <Link href="/city" onClick={() => setMenuOpen(false)} className="text-sm font-medium">
               Cities
+            </Link>
+            <Link href="/bracket" onClick={() => setMenuOpen(false)} className="text-sm font-medium">
+              Bracket
             </Link>
           </nav>
         </div>
