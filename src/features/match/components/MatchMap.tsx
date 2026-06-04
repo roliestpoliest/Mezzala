@@ -56,7 +56,7 @@ export function MatchMap({ matches }: { matches: Match[] }) {
           weight: 1.5,
         })
           .bindPopup(
-            `<strong>${stadium.name}</strong><br/>${stadium.metro.name}<br/>${v.count} match${v.count > 1 ? "es" : ""}`,
+            `<strong>${stadium.name}</strong><br/><a href="/city/${stadium.metro.slug}" style="color:#2563eb;text-decoration:underline">${stadium.metro.name}</a><br/>${v.count} match${v.count > 1 ? "es" : ""}`,
           )
           .addTo(layer);
         bounds.extend([stadium.coordinates.lat, stadium.coordinates.lng]);
