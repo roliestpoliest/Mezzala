@@ -126,7 +126,7 @@
     "stageId": 4,
     "teams": [
       "Australia",
-      "Türkiye"
+      "T\u00fcrkiye"
     ],
     "windows": {
       "arrival": "06:00",
@@ -143,7 +143,7 @@
     "stageId": 5,
     "teams": [
       "Germany",
-      "Curaçao"
+      "Cura\u00e7ao"
     ],
     "windows": {
       "arrival": "09:00",
@@ -533,7 +533,7 @@
     "stadiumId": 5,
     "stageId": 4,
     "teams": [
-      "Türkiye",
+      "T\u00fcrkiye",
       "Paraguay"
     ],
     "windows": {
@@ -585,7 +585,7 @@
     "stageId": 5,
     "teams": [
       "Ecuador",
-      "Curaçao"
+      "Cura\u00e7ao"
     ],
     "windows": {
       "arrival": "16:00",
@@ -924,7 +924,7 @@
     "stadiumId": 11,
     "stageId": 5,
     "teams": [
-      "Curaçao",
+      "Cura\u00e7ao",
       "Ivory Coast"
     ],
     "windows": {
@@ -992,7 +992,7 @@
     "stadiumId": 4,
     "stageId": 4,
     "teams": [
-      "Türkiye",
+      "T\u00fcrkiye",
       "USA"
     ],
     "windows": {
@@ -1238,7 +1238,8 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "bracketSlot": 3
   },
   {
     "id": 74,
@@ -1255,7 +1256,8 @@
       "gatesOpen": "14:30",
       "end": "19:00",
       "egressClear": "20:00"
-    }
+    },
+    "bracketSlot": 1
   },
   {
     "id": 75,
@@ -1272,7 +1274,8 @@
       "gatesOpen": "16:00",
       "end": "20:30",
       "egressClear": "21:30"
-    }
+    },
+    "bracketSlot": 4
   },
   {
     "id": 76,
@@ -1289,7 +1292,8 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "bracketSlot": 9
   },
   {
     "id": 77,
@@ -1306,7 +1310,8 @@
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    }
+    },
+    "bracketSlot": 2
   },
   {
     "id": 78,
@@ -1323,7 +1328,8 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "bracketSlot": 10
   },
   {
     "id": 79,
@@ -1340,7 +1346,8 @@
       "gatesOpen": "16:00",
       "end": "20:30",
       "egressClear": "21:30"
-    }
+    },
+    "bracketSlot": 11
   },
   {
     "id": 80,
@@ -1357,7 +1364,8 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "bracketSlot": 12
   },
   {
     "id": 81,
@@ -1374,7 +1382,8 @@
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    }
+    },
+    "bracketSlot": 7
   },
   {
     "id": 82,
@@ -1391,7 +1400,8 @@
       "gatesOpen": "11:00",
       "end": "15:30",
       "egressClear": "16:30"
-    }
+    },
+    "bracketSlot": 8
   },
   {
     "id": 83,
@@ -1408,7 +1418,8 @@
       "gatesOpen": "17:00",
       "end": "21:30",
       "egressClear": "22:30"
-    }
+    },
+    "bracketSlot": 5
   },
   {
     "id": 84,
@@ -1425,7 +1436,8 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "bracketSlot": 6
   },
   {
     "id": 85,
@@ -1442,7 +1454,8 @@
       "gatesOpen": "18:00",
       "end": "22:30",
       "egressClear": "23:30"
-    }
+    },
+    "bracketSlot": 15
   },
   {
     "id": 86,
@@ -1459,7 +1472,8 @@
       "gatesOpen": "16:00",
       "end": "20:30",
       "egressClear": "21:30"
-    }
+    },
+    "bracketSlot": 13
   },
   {
     "id": 87,
@@ -1476,7 +1490,8 @@
       "gatesOpen": "17:30",
       "end": "22:00",
       "egressClear": "23:00"
-    }
+    },
+    "bracketSlot": 16
   },
   {
     "id": 88,
@@ -1493,7 +1508,8 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "bracketSlot": 14
   },
   {
     "id": 89,
@@ -1510,7 +1526,8 @@
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    }
+    },
+    "bracketSlot": 1
   },
   {
     "id": 90,
@@ -1527,7 +1544,8 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "bracketSlot": 2
   },
   {
     "id": 91,
@@ -1544,7 +1562,8 @@
       "gatesOpen": "14:00",
       "end": "18:30",
       "egressClear": "19:30"
-    }
+    },
+    "bracketSlot": 5
   },
   {
     "id": 92,
@@ -1561,7 +1580,8 @@
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    }
+    },
+    "bracketSlot": 6
   },
   {
     "id": 93,
@@ -1578,7 +1598,8 @@
       "gatesOpen": "11:00",
       "end": "15:30",
       "egressClear": "16:30"
-    }
+    },
+    "bracketSlot": 3
   },
   {
     "id": 94,
@@ -1595,7 +1616,8 @@
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    }
+    },
+    "bracketSlot": 4
   },
   {
     "id": 95,
@@ -1612,7 +1634,8 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "bracketSlot": 7
   },
   {
     "id": 96,
@@ -1629,7 +1652,8 @@
       "gatesOpen": "11:00",
       "end": "15:30",
       "egressClear": "16:30"
-    }
+    },
+    "bracketSlot": 8
   },
   {
     "id": 97,
@@ -1646,7 +1670,8 @@
       "gatesOpen": "14:00",
       "end": "18:30",
       "egressClear": "19:30"
-    }
+    },
+    "bracketSlot": 1
   },
   {
     "id": 98,
@@ -1663,7 +1688,8 @@
       "gatesOpen": "10:00",
       "end": "14:30",
       "egressClear": "15:30"
-    }
+    },
+    "bracketSlot": 2
   },
   {
     "id": 99,
@@ -1680,7 +1706,8 @@
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    }
+    },
+    "bracketSlot": 3
   },
   {
     "id": 100,
@@ -1697,7 +1724,8 @@
       "gatesOpen": "17:00",
       "end": "21:30",
       "egressClear": "22:30"
-    }
+    },
+    "bracketSlot": 4
   },
   {
     "id": 101,
@@ -1714,7 +1742,8 @@
       "gatesOpen": "12:00",
       "end": "16:30",
       "egressClear": "17:30"
-    }
+    },
+    "bracketSlot": 1
   },
   {
     "id": 102,
@@ -1731,7 +1760,8 @@
       "gatesOpen": "13:00",
       "end": "17:30",
       "egressClear": "18:30"
-    }
+    },
+    "bracketSlot": 2
   },
   {
     "id": 103,
@@ -1748,7 +1778,8 @@
       "gatesOpen": "15:00",
       "end": "19:30",
       "egressClear": "20:30"
-    }
+    },
+    "bracketSlot": 1
   },
   {
     "id": 104,
@@ -1765,6 +1796,7 @@
       "gatesOpen": "13:00",
       "end": "17:30",
       "egressClear": "18:30"
-    }
+    },
+    "bracketSlot": 1
   }
 ]

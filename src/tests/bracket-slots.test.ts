@@ -36,10 +36,13 @@ describe("buildBracket", () => {
     expect(bracket.final.stage.id).toBe(18);
     expect(bracket.thirdPlace.stage.id).toBe(17);
   });
-  it("left R32 IDs precede right R32 IDs", () => {
-    const leftIds = bracket.left.r32.map((m) => m.id);
-    const rightIds = bracket.right.r32.map((m) => m.id);
-    expect(Math.max(...leftIds)).toBeLessThan(Math.min(...rightIds));
+  it("left and right R32 halves match the official draw", () => {
+    // Official left half: M73 M74 M75 M77 M81 M82 M83 M84 (slots 1–8)
+    // Official right half: M76 M78 M79 M80 M85 M86 M87 M88 (slots 9–16)
+    const leftIds = new Set(bracket.left.r32.map((m) => m.id));
+    const rightIds = new Set(bracket.right.r32.map((m) => m.id));
+    expect([...leftIds].sort((a, b) => a - b)).toEqual([73, 74, 75, 77, 81, 82, 83, 84]);
+    expect([...rightIds].sort((a, b) => a - b)).toEqual([76, 78, 79, 80, 85, 86, 87, 88]);
   });
 });
 

@@ -17,16 +17,19 @@ export type Bracket = {
 
 export type Line = { x1: number; y1: number; x2: number; y2: number };
 
-export function buildBracket(matches: Match[]): Bracket {
-  const byStage = (id: number) =>
-    matches.filter((m) => m.stage.id === id);
+function bySlot(matches: Match[], stageId: number): Match[] {
+  return matches
+    .filter((m) => m.stage.id === stageId)
+    .sort((a, b) => (a.bracketSlot ?? 0) - (b.bracketSlot ?? 0));
+}
 
-  const r32 = byStage(13);
-  const r16 = byStage(14);
-  const qf  = byStage(15);
-  const sf  = byStage(16);
-  const tp  = byStage(17);
-  const fin = byStage(18);
+export function buildBracket(matches: Match[]): Bracket {
+  const r32 = bySlot(matches, 13);
+  const r16 = bySlot(matches, 14);
+  const qf  = bySlot(matches, 15);
+  const sf  = bySlot(matches, 16);
+  const tp  = bySlot(matches, 17);
+  const fin = bySlot(matches, 18);
 
   return {
     left: {

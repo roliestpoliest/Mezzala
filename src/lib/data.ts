@@ -44,6 +44,7 @@ const MatchInputSchema = z.object({
   stadiumId: z.number().int().positive(),
   stageId: z.number().int().positive(),
   teams: z.tuple([z.string(), z.string()]),
+  bracketSlot: z.number().int().positive().optional(),
   windows: z.object({
     arrival: z.string(),
     gatesOpen: z.string(),
