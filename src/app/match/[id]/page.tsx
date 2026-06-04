@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MatchImpactCard } from "@/features/match/components/MatchDetailList";
 import { MatchDetailClient } from "@/features/match/components/MatchDetailClient";
 import { getMatches } from "@/lib/data";
-import { metroBySlug } from "@/features/city/utils/metros";
+import { resolveBackLink } from "@/features/match/utils/back-link";
 
 export function generateStaticParams() {
   return getMatches().map((m) => ({ id: String(m.id) }));
@@ -14,16 +14,16 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
   const all = getMatches();
   const m = all.find((x) => x.id === Number(id));
   if (!m) notFound();
-  const fromCity = from ? metroBySlug(all, from) : undefined;
+  const back = resolveBackLink(from, all);
 
   return (
     <main className="mx-auto w-full max-w-cap overflow-x-clip">
       <section className="border-b border-rule px-5 py-10 md:px-8 md:py-12 xl:px-16 xl:py-24">
         <Link
-          href={fromCity ? `/city/${fromCity.slug}` : "/"}
+          href={back.href}
           className="text-[11px] font-semibold uppercase tracking-widest text-cobalt hover:underline md:text-xs"
         >
-          ← {fromCity ? `Back to ${fromCity.name}` : "Back to schedule"}
+          ← {back.label}
         </Link>
         <h1 className="mt-3 font-display text-[40px] font-bold leading-[1.04] tracking-tighter text-ink md:mt-4 md:text-6xl md:leading-[1]">
           {m.teams[0]} vs {m.teams[1]}
